@@ -1,0 +1,176 @@
+/* ==========================================================================
+   FARDA POTTERY — Design System & Typography Tokens
+   Typeface: Abar Pro (Low / Mid / High — FaNum & Latin Family)
+   Aesthetic: Wabi-Sabi Editorial Gallery × Architectural Minimalism
+   ========================================================================== */
+
+/* --- Abar Pro FaNum (Persian Copy, Prices & Persian Numerals) --- */
+@font-face {
+  font-family: 'AbarLowFaNum';
+  src: url('../assets/fonts/AbarLowFaNum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLowFaNum';
+  src: url('../assets/fonts/AbarLowFaNum-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLowFaNum';
+  src: url('../assets/fonts/AbarLowFaNum-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AbarMidFaNum';
+  src: url('../assets/fonts/AbarMidFaNum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMidFaNum';
+  src: url('../assets/fonts/AbarMidFaNum-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMidFaNum';
+  src: url('../assets/fonts/AbarMidFaNum-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AbarHighFaNum';
+  src: url('../assets/fonts/AbarHighFaNum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHighFaNum';
+  src: url('../assets/fonts/AbarHighFaNum-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHighFaNum';
+  src: url('../assets/fonts/AbarHighFaNum-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHighFaNum';
+  src: url('../assets/fonts/AbarHighFaNum-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Abar Pro Latin Family (English Editorial Headings & SKUs) --- */
+@font-face {
+  font-family: 'AbarLow';
+  src: url('../assets/fonts/AbarLow-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLow';
+  src: url('../assets/fonts/AbarLow-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLow';
+  src: url('../assets/fonts/AbarLow-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AbarHigh';
+  src: url('../assets/fonts/AbarHigh-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHigh';
+  src: url('../assets/fonts/AbarHigh-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHigh';
+  src: url('../assets/fonts/AbarHigh-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Fonts */
+  --font-body: 'AbarLowFaNum', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'AbarMidFaNum', 'AbarLowFaNum', sans-serif;
+  --font-display: 'AbarHighFaNum', 'AbarMidFaNum', sans-serif;
+  --font-latin: 'AbarLow', 'AbarLowFaNum', sans-serif;
+  --font-latin-display: 'AbarHigh', 'AbarHighFaNum', sans-serif;
+
+  /* Surfaces */
+  --bg-canvas: #F4F1EC;
+  --bg-paper: #FAF8F5;
+  --bg-white: #FFFFFF;
+  --bg-studio: #ECEAE5;
+  --bg-studio-cool: #ECECEC;
+  --bg-kiln: #161614;
+  --bg-kiln-elevated: #222220;
+  --bg-footer: #4F5350;
+
+  /* Ink & Neutrals */
+  --ink-primary: #151614;
+  --ink-secondary: #484945;
+  --ink-muted: #76756F;
+  --ink-subtle: #9E9B94;
+  --ink-on-dark: #F4F1EC;
+  --ink-on-dark-muted: rgba(244, 241, 236, 0.72);
+
+  /* Hairline Borders */
+  --border-light: #DFDAD2;
+  --border-strong: #151614;
+  --border-dark-subtle: rgba(244, 241, 236, 0.18);
+  --border-footer: rgba(255, 255, 255, 0.22);
+
+  /* Accents (used sparingly like aassttiinn.ir) */
+  --accent-kiln: #A03026;
+  --accent-ochre: #8C583A;
+  --accent-sage: #586157;
+
+  /* Layout Metrics */
+  --container-max: 1440px;
+  --gutter-desktop: 64px;
+  --gutter-tablet: 32px;
+  --gutter-mobile: 20px;
+  --header-height: 108px;
+  --header-height-compact: 76px;
+
+  /* Motion */
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-base: 320ms;
+  --t-slow: 640ms;
+}

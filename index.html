@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farda Pottery | فردا پاتری — پورتفولیو و کارگاه سفالگری معاصر</title>
+  <meta
+    name="description"
+    content="فردا پاتری (Farda Pottery) — پورتفولیو و فروشگاه آنلاین کارگاه سفالگری معاصر. کالکشن‌های دست‌ساز استون‌ور، روایت هر اثر و ثبت سفارش آنلاین."
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       3-ZONE EDITORIAL STICKY HEADER (aassttiinn.ir inspired)
+       ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Start Zone (Right in RTL): Menu + Search -->
+      <div class="header-zone header-zone--start">
+        <button type="button" class="icon-action" id="openMenuBtn" aria-label="باز کردن منو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="15" y2="17"></line>
+          </svg>
+          <span class="icon-action__text">منو</span>
+        </button>
+        <button type="button" class="icon-action" id="openSearchBtn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span class="icon-action__text">جستجو</span>
+        </button>
+      </div>
+
+      <!-- Center Zone: Framed Bilingual Brand Mark + Primary Nav -->
+      <div class="header-center">
+        <a href="#home" class="brand-box" aria-label="صفحه اصلی فردا پاتری">
+          <span class="brand-box__fa">فردا</span>
+          <span class="brand-box__sep" aria-hidden="true"></span>
+          <span class="brand-box__en">FARDA POTTERY</span>
+        </a>
+        <nav class="header-nav" aria-label="منوی اصلی">
+          <a href="#collections" class="header-nav__link" data-nav="collections">کالکشن‌ها</a>
+          <a href="#archive" class="header-nav__link" data-nav="archive">آرشیو آثار</a>
+          <a href="#story" class="header-nav__link" data-nav="story">داستان استودیو</a>
+          <a href="#commission" class="header-nav__link" data-nav="commission">سفارش اختصاصی</a>
+        </nav>
+      </div>
+
+      <!-- End Zone (Left in RTL): Wishlist + Shopping Bag -->
+      <div class="header-zone header-zone--end">
+        <button type="button" class="icon-action" id="openWishlistBtn" aria-label="علاقه‌مندی‌ها">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M12 20.4l-1.2-1.1C5.6 14.6 2.5 11.7 2.5 8.1 2.5 5.2 4.8 3 7.6 3c1.6 0 3.2.8 4.4 2.1C13.2 3.8 14.8 3 16.4 3c2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.1 6.5-8.3 11.2L12 20.4z"></path>
+          </svg>
+          <span class="icon-action__text">نشان‌شده‌ها</span>
+          <span class="badge-count is-hidden" id="wishlistBadge">۰</span>
+        </button>
+        <button type="button" class="icon-action" id="openCartBtn" aria-label="سبد سفارش">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="icon-action__text">سبد سفارش</span>
+          <span class="badge-count is-hidden" id="cartBadge">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       DYNAMIC ROUTE OUTLET
+       ==================================================================== -->
+  <main id="app" class="site-main" aria-live="polite"></main>
+
+  <!-- ====================================================================
+       OLIVE-CHARCOAL FOOTER (aassttiinn.ir #4F5350 inspired)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-top__links">
+          <a href="#collections">کالکشن‌ها</a>
+          <a href="#archive">آرشیو و سفارش آثار</a>
+          <a href="#story">داستان کارگاه فردا</a>
+          <a href="#commission">سفارش اختصاصی و پروژه‌ها</a>
+          <a href="#cart">سبد سفارش</a>
+        </div>
+        <button type="button" class="back-to-top" id="backToTopBtn" aria-label="بازگشت به بالای صفحه">
+          ↑
+        </button>
+      </div>
+
+      <div class="footer-main">
+        <div>
+          <h3 class="footer-newsletter__title">دریافت خبرنامه کوره فردا</h3>
+          <p class="footer-newsletter__desc">
+            پیش از انتشار عمومی، از زمان باز شدن کوره، کالکشن‌های تازه و آثار تک‌نسخه باخبر شوید.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              id="newsletterEmail"
+              class="newsletter-input"
+              placeholder="نشانی ایمیل شما"
+              required
+              aria-label="نشانی ایمیل برای عضویت در خبرنامه"
+            />
+            <button type="submit" class="btn btn--ghost-light btn--sm">عضویت</button>
+          </form>
+        </div>
+
+        <div>
+          <span class="footer-col__title">ATELIER GUIDE</span>
+          <div class="footer-links-stack">
+            <button type="button" style="text-align:right" data-info-modal="shipping">راهنمای بسته‌بندی و ارسال ضدضربه</button>
+            <button type="button" style="text-align:right" data-info-modal="care">اصول نگهداری از ظروف استون‌ور</button>
+            <button type="button" style="text-align:right" data-info-modal="returns">قوانین تعویض و ضمانت سلامت</button>
+            <a href="#commission">همکاری با معماران و کافه‌ها</a>
+          </div>
+        </div>
+
+        <div class="footer-brand-seal">
+          <div class="footer-brand-box">
+            <span class="brand-box__fa">فردا</span>
+            <span class="brand-box__sep"></span>
+            <span class="brand-box__en">FARDA POTTERY</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-on-dark-muted); line-height:1.85;">
+            تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴<br />
+            بازدید حضوری از کارگاه با هماهنگی قبلی
+          </p>
+          <p class="en" style="font-size:0.8rem; color:var(--ink-on-dark-muted); letter-spacing:0.08em;">
+            @farda.pottery &nbsp;·&nbsp; studio@fardapottery.ir
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>پورتفولیو و فروشگاه آنلاین کارگاه سفالگری فردا — تمامی آثار دست‌ساز و شماره‌گذاری‌شده هستند.</span>
+        <span class="en" style="letter-spacing:0.12em;">© 2026 FARDA POTTERY ATELIER</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       SHARED BACKDROP + DRAWERS + SEARCH + LIGHTBOX + CONCIERGE
+       ==================================================================== -->
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- Navigation Menu Drawer (Right in RTL) -->
+  <aside class="drawer drawer--right" id="menuDrawer" aria-label="منوی ناوبری">
+    <div class="drawer__head">
+      <span class="drawer__title">FARDA POTTERY</span>
+      <button type="button" class="close-btn" data-close-overlays aria-label="بستن منو">×</button>
+    </div>
+    <div class="drawer__body" style="display:flex; flex-direction:column; gap:26px;">
+      <nav style="display:flex; flex-direction:column; gap:14px; font-family:var(--font-display); font-size:1.25rem; font-weight:700;">
+        <a href="#home" data-close-overlays>صفحه اصلی</a>
+        <a href="#collections" data-close-overlays>کالکشن‌ها و روایت‌ها</a>
+        <a href="#archive" data-close-overlays>آرشیو و سفارش همه آثار</a>
+        <a href="#story" data-close-overlays>داستان استودیو فردا</a>
+        <a href="#commission" data-close-overlays>سفارش اختصاصی</a>
+        <a href="#cart" data-close-overlays>سبد سفارش و تسویه</a>
+      </nav>
+      <div style="border-top:1px solid var(--border-light); padding-top:20px;">
+        <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:12px; text-align:right;">COLLECTIONS</span>
+        <div id="menuCollectionsList" style="display:flex; flex-direction:column; gap:10px; font-size:0.92rem;"></div>
+      </div>
+      <div style="border-top:1px solid var(--border-light); padding-top:20px; font-size:0.84rem; color:var(--ink-muted);">
+        تهران، کارگاه سفالگری فردا<br />
+        کد تخفیف خوش‌آمدگویی کلکسیونرها: <strong class="en" style="color:var(--ink-primary);">FARDA10</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick Cart Drawer (Left in RTL) -->
+  <aside class="drawer drawer--left" id="cartDrawer" aria-label="سبد سفارش">
+    <div class="drawer__head">
+      <span class="drawer__title">سبد سفارش شما</span>
+      <button type="button" class="close-btn" data-close-overlays aria-label="بستن سبد">×</button>
+    </div>
+    <div class="drawer__body" id="cartDrawerBody"></div>
+    <div class="drawer__foot" id="cartDrawerFoot"></div>
+  </aside>
+
+  <!-- Wishlist Drawer (Left in RTL) -->
+  <aside class="drawer drawer--left" id="wishlistDrawer" aria-label="آثار نشان‌شده">
+    <div class="drawer__head">
+      <span class="drawer__title">آثار نشان‌شده</span>
+      <button type="button" class="close-btn" data-close-overlays aria-label="بستن نشان‌شده‌ها">×</button>
+    </div>
+    <div class="drawer__body" id="wishlistDrawerBody"></div>
+  </aside>
+
+  <!-- Full-Width Search Modal -->
+  <section class="search-modal" id="searchModal" aria-label="جستجو در آثار">
+    <div class="container">
+      <div class="search-bar-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-bar-input"
+          placeholder="جستجو بر اساس نام اثر، کالکشن، لعاب یا کد (مثلاً: مونولیت، ماگ، اخرا، FP-01)..."
+        />
+        <button type="button" class="close-btn" data-close-overlays aria-label="بستن جستجو">×</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر اثر">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="بستن تصویر">×</button>
+    <img src="" alt="" class="lightbox__img" id="lightboxImg" />
+  </div>
+
+  <!-- Info Policy Modal (Shipping / Care / Returns) -->
+  <div class="info-modal" id="infoModal" role="dialog" aria-modal="true">
+    <div class="info-modal__box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:14px;">
+        <h3 id="infoModalTitle" class="fa-display" style="font-size:1.15rem; font-weight:700;"></h3>
+        <button type="button" class="close-btn" id="infoModalClose" aria-label="بستن">×</button>
+      </div>
+      <div id="infoModalBody" style="font-size:0.9rem; line-height:1.95; color:var(--ink-secondary);"></div>
+    </div>
+  </div>
+
+  <!-- Floating Studio Concierge Widget (aassttiinn.ir bottom-left charcoal button) -->
+  <div class="floating-concierge no-print">
+    <div class="concierge-popover" id="conciergePopover">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong class="fa-display" style="font-size:0.98rem;">گفت‌وگو با کارگاه فردا</strong>
+        <button type="button" id="closeConciergeBtn" style="font-size:1.1rem;" aria-label="بستن">×</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--ink-secondary); line-height:1.8;">
+        برای مشاوره انتخاب اثر، هماهنگی بازدید از کارگاه یا سفارش اختصاصی با ما در ارتباط باشید.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="#commission" class="btn btn--primary btn--sm btn--full" id="conciergeCommissionLink">ثبت درخواست سفارش اختصاصی</a>
+        <button type="button" class="btn btn--outline btn--sm btn--full" id="copyWhatsAppBtn">کپی شماره واتساپ کارگاه</button>
+      </div>
+    </div>
+    <button type="button" class="concierge-btn" id="conciergeToggle">
+      <span>گفتگو با کارگاه فردا</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="data/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
