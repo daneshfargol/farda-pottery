@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FARDA POTTERY — Interactive Portfolio, Editorial Collections & Order Flow
+   FARDA POTTERY ATELIER — Editorial Archive, Chapters & Order System
    ========================================================================== */
 (function () {
   'use strict';
@@ -47,7 +47,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(val));
     } catch {
-      /* ignore quota errors */
+      /* ignore */
     }
   }
 
@@ -129,7 +129,7 @@
     }, 3200);
   }
 
-  /* --- Cart & Wishlist Mutations --- */
+  /* --- Cart & Saved Works Mutations --- */
   function addToCart(pieceId, delta = 1) {
     const piece = getPiece(pieceId);
     if (!piece) return;
@@ -139,21 +139,21 @@
       const nextQty = existing.qty + delta;
       if (nextQty <= 0) {
         state.cart = state.cart.filter((i) => i.pieceId !== pieceId);
-        showToast(`«${piece.titleFa}» از سبد سفارش حذف شد.`);
+        showToast(`«${piece.titleFa}» از فهرست سفارش برداشته شد.`);
       } else if (nextQty > piece.stock) {
         showToast(
           piece.isOneOfAKind
-            ? `«${piece.titleFa}» اثر تک‌نسخه است و تنها ۱ عدد از آن موجود است.`
-            : `حداکثر موجودی فعلی این اثر ${toFaDigits(piece.stock)} عدد است.`
+            ? `«${piece.titleFa}» تک‌نسخه است و تنها ۱ عدد در آرشیو آتلیه موجود است.`
+            : `سقف موجودی فعلی این اثر در آتلیه ${toFaDigits(piece.stock)} عدد است.`
         );
         return;
       } else {
         existing.qty = nextQty;
-        if (delta > 0) showToast(`تعداد «${piece.titleFa}» در سبد به‌روزرسانی شد.`);
+        if (delta > 0) showToast(`تعداد «${piece.titleFa}» در فهرست سفارش به‌روز شد.`);
       }
     } else if (delta > 0) {
       state.cart.push({ pieceId, qty: 1 });
-      showToast(`«${piece.titleFa}» به سبد سفارش اضافه شد.`);
+      showToast(`«${piece.titleFa}» به فهرست سفارش افزوده شد.`);
     }
 
     saveJSON('farda_cart', state.cart);
@@ -167,7 +167,7 @@
     saveJSON('farda_cart', state.cart);
     syncHeaderBadges();
     renderCartDrawer();
-    if (piece) showToast(`«${piece.titleFa}» از سبد حذف شد.`);
+    if (piece) showToast(`«${piece.titleFa}» از فهرست سفارش حذف شد.`);
   }
 
   function toggleWishlist(pieceId) {
@@ -175,10 +175,10 @@
     if (!piece) return;
     if (state.wishlist.includes(pieceId)) {
       state.wishlist = state.wishlist.filter((id) => id !== pieceId);
-      showToast(`«${piece.titleFa}» از نشان‌شده‌ها برداشته شد.`);
+      showToast(`«${piece.titleFa}» از برگزیده‌ها برداشته شد.`);
     } else {
       state.wishlist.push(pieceId);
-      showToast(`«${piece.titleFa}» به آثار نشان‌شده اضافه شد.`);
+      showToast(`«${piece.titleFa}» به برگزیده‌های شما افزوده شد.`);
     }
     saveJSON('farda_wishlist', state.wishlist);
     syncHeaderBadges();
@@ -197,7 +197,7 @@
     wishBadge.classList.toggle('is-hidden', wishCount === 0);
   }
 
-  /* --- Reusable UI Fragments --- */
+  /* --- Reusable Architectural Piece Card --- */
   function renderPieceCard(piece, options = {}) {
     const col = getCollection(piece.collectionSlug);
     const imgIdx = state.cardImageIndex[piece.id] || 0;
@@ -207,15 +207,15 @@
 
     const quickControl = cartEntry
       ? `
-        <div class="inline-stepper" style="height:40px; border-color:var(--ink-primary);">
+        <div class="inline-stepper" style="height:40px; border-width:1px 0 0 0; border-color:var(--ink-primary);">
           <button type="button" class="inline-stepper__btn" data-cart-delta="${piece.id}:1" aria-label="افزایش تعداد">+</button>
-          <span class="inline-stepper__val" style="font-size:0.86rem;">${toFaDigits(cartEntry.qty)} در سبد</span>
+          <span class="inline-stepper__val" style="font-size:0.82rem;">${toFaDigits(cartEntry.qty)} در فهرست</span>
           <button type="button" class="inline-stepper__btn" data-cart-delta="${piece.id}:-1" aria-label="کاهش تعداد">−</button>
         </div>
       `
       : `
         <button type="button" class="quick-add-btn" data-cart-delta="${piece.id}:1">
-          <span>+ افزودن به سبد سفارش</span>
+          <span>+ افزودن به فهرست سفارش</span>
         </button>
       `;
 
@@ -233,8 +233,8 @@
             type="button"
             class="piece-card__wish ${isWished ? 'is-wished' : ''}"
             data-wish-toggle="${piece.id}"
-            aria-label="نشان کردن اثر"
-            title="افزودن به نشان‌شده‌ها"
+            aria-label="افزودن به برگزیده‌ها"
+            title="برگزیدن اثر"
           >
             ${isWished ? '♥' : '♡'}
           </button>
@@ -243,8 +243,8 @@
             piece.images.length > 1
               ? `
             <div class="piece-card__arrows">
-              <button type="button" class="card-arrow" data-card-slide="${piece.id}:prev" aria-label="تصویر قبلی">‹</button>
-              <button type="button" class="card-arrow" data-card-slide="${piece.id}:next" aria-label="تصویر بعدی">›</button>
+              <button type="button" class="card-arrow" data-card-slide="${piece.id}:prev" aria-label="نمای قبلی">‹</button>
+              <button type="button" class="card-arrow" data-card-slide="${piece.id}:next" aria-label="نمای بعدی">›</button>
             </div>
           `
               : ''
@@ -268,7 +268,7 @@
         <div class="piece-card__body">
           <div class="piece-card__meta-row">
             <a href="#collection/${piece.collectionSlug}" class="piece-card__collection">
-              مجموعه ${escapeHTML(col ? col.titleFa : '')}
+              فصل ${escapeHTML(col ? col.titleFa : '')}
             </a>
             <span class="piece-card__sku">${escapeHTML(piece.sku)}</span>
           </div>
@@ -276,11 +276,12 @@
           <span class="piece-card__en">${escapeHTML(piece.titleEn)}</span>
           ${
             options.showStorySnippet
-              ? `<p style="font-size:0.82rem; color:var(--ink-secondary); margin-top:4px; line-height:1.7;">${escapeHTML(piece.shortNoteFa)}</p>`
+              ? `<p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:4px; line-height:1.72;">${escapeHTML(piece.shortNoteFa)}</p>`
               : ''
           }
           <div class="piece-card__price">
-            ${formatPrice(piece.price)}<span>تومان</span>
+            <div>${formatPrice(piece.price)}<span>تومان</span></div>
+            <a href="#piece/${piece.id}" aria-label="مشاهده جزئیات" style="font-size:0.85rem; color:var(--ink-muted);">←</a>
           </div>
         </div>
       </article>
@@ -315,44 +316,44 @@
     const filteredHomePieces = filterByChip(DATA.pieces, state.homeChip).slice(0, 8);
 
     const chips = [
-      { id: 'all', label: 'همه آثار منتخب' },
-      { id: 'ready', label: 'آماده ارسال' },
+      { id: 'all', label: 'همه اشیاء' },
+      { id: 'ready', label: 'آماده تحویل' },
       { id: 'one-of-a-kind', label: 'تک‌نسخه' },
-      { id: 'limited', label: 'نسخه محدود' },
-      { id: 'handmade', label: 'دست‌ساز' },
-      { id: 'customizable', label: 'قابل شخصی‌سازی' }
+      { id: 'limited', label: 'تیراژ محدود' },
+      { id: 'handmade', label: 'دست‌ساخته' },
+      { id: 'customizable', label: 'ساخت به سفارش' }
     ];
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
         const colPieces = getPiecesByCollection(col.slug);
-        const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse' : '';
+        const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse editorial-split--dark' : '';
         return `
           <article class="editorial-split ${reverseClass}">
             <div class="editorial-split__media">
               <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
-                <img src="${escapeHTML(col.coverImage)}" alt="کالکشن ${escapeHTML(col.titleFa)}" class="editorial-split__img" loading="lazy" />
+                <img src="${escapeHTML(col.coverImage)}" alt="فصل ${escapeHTML(col.titleFa)}" class="editorial-split__img" loading="lazy" />
               </a>
-              <span class="editorial-split__index">COLLECTION ${col.number} / 04</span>
+              <span class="editorial-split__index">CHAPTER ${col.number} / 04</span>
             </div>
 
             <div class="editorial-split__content">
               <div class="editorial-split__kicker">
-                <span>COLLECTION ${col.number}</span>
+                <span>CHAPTER ${col.number}</span>
                 <span class="editorial-split__kicker-line"></span>
                 <span>${escapeHTML(col.yearFa)}</span>
               </div>
               <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
-              <h3 class="editorial-split__fa">کالکشن «${escapeHTML(col.titleFa)}»</h3>
+              <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
               <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
 
               <div class="editorial-split__specs">
                 <div>
-                  <span class="spec-mini__label">نوع خاک</span>
+                  <span class="spec-mini__label">کالبد خاک</span>
                   <span class="spec-mini__val">${escapeHTML(col.clayFa)}</span>
                 </div>
                 <div>
-                  <span class="spec-mini__label">لعاب</span>
+                  <span class="spec-mini__label">پوسته‌ی لعاب</span>
                   <span class="spec-mini__val">${escapeHTML(col.glazeFa)}</span>
                 </div>
                 <div>
@@ -362,8 +363,8 @@
               </div>
 
               <div>
-                <span style="display:block; font-size:0.76rem; color:var(--ink-muted); margin-bottom:10px;">
-                  آثار این مجموعه (${toFaDigits(colPieces.length)} اثر):
+                <span style="display:block; font-size:0.74rem; opacity:0.72; margin-bottom:9px;">
+                  اشیاء این فصل (${toFaDigits(colPieces.length)} اثر):
                 </span>
                 <div class="editorial-split__thumbs">
                   ${colPieces
@@ -381,7 +382,7 @@
 
               <div class="editorial-split__footer">
                 <a href="#collection/${col.slug}" class="link-line">
-                  ورود به کالکشن و خواندن روایت آثار
+                  مطالعه‌ی فصل و اشیاء این مجموعه
                 </a>
                 <div class="tag-row">
                   ${col.tags.map((t) => `<span class="tag-pill">${escapeHTML(t)}</span>`).join('')}
@@ -396,10 +397,10 @@
     const atelier = DATA.brand.atelier;
 
     return `
-      <!-- HERO: Quentin Marais × Monolith Full-Bleed Opening -->
+      <!-- HERO: Deep Obsidian Architectural Opening -->
       <section class="hero">
         <div class="hero__media">
-          <img src="${escapeHTML(hero.image)}" alt="Farda Pottery — کالکشن خاکستر و سنگ" class="hero__img" />
+          <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
           <div class="hero__scrim"></div>
         </div>
 
@@ -412,31 +413,54 @@
         <div class="container">
           <div class="hero__bottom">
             <div class="hero__caption">
-              <span class="hero__caption-kicker">FEATURED COLLECTION — ${featuredCol.number} / ${escapeHTML(featuredCol.titleEn)}</span>
+              <span class="hero__caption-kicker">EDITION ${featuredCol.number} — ${escapeHTML(featuredCol.titleEn)}</span>
               <p class="hero__caption-text">${escapeHTML(hero.leadFa)}</p>
             </div>
             <div class="hero__actions">
               <a href="#collection/${featuredCol.slug}" class="btn btn--ghost-light">
-                مشاهده کالکشن ${escapeHTML(featuredCol.titleFa)}
+                ورود به فصل ${escapeHTML(featuredCol.titleFa)}
               </a>
-              <a href="#archive" class="link-line link-line--light">آرشیو و سفارش آثار</a>
+              <a href="#archive" class="link-line link-line--light">مرور آرشیو اشیاء</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 2: Selected Works Strip + aassttiinn.ir Outline Filter Chips -->
+      <!-- MONOLITH CHAPTER INDEX BAR -->
+      <nav class="chapter-index-bar" aria-label="فهرست سریع فصل‌ها">
+        <div class="container">
+          <div class="chapter-index-bar__grid">
+            ${DATA.collections
+              .map(
+                (col) => `
+              <a href="#collection/${col.slug}" class="chapter-index-cell">
+                <div class="chapter-index-cell__left">
+                  <span class="chapter-index-cell__en">${escapeHTML(col.titleEn)}</span>
+                  <span class="chapter-index-cell__fa">${escapeHTML(col.titleFa)}</span>
+                </div>
+                <span class="chapter-index-cell__num">${col.number}</span>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </nav>
+
+      <!-- SECTION 2: Curated Selection From Latest Firing -->
       <section class="section">
         <div class="container">
-          <div class="section-head">
-            <span class="section-head__en">SELECTED OBJECTS — NEW IN THE KILN</span>
-            <h2 class="section-head__title">تازه‌های کارگاه فردا</h2>
-            <p class="section-head__desc">
-              آثار منتخب از آخرین پخت کوره؛ هر قطعه با دست شکل گرفته و با شناسنامه اثر ارسال می‌شود.
+          <div class="section-head section-head--ruled">
+            <div>
+              <span class="section-head__en">CURATED SELECTION — FROM THE LATEST FIRING</span>
+              <h2 class="section-head__title" style="margin-bottom:0;">گزیده‌ی آخرین پخت</h2>
+            </div>
+            <p class="section-head__desc" style="max-width:440px;">
+              قطعاتی محدود از تازه‌ترین گشایش کوره در آتلیه فردا؛ برای فضاهایی که سکوت و بافت در آن‌ها معنا دارد.
             </p>
           </div>
 
-          <div class="chip-bar" role="tablist" aria-label="فیلتر سریع آثار">
+          <div class="chip-bar" role="tablist" aria-label="پالایش اشیاء">
             ${chips
               .map(
                 (c) => `
@@ -455,9 +479,9 @@
           <div class="curated-frame">
             <aside class="vertical-rail" aria-hidden="true">
               <a href="#archive" class="vertical-rail__link">
-                <span class="en" style="letter-spacing:0.18em;">ALL OBJECTS</span>
+                <span class="en" style="letter-spacing:0.2em;">COMPLETE ARCHIVE</span>
                 <span class="vertical-rail__line"></span>
-                <span>مشاهده همه آثار</span>
+                <span>آرشیو کامل اشیاء</span>
               </a>
             </aside>
 
@@ -466,20 +490,23 @@
             </div>
           </div>
 
-          <div style="text-align:center; margin-top:48px;">
-            <a href="#archive" class="btn btn--outline">مشاهده کامل آرشیو و فیلتر پیشرفته (${toFaDigits(DATA.pieces.length)} اثر)</a>
+          <div style="text-align:left; margin-top:32px; padding-top:20px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <span style="font-size:0.82rem; color:var(--ink-muted);">نمایش ${toFaDigits(filteredHomePieces.length)} اثر از مجموع ${toFaDigits(DATA.pieces.length)} شیء ثبت‌شده در آرشیو آتلیه</span>
+            <a href="#archive" class="btn btn--outline">ورود به آرشیو کامل و پالایش پیشرفته ←</a>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: Collection-by-Collection Editorial Storytelling Splits -->
-      <section aria-label="کالکشن‌های فردا پاتری">
-        <div class="container" style="padding-bottom:44px;">
-          <div class="section-head" style="margin-bottom:0;">
-            <span class="section-head__en">COLLECTION BY COLLECTION</span>
-            <h2 class="section-head__title">روایت کالکشن‌ها</h2>
-            <p class="section-head__desc">
-              هر کالکشن از یک دغدغه‌ی بصری، نوع خاصی از خاک و تجربه‌ای تازه در لعاب‌زنی متولد شده است.
+      <!-- SECTION 3: Chapters of the Atelier (Alternating Smoked-Stone & Obsidian Splits) -->
+      <section aria-label="فصل‌های آتلیه فردا">
+        <div class="container" style="padding-bottom:32px;">
+          <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
+            <div>
+              <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
+              <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
+            </div>
+            <p class="section-head__desc" style="max-width:440px;">
+              هر مجموعه، تأملی مجزا بر یک خاک، یک کیمیای معدنی و یک سکون تازه در معماری فضا است.
             </p>
           </div>
         </div>
@@ -488,8 +515,8 @@
         </div>
       </section>
 
-      <!-- SECTION 4: Kiln Archive Numbered Ribbon (Monolith Reference) -->
-      <section class="kiln-ribbon" aria-label="فرآیند ساخت در کارگاه">
+      <!-- SECTION 4: Kiln Process Architectural Ribbon -->
+      <section class="kiln-ribbon" aria-label="مراحل شکل‌گیری در آتلیه">
         <div class="container">
           <div class="kiln-ribbon__grid">
             ${atelier.steps
@@ -510,42 +537,45 @@
         </div>
       </section>
 
-      <!-- SECTION 5: Atelier & Artist Hands Storytelling -->
+      <!-- SECTION 5: Atelier Statement & Tactile Craft -->
       <section class="atelier-section">
         <div class="container">
           <div class="atelier-grid">
             <div class="atelier-media">
               <div class="atelier-media__frame">
-                <img src="${escapeHTML(atelier.image)}" alt="کارگاه سفالگری فردا — دستان هنرمند روی چرخ" loading="lazy" />
+                <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — مکث دست بر خاک خام" loading="lazy" />
               </div>
               <div class="atelier-media__caption">
-                <span>کارگاه سفالگری فردا — تهران</span>
-                <span class="en" style="letter-spacing:0.14em;">HAND-THROWN STONEWARE</span>
+                <span>آتلیه فردا — تهران</span>
+                <span class="en" style="letter-spacing:0.16em;">FARDA POTTERY ATELIER</span>
               </div>
             </div>
 
             <div class="atelier-copy">
               <span class="section-head__en" style="margin-bottom:0;">${escapeHTML(atelier.eyebrowEn)}</span>
-              <h2 class="fa-display" style="font-size:clamp(1.7rem, 2.8vw, 2.4rem); font-weight:700; line-height:1.35;">
+              <h2 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.35rem); font-weight:700; line-height:1.3;">
                 ${escapeHTML(atelier.titleFa)}
               </h2>
               <blockquote class="atelier-quote">${escapeHTML(atelier.quoteFa)}</blockquote>
               ${atelier.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
-              <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:8px;">
-                <a href="#story" class="btn btn--primary">خواندن داستان کامل استودیو</a>
-                <a href="#commission" class="link-line">ثبت سفارش اختصاصی و پروژه‌ها</a>
+              <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:6px;">
+                <a href="#story" class="btn btn--primary">خواندن بیانیه‌ی کامل آتلیه</a>
+                <a href="#commission" class="link-line">درخواست همکاری و سفارش ویژه</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 6: Forms & Categories Index -->
+      <!-- SECTION 6: Object Typology — Seamless Architectural Grid -->
       <section class="section section--bordered">
         <div class="container">
-          <div class="section-head">
-            <span class="section-head__en">FORMS & CATEGORIES</span>
-            <h2 class="section-head__title">دسته‌بندی بر اساس فرم و کاربری</h2>
+          <div class="section-head section-head--ruled">
+            <div>
+              <span class="section-head__en">TYPOLOGY — OBJECT FORMS</span>
+              <h2 class="section-head__title" style="margin-bottom:0;">گونه‌شناسی فرم‌ها</h2>
+            </div>
+            <a href="#archive" class="link-line">مرور تمام اشیاء بر اساس گونه</a>
           </div>
 
           <div class="category-grid">
@@ -577,16 +607,16 @@
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb" aria-label="مسیر صفحه">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <span>کالکشن‌ها</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>فصل‌ها و مجموعه‌ها</span>
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">CURATED CERAMIC COLLECTIONS</span>
-            <h1 class="archive-header__title">کالکشن‌های فردا پاتری</h1>
+            <span class="archive-header__en">FARDA ATELIER — CURATED CHAPTERS</span>
+            <h1 class="archive-header__title">فصل‌ها و مجموعه‌های آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
-              مجموعه‌ها به‌صورت فصلی و در تعداد محدود شکل می‌گیرند. وارد هر کالکشن شوید تا داستان، جزئیات لعاب و آثار موجود آن را ببینید.
+              مجموعه‌ها به‌صورت فصلی و در تیراژ محدود متولد می‌شوند. وارد هر فصل شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
             </p>
           </header>
         </div>
@@ -595,27 +625,30 @@
           ${DATA.collections
             .map((col, idx) => {
               const pieces = getPiecesByCollection(col.slug);
+              const isDark = idx % 2 === 1;
               return `
-                <article class="editorial-split ${idx % 2 === 1 ? 'editorial-split--reverse' : ''}">
+                <article class="editorial-split ${isDark ? 'editorial-split--reverse editorial-split--dark' : ''}">
                   <div class="editorial-split__media">
                     <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
                       <img src="${escapeHTML(col.coverImage)}" alt="${escapeHTML(col.titleFa)}" class="editorial-split__img" />
                     </a>
-                    <span class="editorial-split__index">COLLECTION ${col.number}</span>
+                    <span class="editorial-split__index">CHAPTER ${col.number}</span>
                   </div>
                   <div class="editorial-split__content">
                     <div class="editorial-split__kicker">
-                      <span>COLLECTION ${col.number}</span>
+                      <span>CHAPTER ${col.number}</span>
                       <span class="editorial-split__kicker-line"></span>
                       <span>${escapeHTML(col.editionNoteFa)}</span>
                     </div>
                     <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
-                    <h3 class="editorial-split__fa">${escapeHTML(col.titleFa)}</h3>
+                    <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
                     <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
-                    <p class="editorial-split__story" style="font-size:0.88rem; color:var(--ink-muted);">${escapeHTML(col.storyExtendedFa[0])}</p>
+                    <p class="editorial-split__story" style="font-size:0.86rem; opacity:0.78;">${escapeHTML(col.storyExtendedFa[0])}</p>
                     <div class="editorial-split__footer">
-                      <a href="#collection/${col.slug}" class="btn btn--primary">مشاهده ${toFaDigits(pieces.length)} اثر این کالکشن</a>
-                      <span style="font-size:0.82rem; color:var(--ink-muted);">${escapeHTML(col.firingTempFa)}</span>
+                      <a href="#collection/${col.slug}" class="btn ${isDark ? 'btn--ghost-light' : 'btn--primary'}">
+                        مشاهده‌ی ${toFaDigits(pieces.length)} شیء این فصل
+                      </a>
+                      <span style="font-size:0.8rem; opacity:0.7;">${escapeHTML(col.firingTempFa)}</span>
                     </div>
                   </div>
                 </article>
@@ -638,10 +671,10 @@
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb" aria-label="مسیر صفحه">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <a href="#collections">کالکشن‌ها</a>
-            <span>›</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <a href="#collections">فصل‌ها و مجموعه‌ها</a>
+            <span>/</span>
             <span>${escapeHTML(col.titleFa)}</span>
           </nav>
 
@@ -652,28 +685,28 @@
 
             <div class="collection-hero__story-wrap">
               <div class="editorial-split__kicker">
-                <span>COLLECTION ${col.number} / 04</span>
+                <span>CHAPTER ${col.number} / 04</span>
                 <span class="editorial-split__kicker-line"></span>
                 <span>${escapeHTML(col.yearFa)}</span>
               </div>
               <h1 class="editorial-split__en" style="margin-bottom:-6px;">${escapeHTML(col.titleEn)}</h1>
-              <h2 class="fa-display" style="font-size:clamp(1.6rem, 2.8vw, 2.2rem); font-weight:700;">
-                کالکشن «${escapeHTML(col.titleFa)}»
+              <h2 class="fa-display" style="font-size:clamp(1.55rem, 2.7vw, 2.15rem); font-weight:700;">
+                فصل «${escapeHTML(col.titleFa)}»
               </h2>
-              <p style="font-family:var(--font-editorial); font-size:1.02rem; color:var(--ink-primary); line-height:1.9;">
+              <p style="font-family:var(--font-editorial); font-size:0.98rem; color:var(--ink-primary); line-height:1.9;">
                 ${escapeHTML(col.storyFa)}
               </p>
               ${col.storyExtendedFa
-                .map((p) => `<p style="font-size:0.92rem; color:var(--ink-secondary); line-height:2;">${escapeHTML(p)}</p>`)
+                .map((p) => `<p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.95;">${escapeHTML(p)}</p>`)
                 .join('')}
 
               <div class="dossier-table">
                 <div class="dossier-row">
-                  <span class="dossier-row__label">بدنه و نوع خاک</span>
+                  <span class="dossier-row__label">کالبد خاک</span>
                   <span class="dossier-row__val">${escapeHTML(col.clayFa)}</span>
                 </div>
                 <div class="dossier-row">
-                  <span class="dossier-row__label">ترکیب لعاب</span>
+                  <span class="dossier-row__label">کیمیای لعاب</span>
                   <span class="dossier-row__val">${escapeHTML(col.glazeFa)}</span>
                 </div>
                 <div class="dossier-row">
@@ -681,7 +714,7 @@
                   <span class="dossier-row__val">${escapeHTML(col.firingTempFa)}</span>
                 </div>
                 <div class="dossier-row">
-                  <span class="dossier-row__label">توضیح تیراژ</span>
+                  <span class="dossier-row__label">وضعیت تیراژ</span>
                   <span class="dossier-row__val">${escapeHTML(col.editionNoteFa)}</span>
                 </div>
               </div>
@@ -693,14 +726,14 @@
           </section>
 
           <section style="padding-bottom:84px;">
-            <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:36px;">
+            <div class="section-head section-head--ruled">
               <div>
-                <span class="section-head__en" style="margin-bottom:6px;">OBJECTS IN THIS COLLECTION</span>
-                <h2 class="fa-display" style="font-size:1.7rem; font-weight:700;">
-                  آثار مجموعه «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
+                <span class="section-head__en" style="margin-bottom:4px;">OBJECTS IN THIS CHAPTER</span>
+                <h2 class="fa-display" style="font-size:1.6rem; font-weight:700;">
+                  اشیاء فصل «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
                 </h2>
               </div>
-              <a href="#commission" class="link-line">درخواست ساخت نسخه اختصاصی از این کالکشن</a>
+              <a href="#commission" class="link-line">درخواست ساخت نسخه‌ی ویژه از این فصل</a>
             </div>
 
             <div class="pieces-grid pieces-grid--3col">
@@ -708,19 +741,19 @@
             </div>
           </section>
 
-          <section style="border-top:1px solid var(--border-light); padding-block:44px 80px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+          <section style="border-top:1px solid var(--ink-primary); padding-block:38px 76px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
             <div>
-              <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">NEXT COLLECTION</span>
-              <strong class="fa-display" style="font-size:1.35rem;">کالکشن بعدی: «${escapeHTML(nextCol.titleFa)}» — <span class="en">${escapeHTML(nextCol.titleEn)}</span></strong>
+              <span class="en-display" style="font-size:0.7rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">NEXT CHAPTER</span>
+              <strong class="fa-display" style="font-size:1.3rem;">فصل بعدی: «${escapeHTML(nextCol.titleFa)}» — <span class="en">${escapeHTML(nextCol.titleEn)}</span></strong>
             </div>
-            <a href="#collection/${nextCol.slug}" class="btn btn--outline">مشاهده کالکشن بعدی ←</a>
+            <a href="#collection/${nextCol.slug}" class="btn btn--outline">ورود به فصل بعدی ←</a>
           </section>
         </div>
       </div>
     `;
   }
 
-  /* --- 4. FULL ARCHIVE / CATALOG VIEW (aassttiinn.ir Filters + Density Toggle) --- */
+  /* --- 4. FULL ARCHIVE / CATALOG VIEW --- */
   function renderArchive() {
     const f = state.archive;
     let list = filterByChip(DATA.pieces, f.chip);
@@ -743,12 +776,12 @@
     }
 
     const chips = [
-      { id: 'all', label: 'همه آثار' },
-      { id: 'ready', label: 'آماده ارسال' },
+      { id: 'all', label: 'همه اشیاء' },
+      { id: 'ready', label: 'آماده تحویل' },
       { id: 'one-of-a-kind', label: 'تک‌نسخه' },
-      { id: 'limited', label: 'نسخه محدود' },
-      { id: 'handmade', label: 'دست‌ساز' },
-      { id: 'customizable', label: 'قابل شخصی‌سازی' }
+      { id: 'limited', label: 'تیراژ محدود' },
+      { id: 'handmade', label: 'دست‌ساخته' },
+      { id: 'customizable', label: 'ساخت به سفارش' }
     ];
 
     const gridClass = f.density === '2' ? 'pieces-grid pieces-grid--2col' : 'pieces-grid';
@@ -757,20 +790,20 @@
       <div class="page-offset">
         <div class="container" style="padding-bottom:96px;">
           <nav class="breadcrumb" aria-label="مسیر صفحه">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <span>آرشیو و سفارش آثار</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>آرشیو اشیاء</span>
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">COMPLETE CERAMIC ARCHIVE</span>
-            <h1 class="archive-header__title">آرشیو آثار فردا پاتری</h1>
+            <span class="archive-header__en">FARDA ATELIER — OBJECT ARCHIVE</span>
+            <h1 class="archive-header__title">آرشیو اشیاء آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
-              فیلتر بر اساس کالکشن، فرم، نوع لعاب و وضعیت موجودی. برای ثبت سفارش مستقیم روی هر اثر کلیک کنید.
+              پالایش بر اساس فصل، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
             </p>
           </header>
 
-          <div class="chip-bar" style="margin-bottom:28px;">
+          <div class="chip-bar chip-bar--centered" style="margin-bottom:26px;">
             ${chips
               .map(
                 (c) => `
@@ -788,18 +821,18 @@
 
           <div class="archive-controls">
             <div class="filter-selects">
-              <select class="select-box" id="filterCollection" aria-label="فیلتر کالکشن">
-                <option value="all" ${f.collection === 'all' ? 'selected' : ''}>همه کالکشن‌ها</option>
+              <select class="select-box" id="filterCollection" aria-label="پالایش فصل">
+                <option value="all" ${f.collection === 'all' ? 'selected' : ''}>همه فصل‌ها</option>
                 ${DATA.collections
                   .map(
                     (c) =>
-                      `<option value="${c.slug}" ${f.collection === c.slug ? 'selected' : ''}>کالکشن ${escapeHTML(c.titleFa)}</option>`
+                      `<option value="${c.slug}" ${f.collection === c.slug ? 'selected' : ''}>فصل ${escapeHTML(c.titleFa)}</option>`
                   )
                   .join('')}
               </select>
 
-              <select class="select-box" id="filterCategory" aria-label="فیلتر دسته‌بندی">
-                <option value="all" ${f.category === 'all' ? 'selected' : ''}>همه فرم‌ها</option>
+              <select class="select-box" id="filterCategory" aria-label="پالایش گونه">
+                <option value="all" ${f.category === 'all' ? 'selected' : ''}>همه گونه‌ها</option>
                 ${DATA.categories
                   .map(
                     (cat) =>
@@ -808,25 +841,25 @@
                   .join('')}
               </select>
 
-              <select class="select-box" id="filterGlaze" aria-label="فیلتر نوع لعاب">
-                <option value="all" ${f.glaze === 'all' ? 'selected' : ''}>همه نوع لعاب‌ها</option>
+              <select class="select-box" id="filterGlaze" aria-label="پالایش پوسته‌ی لعاب">
+                <option value="all" ${f.glaze === 'all' ? 'selected' : ''}>همه لعاب‌ها</option>
                 <option value="ash-matte" ${f.glaze === 'ash-matte' ? 'selected' : ''}>لعاب مات خاکستر و سنگ</option>
                 <option value="cream-speckle" ${f.glaze === 'cream-speckle' ? 'selected' : ''}>شیری و استخوانی نقطه‌دار</option>
                 <option value="dark-oxide" ${f.glaze === 'dark-oxide' ? 'selected' : ''}>اکسید تیره و ذغالی</option>
                 <option value="raw-ochre" ${f.glaze === 'raw-ochre' ? 'selected' : ''}>اخرا، ماسه‌ای و خاک خام</option>
               </select>
 
-              <select class="select-box" id="filterSort" aria-label="مرتب‌سازی">
-                <option value="curated" ${f.sort === 'curated' ? 'selected' : ''}>مرتب‌سازی: پیشنهاد استودیو</option>
-                <option value="ready-first" ${f.sort === 'ready-first' ? 'selected' : ''}>اولویت آثار آماده ارسال</option>
-                <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>کمترین قیمت</option>
-                <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>بیشترین قیمت</option>
+              <select class="select-box" id="filterSort" aria-label="چیدمان نمایش">
+                <option value="curated" ${f.sort === 'curated' ? 'selected' : ''}>چیدمان آتلیه</option>
+                <option value="ready-first" ${f.sort === 'ready-first' ? 'selected' : ''}>اولویت آثار آماده تحویل</option>
+                <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>کمترین بها</option>
+                <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>بیشترین بها</option>
               </select>
             </div>
 
             <div class="density-controls">
-              <span class="result-count">${toFaDigits(list.length)} اثر یافت شد</span>
-              <div class="density-toggle" role="group" aria-label="تغییر چیدمان شبکه">
+              <span class="result-count">${toFaDigits(list.length)} شیء در نمایش</span>
+              <div class="density-toggle" role="group" aria-label="تغییر مقیاس شبکه">
                 <button
                   type="button"
                   class="density-btn ${f.density === '2' ? 'is-active' : ''}"
@@ -843,7 +876,7 @@
                   type="button"
                   class="density-btn ${f.density === '4' ? 'is-active' : ''}"
                   data-density="4"
-                  title="نمای شبکه‌ای فشرده (۴ ستونه)"
+                  title="نمای آرشیوی (۴ ستونه)"
                   aria-label="نمای ۴ ستونه"
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -865,10 +898,10 @@
             list.length > 0
               ? `<div class="${gridClass}">${list.map((p) => renderPieceCard(p, { showStorySnippet: f.density === '2' })).join('')}</div>`
               : `
-                <div class="empty-box" style="border:1px solid var(--border-light); background:var(--bg-white);">
-                  <h3 class="empty-box__title">اثری با این فیلترها پیدا نشد</h3>
-                  <p class="empty-box__desc">می‌توانید فیلترها را بازنشانی کنید یا فرم دلخواهتان را در بخش سفارش اختصاصی ثبت نمایید.</p>
-                  <button type="button" class="btn btn--outline" id="resetFiltersBtn">پاک کردن همه فیلترها</button>
+                <div class="empty-box" style="border:1px solid var(--ink-primary); background:var(--bg-white);">
+                  <h3 class="empty-box__title">شیئی با این مشخصات در آرشیو یافت نشد</h3>
+                  <p class="empty-box__desc">می‌توانید پالایش‌ها را بازنشانی کنید یا فرم مدنظرتان را در بخش سفارش ویژه مطرح نمایید.</p>
+                  <button type="button" class="btn btn--outline" id="resetFiltersBtn">بازنشانی پالایش‌ها</button>
                 </div>
               `
           }
@@ -877,7 +910,7 @@
     `;
   }
 
-  /* --- 5. SINGLE ART PIECE DETAIL & ORDER VIEW (aassttiinn.ir UX) --- */
+  /* --- 5. SINGLE ART PIECE DETAIL & ORDER VIEW --- */
   function renderPieceDetail(pieceId) {
     const piece = getPiece(pieceId) || DATA.pieces[0];
     const col = getCollection(piece.collectionSlug);
@@ -897,7 +930,7 @@
       `
       : `
         <button type="button" class="btn btn--primary btn--full" style="height:52px;" data-cart-delta="${piece.id}:1">
-          + افزودن به سبد سفارش
+          + افزودن به فهرست سفارش
         </button>
       `;
 
@@ -905,10 +938,10 @@
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb" aria-label="مسیر صفحه">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <a href="#collection/${col.slug}">کالکشن ${escapeHTML(col.titleFa)}</a>
-            <span>›</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <a href="#collection/${col.slug}">فصل ${escapeHTML(col.titleFa)}</a>
+            <span>/</span>
             <span>${escapeHTML(piece.titleFa)}</span>
           </nav>
 
@@ -960,11 +993,11 @@
               </div>
             </div>
 
-            <!-- Left Column: Sticky Storytelling, Specs & Inline Order Controls -->
+            <!-- Left Column: Framed Atelier Dossier & Inline Order Controls -->
             <div class="piece-info">
               <div class="piece-info__top">
-                <span class="piece-sku-label">شناسه اثر در آرشیو: <span>${escapeHTML(piece.sku)}</span></span>
-                <button type="button" class="share-btn" id="sharePieceBtn">اشتراک‌گذاری لینک</button>
+                <span class="piece-sku-label">شناسه در آرشیو آتلیه: <span>${escapeHTML(piece.sku)}</span></span>
+                <button type="button" class="share-btn" id="sharePieceBtn">کپی لینک اثر</button>
               </div>
 
               <div>
@@ -973,7 +1006,7 @@
               </div>
 
               <a href="#collection/${col.slug}" class="piece-info__col-link">
-                از کالکشن «${escapeHTML(col.titleFa)}» (${escapeHTML(col.titleEn)}) ←
+                از فصل «${escapeHTML(col.titleFa)}» (${escapeHTML(col.titleEn)}) ←
               </a>
 
               <div class="piece-info__price-row">
@@ -981,16 +1014,15 @@
                 <span class="piece-availability">${escapeHTML(piece.leadTimeFa)}</span>
               </div>
 
-              <p style="font-size:0.88rem; color:var(--ink-secondary);">${escapeHTML(piece.shortNoteFa)}</p>
+              <p style="font-size:0.86rem; color:var(--ink-secondary);">${escapeHTML(piece.shortNoteFa)}</p>
 
-              <!-- Inline Add-to-Cart / Stepper + Wishlist Square -->
               <div class="purchase-bar">
                 ${purchaseActionHTML}
                 <button
                   type="button"
                   class="wishlist-square ${isWished ? 'is-wished' : ''}"
                   data-wish-toggle="${piece.id}"
-                  aria-label="افزودن به نشان‌شده‌ها"
+                  aria-label="افزودن به برگزیده‌ها"
                 >
                   ${isWished ? '♥' : '♡'}
                 </button>
@@ -1000,18 +1032,17 @@
                 cartEntry
                   ? `
                 <div class="post-add-bar">
-                  <span>این اثر در سبد سفارش شما ثبت شده است.</span>
-                  <a href="#cart">مشاهده سبد و تکمیل سفارش ←</a>
+                  <span>این اثر در فهرست سفارش شما ثبت شد.</span>
+                  <a href="#cart">مشاهده فهرست و تسویه ←</a>
                 </div>
               `
                   : ''
               }
 
-              <!-- Structured Accordions (aassttiinn.ir pattern) -->
               <div class="accordions">
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="true">
-                    <span>داستان این اثر</span>
+                    <span>روایت این شیء</span>
                     <span class="accordion-trigger__sign">−</span>
                   </button>
                   <div class="accordion-panel">
@@ -1021,13 +1052,13 @@
 
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>مشخصات فنی، خاک و ابعاد</span>
+                    <span>شناسنامه فنی، خاک و ابعاد</span>
                     <span class="accordion-trigger__sign">+</span>
                   </button>
                   <div class="accordion-panel" hidden>
                     <ul class="specs-list">
-                      <li><span>بدنه و خاک</span><strong>${escapeHTML(piece.clayFa)}</strong></li>
-                      <li><span>نوع لعاب</span><strong>${escapeHTML(piece.glazeLabelFa)}</strong></li>
+                      <li><span>کالبد خاک</span><strong>${escapeHTML(piece.clayFa)}</strong></li>
+                      <li><span>پوسته‌ی لعاب</span><strong>${escapeHTML(piece.glazeLabelFa)}</strong></li>
                       <li><span>دمای پخت کوره</span><strong>${escapeHTML(piece.firingTempFa)}</strong></li>
                       <li><span>ابعاد تقریبی</span><strong>${escapeHTML(piece.dimensionsFa)}</strong></li>
                       <li><span>وزن تقریبی</span><strong>${escapeHTML(piece.weightFa)}</strong></li>
@@ -1038,7 +1069,7 @@
 
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>مراقبت و نگهداری از سفال</span>
+                    <span>آیین نگهداری از سرامیک</span>
                     <span class="accordion-trigger__sign">+</span>
                   </button>
                   <div class="accordion-panel" hidden>
@@ -1048,21 +1079,21 @@
 
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>بسته‌بندی و ارسال ضدضربه</span>
+                    <span>بسته‌بندی گالری و ارسال ایمن</span>
                     <span class="accordion-trigger__sign">+</span>
                   </button>
                   <div class="accordion-panel" hidden>
                     <p>
-                      تمامی آثار فردا در بسته‌بندی دو لایه ضدضربه به همراه کارت شناسنامه و داستان دست‌نویس اثر ارسال می‌شوند. در صورت بروز هرگونه آسیب حین حمل‌ونقل، استودیو مسئولیت جایگزینی یا بازگشت کامل وجه را بر عهده می‌گیرد.
+                      تمامی آثار آتلیه فردا در بسته‌بندی دو لایه ضدضربه به همراه کارت شناسنامه و روایت دست‌نویس اثر عرضه می‌شوند. سلامت فیزیکی شیء تا لحظه‌ی تحویل در تمام ایران توسط آتلیه تضمین می‌شود.
                     </p>
                   </div>
                 </div>
               </div>
 
               <div class="trust-links">
-                <button type="button" data-info-modal="shipping">راهنمای ارسال</button>
-                <button type="button" data-info-modal="returns">ضمانت سلامت و بازگشت</button>
-                <a href="#commission" style="text-decoration:underline; text-underline-offset:4px;">درخواست ابعاد اختصاصی</a>
+                <button type="button" data-info-modal="shipping">پروتکل ارسال</button>
+                <button type="button" data-info-modal="returns">ضمانت سلامت تحویل</button>
+                <a href="#commission" style="text-decoration:underline; text-underline-offset:4px;">درخواست مقیاس اختصاصی</a>
               </div>
             </div>
           </section>
@@ -1071,12 +1102,12 @@
             related.length > 0
               ? `
             <section class="section section--tight section--bordered">
-              <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:32px; gap:16px;">
+              <div class="section-head section-head--ruled">
                 <div>
-                  <span class="section-head__en" style="margin-bottom:4px;">FROM THE SAME COLLECTION</span>
-                  <h2 class="fa-display" style="font-size:1.55rem; font-weight:700;">دیگر آثار مجموعه «${escapeHTML(col.titleFa)}»</h2>
+                  <span class="section-head__en" style="margin-bottom:4px;">FROM THE SAME CHAPTER</span>
+                  <h2 class="fa-display" style="font-size:1.5rem; font-weight:700;">دیگر اشیاء فصل «${escapeHTML(col.titleFa)}»</h2>
                 </div>
-                <a href="#collection/${col.slug}" class="link-line">مشاهده کامل کالکشن</a>
+                <a href="#collection/${col.slug}" class="link-line">مطالعه‌ی کامل فصل</a>
               </div>
               <div class="pieces-grid pieces-grid--3col">
                 ${related.map((p) => renderPieceCard(p)).join('')}
@@ -1090,30 +1121,30 @@
     `;
   }
 
-  /* --- 6. STUDIO STORY VIEW --- */
+  /* --- 6. ATELIER MANIFESTO VIEW --- */
   function renderStory() {
     const a = DATA.brand.atelier;
     return `
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <span>داستان استودیو فردا</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>بیانیه آتلیه فردا</span>
           </nav>
 
           <header class="archive-header">
             <span class="archive-header__en">ATELIER MANIFESTO — FARDA POTTERY</span>
-            <h1 class="archive-header__title">داستان کارگاه سفالگری فردا</h1>
+            <h1 class="archive-header__title">بیانیه‌ی آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               ${escapeHTML(DATA.brand.manifestoFa)}
             </p>
           </header>
 
-          <div class="atelier-grid" style="padding-block:32px 72px;">
+          <div class="atelier-grid" style="padding-block:28px 72px;">
             <div class="atelier-media">
               <div class="atelier-media__frame">
-                <img src="${escapeHTML(a.image)}" alt="کارگاه سفالگری فردا" />
+                <img src="${escapeHTML(a.image)}" alt="آتلیه فردا" />
               </div>
               <div class="atelier-media__caption">
                 <span>${escapeHTML(DATA.brand.studioAddressFa)}</span>
@@ -1124,11 +1155,11 @@
               <blockquote class="atelier-quote">${escapeHTML(a.quoteFa)}</blockquote>
               ${a.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
               <p class="atelier-text">
-                نام «فردا» برای ما یادآور مکثی است بین امروز و آنچه در کوره در حال دگرگونی است؛ جایی که گل خامِ نرم، طی بیست‌وچهار ساعت آتش به سنگی ماندگار تبدیل می‌شود. هر ظرف با شناسنامه‌ی کالکشن و نام دست‌سازنده به خانه‌ی شما راه می‌یابد.
+                نام «فردا» برای ما ایستگاهی است میان امروز و آنچه در سکوت کوره دگرگون می‌شود؛ جایی که خاک خامِ نرم، پس از بیست‌وچهار ساعت آتش، به حجمی ماندگار بدل می‌گردد. هر قطعه با شماره‌ی ثبت و شناسنامه‌ی آتلیه روانه‌ی خانه‌ی شما می‌شود.
               </p>
-              <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:8px;">
-                <a href="#collections" class="btn btn--primary">مشاهده کالکشن‌ها</a>
-                <a href="#commission" class="btn btn--outline">هماهنگی بازدید یا سفارش اختصاصی</a>
+              <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
+                <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
+                <a href="#commission" class="btn btn--outline">هماهنگی ملاقات یا سفارش ویژه</a>
               </div>
             </div>
           </div>
@@ -1158,7 +1189,7 @@
     `;
   }
 
-  /* --- 7. CART VIEW (aassttiinn.ir 2-Column Sharp Bordered Cart) --- */
+  /* --- 7. ORDER LIST / CART VIEW --- */
   function renderCart() {
     const totals = getCartTotals();
 
@@ -1167,20 +1198,20 @@
         <div class="page-offset">
           <div class="container" style="padding-bottom:96px;">
             <nav class="breadcrumb">
-              <a href="#home">خانه</a>
-              <span>›</span>
-              <span>سبد سفارش</span>
+              <a href="#home">صفحه نخست</a>
+              <span>/</span>
+              <span>فهرست سفارش</span>
             </nav>
 
             <div class="cart-box empty-box" style="max-width:760px; margin-inline:auto;">
-              <span class="en-display" style="font-size:0.74rem; color:var(--ink-muted);">YOUR BAG IS EMPTY</span>
-              <h1 class="empty-box__title">سبد سفارش شما در حال حاضر خالی است.</h1>
+              <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted);">ORDER LIST IS EMPTY</span>
+              <h1 class="empty-box__title">فهرست سفارش شما در حال حاضر خالی است.</h1>
               <p class="empty-box__desc">
-                کالکشن‌های فردا پاتری را مرور کنید و آثار دست‌ساز مورد نظرتان را به سبد سفارش اضافه نمایید.
+                فصل‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
               </p>
               <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
-                <a href="#archive" class="btn btn--primary">مشاهده آرشیو آثار</a>
-                <a href="#collections" class="btn btn--outline">مرور کالکشن‌ها</a>
+                <a href="#archive" class="btn btn--primary">ورود به آرشیو اشیاء</a>
+                <a href="#collections" class="btn btn--outline">مطالعه‌ی فصل‌ها</a>
               </div>
             </div>
           </div>
@@ -1201,7 +1232,7 @@
             <div>
               <a href="#piece/${piece.id}" class="cart-item__title">${escapeHTML(piece.titleFa)}</a>
               <div class="cart-item__meta">
-                کد ${escapeHTML(piece.sku)} &nbsp;·&nbsp; مجموعه ${escapeHTML(col ? col.titleFa : '')} &nbsp;·&nbsp; ${escapeHTML(piece.availabilityLabelFa)}
+                کد ${escapeHTML(piece.sku)} &nbsp;·&nbsp; فصل ${escapeHTML(col ? col.titleFa : '')} &nbsp;·&nbsp; ${escapeHTML(piece.availabilityLabelFa)}
               </div>
               <div class="cart-item__controls">
                 <div class="mini-stepper">
@@ -1209,7 +1240,7 @@
                   <span>${toFaDigits(entry.qty)}</span>
                   <button type="button" data-cart-delta="${piece.id}:-1" aria-label="کاهش">−</button>
                 </div>
-                <button type="button" class="remove-btn" data-cart-remove="${piece.id}">حذف از سبد</button>
+                <button type="button" class="remove-btn" data-cart-remove="${piece.id}">حذف از فهرست</button>
               </div>
             </div>
             <div class="cart-item__total">${formatPrice(piece.price * entry.qty)} تومان</div>
@@ -1222,35 +1253,34 @@
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <span>سبد سفارش</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>فهرست سفارش</span>
           </nav>
 
-          <div style="margin-bottom:28px;">
-            <span class="en-display" style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">ORDER BAG</span>
-            <h1 class="fa-display" style="font-size:clamp(1.7rem, 2.8vw, 2.3rem); font-weight:700;">
-              سبد سفارش شما (${toFaDigits(getCartCount())} اثر)
+          <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
+            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">ATELIER ORDER LIST</span>
+            <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.25rem); font-weight:700;">
+              فهرست سفارش شما (${toFaDigits(getCartCount())} شیء)
             </h1>
           </div>
 
           <div class="cart-layout">
-            <!-- Right Column: Items + Gift Wrap + Discount -->
-            <div style="display:flex; flex-direction:column; gap:20px;">
+            <div style="display:flex; flex-direction:column; gap:18px;">
               <div class="cart-box">
                 ${itemsHTML}
               </div>
 
-              <div style="border:1px solid var(--border-light); background:var(--bg-white); padding:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
-                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.88rem;">
+              <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">
                   <input type="checkbox" id="giftWrapToggle" ${state.giftWrap ? 'checked' : ''} style="accent-color:var(--ink-primary); width:16px; height:16px;" />
-                  <span>بسته‌بندی هدیه با کارت دست‌نویس داستان اثر (رایگان)</span>
+                  <span>بسته‌بندی هدیه‌ی آتلیه همراه با کارت دست‌نویس روایت شیء (رایگان)</span>
                 </label>
-                <span style="font-size:0.78rem; color:var(--ink-muted);">امکان درج متن دلخواه در مرحله بعد</span>
+                <span style="font-size:0.76rem; color:var(--ink-muted);">امکان ثبت یادداشت در گام بعد</span>
               </div>
 
-              <div style="border:1px solid var(--border-light); background:var(--bg-white); padding:20px;">
-                <label for="discountInput" class="field-label">کد تخفیف (برای تست: <span class="en">FARDA10</span>)</label>
+              <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px;">
+                <label for="discountInput" class="field-label">کد اختصاصی همراهان آتلیه (برای تست: <span class="en">FARDA10</span>)</label>
                 <div class="discount-row">
                   <input
                     type="text"
@@ -1262,21 +1292,20 @@
                   <button type="button" class="btn btn--outline btn--sm" id="applyDiscountBtn">اعمال کد</button>
                   ${
                     state.discountCode
-                      ? '<button type="button" class="btn btn--sm" style="border-color:var(--border-light);" id="clearDiscountBtn">حذف</button>'
+                      ? '<button type="button" class="btn btn--sm" style="border-color:var(--border-medium);" id="clearDiscountBtn">حذف</button>'
                       : ''
                   }
                 </div>
                 ${
                   totals.discountMeta
-                    ? `<p style="font-size:0.8rem; color:var(--accent-sage); margin-top:8px;">✓ ${escapeHTML(totals.discountMeta.labelFa)} اعمال شد.</p>`
+                    ? `<p style="font-size:0.8rem; color:var(--accent-sage); margin-top:8px; font-weight:600;">✓ ${escapeHTML(totals.discountMeta.labelFa)} اعمال شد.</p>`
                     : ''
                 }
               </div>
             </div>
 
-            <!-- Left Column: Shipping Method + Order Summary -->
             <aside class="cart-summary-panel">
-              <h2 class="fa-display" style="font-size:1.15rem; font-weight:700;">روش ارسال و خلاصه سفارش</h2>
+              <h2 class="fa-display" style="font-size:1.12rem; font-weight:700;">نحوه‌ی تحویل و خلاصه‌ی سفارش</h2>
 
               <div style="display:flex; flex-direction:column; gap:10px;">
                 ${DATA.shippingMethods
@@ -1304,13 +1333,13 @@
 
               <div class="summary-lines">
                 <div class="summary-line">
-                  <span>جمع کل آثار</span>
+                  <span>جمع بهای آثار</span>
                   <span>${formatPrice(totals.subtotal)} تومان</span>
                 </div>
                 ${
                   totals.discountAmount > 0
                     ? `
-                  <div class="summary-line" style="color:var(--accent-sage);">
+                  <div class="summary-line" style="color:var(--accent-sage); font-weight:600;">
                     <span>تخفیف (${escapeHTML(state.discountCode)})</span>
                     <span>− ${formatPrice(totals.discountAmount)} تومان</span>
                   </div>
@@ -1318,17 +1347,17 @@
                     : ''
                 }
                 <div class="summary-line">
-                  <span>هزینه بسته‌بندی ضدضربه و ارسال</span>
+                  <span>بسته‌بندی گالری و ارسال</span>
                   <span>${totals.isFreeShipping ? 'رایگان' : `${formatPrice(totals.shippingCost)} تومان`}</span>
                 </div>
                 <div class="summary-line summary-line--total">
-                  <span>مبلغ قابل پرداخت</span>
+                  <span>مبلغ نهایی</span>
                   <span>${formatPrice(totals.total)} تومان</span>
                 </div>
               </div>
 
-              <a href="#checkout" class="btn btn--primary btn--full">ادامه و تکمیل اطلاعات ارسال ←</a>
-              <a href="#archive" class="btn btn--outline btn--full btn--sm">ادامه مرور آثار</a>
+              <a href="#checkout" class="btn btn--primary btn--full">ادامه و ثبت نشانی تحویل ←</a>
+              <a href="#archive" class="btn btn--outline btn--full btn--sm">بازگشت به آرشیو اشیاء</a>
             </aside>
           </div>
         </div>
@@ -1336,7 +1365,7 @@
     `;
   }
 
-  /* --- 8. CHECKOUT VIEW (Ready for Payment Gateway Integration) --- */
+  /* --- 8. CHECKOUT VIEW --- */
   function renderCheckout() {
     if (state.cart.length === 0) {
       return renderCart();
@@ -1348,34 +1377,33 @@
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <a href="#cart">سبد سفارش</a>
-            <span>›</span>
-            <span>تکمیل اطلاعات و پرداخت</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <a href="#cart">فهرست سفارش</a>
+            <span>/</span>
+            <span>تکمیل و پرداخت</span>
           </nav>
 
-          <div style="margin-bottom:28px;">
-            <span class="en-display" style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">CHECKOUT & SHIPPING</span>
-            <h1 class="fa-display" style="font-size:clamp(1.7rem, 2.8vw, 2.25rem); font-weight:700;">تکمیل اطلاعات ارسال و ثبت سفارش</h1>
+          <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
+            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">CHECKOUT & DELIVERY</span>
+            <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.2rem); font-weight:700;">تکمیل نشانی تحویل و ثبت نهایی</h1>
           </div>
 
           <form id="checkoutForm" class="cart-layout">
-            <!-- Recipient & Payment Form -->
-            <div class="cart-box" style="display:flex; flex-direction:column; gap:26px;">
+            <div class="cart-box" style="display:flex; flex-direction:column; gap:24px;">
               <div>
-                <h2 class="fa-display" style="font-size:1.1rem; font-weight:700; margin-bottom:16px;">۱. مشخصات تحویل‌گیرنده</h2>
+                <h2 class="fa-display" style="font-size:1.08rem; font-weight:700; margin-bottom:16px;">۱. مشخصات تحویل‌گیرنده</h2>
                 <div class="form-grid">
                   <div>
                     <label class="field-label" for="coName">نام و نام خانوادگی *</label>
                     <input type="text" id="coName" name="fullName" class="field-input" required placeholder="مثلاً: سارا محمدی" />
                   </div>
                   <div>
-                    <label class="field-label" for="coPhone">شماره موبایل *</label>
+                    <label class="field-label" for="coPhone">شماره همراه *</label>
                     <input type="tel" id="coPhone" name="phone" class="field-input en" required placeholder="09123456789" />
                   </div>
                   <div>
-                    <label class="field-label" for="coEmail">نشانی ایمیل (برای ارسال رسید)</label>
+                    <label class="field-label" for="coEmail">نشانی ایمیل (برای نسخه‌ی دیجیتال رسید)</label>
                     <input type="email" id="coEmail" name="email" class="field-input en" placeholder="name@example.com" />
                   </div>
                   <div>
@@ -1391,36 +1419,35 @@
                     <input type="text" id="coPostal" name="postalCode" class="field-input en" required placeholder="1965412345" />
                   </div>
                   <div>
-                    <label class="field-label" for="coNote">یادداشت سفارش / متن کارت هدیه</label>
-                    <input type="text" id="coNote" name="note" class="field-input" placeholder="زمان مناسب تحویل یا متن کارت هدیه..." />
+                    <label class="field-label" for="coNote">یادداشت تحویل یا متن کارت هدیه</label>
+                    <input type="text" id="coNote" name="note" class="field-input" placeholder="زمان مناسب تحویل یا متن دلخواه کارت..." />
                   </div>
                 </div>
               </div>
 
-              <div style="border-top:1px solid var(--border-light); padding-top:22px;">
-                <h2 class="fa-display" style="font-size:1.1rem; font-weight:700; margin-bottom:14px;">۲. روش پرداخت</h2>
+              <div style="border-top:1px solid var(--ink-primary); padding-top:20px;">
+                <h2 class="fa-display" style="font-size:1.08rem; font-weight:700; margin-bottom:14px;">۲. روش پرداخت</h2>
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <label class="shipping-option is-selected">
                     <input type="radio" name="paymentMethod" value="gateway" checked />
                     <div>
                       <span class="shipping-option__title">پرداخت آنلاین از طریق درگاه بانکی (زرین‌پال / شاپرک)</span>
-                      <span class="shipping-option__meta">آماده اتصال به درگاه پرداخت — در نسخه دمو، سفارش بلافاصله با کد پیگیری ثبت می‌شود.</span>
+                      <span class="shipping-option__meta">آماده اتصال به درگاه پرداخت — در نسخه پیش‌نمایش، رسید و کد پیگیری بلافاصله صادر می‌شود.</span>
                     </div>
                   </label>
                   <label class="shipping-option">
                     <input type="radio" name="paymentMethod" value="transfer" />
                     <div>
-                      <span class="shipping-option__title">کارت‌به‌کارت مستقیم و هماهنگی با کارگاه فردا</span>
-                      <span class="shipping-option__meta">شماره کارت پس از ثبت سفارش در رسید نهایی نمایش داده می‌شود.</span>
+                      <span class="shipping-option__title">انتقال بانکی مستقیم و هماهنگی با آتلیه فردا</span>
+                      <span class="shipping-option__meta">اطلاعات واریز پس از ثبت سفارش در رسید نهایی درج می‌گردد.</span>
                     </div>
                   </label>
                 </div>
               </div>
             </div>
 
-            <!-- Order Summary Sidebar -->
             <aside class="cart-summary-panel">
-              <h2 class="fa-display" style="font-size:1.1rem; font-weight:700;">خلاصه نهایی سفارش</h2>
+              <h2 class="fa-display" style="font-size:1.08rem; font-weight:700;">خلاصه‌ی نهایی سفارش</h2>
 
               <div style="display:flex; flex-direction:column; gap:12px;">
                 ${state.cart
@@ -1430,7 +1457,7 @@
                     return `
                       <div style="display:flex; justify-content:space-between; gap:12px; font-size:0.84rem; align-items:center;">
                         <div style="display:flex; align-items:center; gap:10px;">
-                          <img src="${escapeHTML(p.images[0].src)}" alt="" style="width:44px; height:56px; object-fit:cover; border:1px solid var(--border-light);" />
+                          <img src="${escapeHTML(p.images[0].src)}" alt="" style="width:44px; height:56px; object-fit:cover; border:1px solid var(--ink-primary);" />
                           <div>
                             <strong style="display:block;">${escapeHTML(p.titleFa)}</strong>
                             <span style="color:var(--ink-muted);">تعداد: ${toFaDigits(entry.qty)}</span>
@@ -1445,12 +1472,12 @@
 
               <div class="summary-lines">
                 <div class="summary-line">
-                  <span>روش ارسال</span>
+                  <span>نحوه‌ی تحویل</span>
                   <span style="max-width:58%; text-align:left;">${escapeHTML(totals.shipping.titleFa.split('(')[0])}</span>
                 </div>
                 ${
                   state.giftWrap
-                    ? `<div class="summary-line"><span>بسته‌بندی هدیه و کارت داستان</span><span>رایگان ✓</span></div>`
+                    ? `<div class="summary-line"><span>بسته‌بندی هدیه و کارت روایت</span><span>رایگان ✓</span></div>`
                     : ''
                 }
                 <div class="summary-line">
@@ -1459,7 +1486,7 @@
                 </div>
                 ${
                   totals.discountAmount > 0
-                    ? `<div class="summary-line" style="color:var(--accent-sage);"><span>تخفیف</span><span>− ${formatPrice(totals.discountAmount)} تومان</span></div>`
+                    ? `<div class="summary-line" style="color:var(--accent-sage); font-weight:600;"><span>تخفیف</span><span>− ${formatPrice(totals.discountAmount)} تومان</span></div>`
                     : ''
                 }
                 <div class="summary-line">
@@ -1472,8 +1499,8 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn--primary btn--full">ثبت نهایی سفارش و صدور رسید</button>
-              <a href="#cart" class="btn btn--outline btn--full btn--sm">بازگشت به سبد سفارش</a>
+              <button type="submit" class="btn btn--primary btn--full">ثبت نهایی و صدور رسید آتلیه</button>
+              <a href="#cart" class="btn btn--outline btn--full btn--sm">بازگشت به فهرست سفارش</a>
             </aside>
           </form>
         </div>
@@ -1490,7 +1517,7 @@
           <div class="container">
             <div class="empty-box">
               <h1 class="empty-box__title">رسید سفارشی یافت نشد</h1>
-              <a href="#home" class="btn btn--primary">بازگشت به صفحه اصلی</a>
+              <a href="#home" class="btn btn--primary">بازگشت به صفحه نخست</a>
             </div>
           </div>
         </div>
@@ -1501,12 +1528,12 @@
       <div class="page-offset">
         <div class="container">
           <div class="receipt-card">
-            <span class="receipt-code">ORDER #${escapeHTML(order.id)}</span>
-            <h1 class="fa-display" style="font-size:1.75rem; font-weight:700; margin-bottom:10px;">
-              سفارش شما با موفقیت در کارگاه فردا ثبت شد
+            <span class="receipt-code">ATELIER ORDER #${escapeHTML(order.id)}</span>
+            <h1 class="fa-display" style="font-size:1.7rem; font-weight:700; margin-bottom:10px;">
+              سفارش شما با موفقیت در آتلیه فردا ثبت شد
             </h1>
-            <p style="font-size:0.92rem; color:var(--ink-secondary); margin-bottom:26px;">
-              سپاس از انتخاب شما، ${escapeHTML(order.customer.fullName)} عزیز. تیم کارگاه فردا برای هماهنگی نهایی بسته‌بندی و ارسال با شماره <span class="en">${escapeHTML(order.customer.phone)}</span> تماس خواهد گرفت.
+            <p style="font-size:0.9rem; color:var(--ink-secondary); margin-bottom:24px;">
+              سپاس از انتخاب شما، ${escapeHTML(order.customer.fullName)} گرامی. آتلیه فردا برای هماهنگی نهایی بسته‌بندی و تحویل با شماره <span class="en">${escapeHTML(order.customer.phone)}</span> تماس خواهد گرفت.
             </p>
 
             <div class="dossier-table" style="margin-bottom:26px;">
@@ -1515,7 +1542,7 @@
                 <span class="dossier-row__val">${escapeHTML(order.dateFa)}</span>
               </div>
               <div class="dossier-row">
-                <span class="dossier-row__label">روش ارسال</span>
+                <span class="dossier-row__label">نحوه‌ی تحویل</span>
                 <span class="dossier-row__val">${escapeHTML(order.shippingTitle)}</span>
               </div>
               <div class="dossier-row">
@@ -1524,36 +1551,36 @@
               </div>
               <div class="dossier-row">
                 <span class="dossier-row__label">روش پرداخت</span>
-                <span class="dossier-row__val">${order.paymentMethod === 'gateway' ? 'درگاه آنلاین (تاییدشده — نسخه دمو)' : 'کارت‌به‌کارت مستقیم با کارگاه'}</span>
+                <span class="dossier-row__val">${order.paymentMethod === 'gateway' ? 'درگاه آنلاین (تأییدشده — نسخه پیش‌نمایش)' : 'انتقال بانکی مستقیم با آتلیه'}</span>
               </div>
               ${
                 order.giftWrap
-                  ? `<div class="dossier-row"><span class="dossier-row__label">بسته‌بندی هدیه</span><span class="dossier-row__val">فعال به همراه کارت داستان اثر</span></div>`
+                  ? `<div class="dossier-row"><span class="dossier-row__label">بسته‌بندی هدیه</span><span class="dossier-row__val">فعال همراه با کارت روایت شیء</span></div>`
                   : ''
               }
             </div>
 
-            <h2 class="fa-display" style="font-size:1.05rem; font-weight:700; margin-bottom:14px;">اقلام سفارش</h2>
-            <div style="border:1px solid var(--border-light); padding:16px 20px; margin-bottom:24px;">
+            <h2 class="fa-display" style="font-size:1.05rem; font-weight:700; margin-bottom:12px;">اشیاء ثبت‌شده</h2>
+            <div style="border:1px solid var(--ink-primary); padding:16px 20px; margin-bottom:24px; background:var(--bg-canvas);">
               ${order.items
                 .map(
                   (item) => `
-                <div style="display:flex; justify-content:space-between; padding-block:8px; border-bottom:1px dashed var(--border-light); font-size:0.88rem;">
+                <div style="display:flex; justify-content:space-between; padding-block:8px; border-bottom:1px solid var(--border-light); font-size:0.86rem;">
                   <span>${escapeHTML(item.titleFa)} (<span class="en">${escapeHTML(item.sku)}</span>) × ${toFaDigits(item.qty)}</span>
                   <strong>${formatPrice(item.price * item.qty)} تومان</strong>
                 </div>
               `
                 )
                 .join('')}
-              <div style="display:flex; justify-content:space-between; padding-top:14px; font-size:1.05rem; font-weight:700;">
-                <span>جمع کل پرداختی</span>
+              <div style="display:flex; justify-content:space-between; padding-top:14px; font-size:1.04rem; font-weight:700;">
+                <span>جمع کل</span>
                 <span>${formatPrice(order.total)} تومان</span>
               </div>
             </div>
 
             <div class="no-print" style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button type="button" class="btn btn--primary" onclick="window.print()">چاپ یا ذخیره PDF رسید</button>
-              <a href="#home" class="btn btn--outline">بازگشت به گالری فردا</a>
+              <button type="button" class="btn btn--primary" onclick="window.print()">چاپ یا ذخیره‌ی PDF رسید</button>
+              <a href="#home" class="btn btn--outline">بازگشت به آتلیه فردا</a>
             </div>
           </div>
         </div>
@@ -1561,85 +1588,85 @@
     `;
   }
 
-  /* --- 10. BESPOKE COMMISSION / CUSTOM ORDER PAGE --- */
+  /* --- 10. BESPOKE COMMISSION PAGE --- */
   function renderCommission() {
     return `
       <div class="page-offset">
         <div class="container">
           <nav class="breadcrumb">
-            <a href="#home">خانه</a>
-            <span>›</span>
-            <span>سفارش اختصاصی</span>
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>سفارش ویژه</span>
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">BESPOKE & HOSPITALITY COMMISSIONS</span>
-            <h1 class="archive-header__title">سفارش اختصاصی و همکاری با پروژه‌ها</h1>
+            <span class="archive-header__en">BESPOKE & ARCHITECTURAL COMMISSIONS</span>
+            <h1 class="archive-header__title">سفارش ویژه و همکاری با فضاهای منتخب</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
-              طراحی و ساخت ظروف اختصاصی برای فضاهای مسکونی، معماران داخلی، گالری‌ها و کافه‌رستوران‌ها با انتخاب نوع خاک، ابعاد و طیف لعاب.
+              طراحی و اجرای اشیاء سرامیکی اختصاصی برای پروژه‌های معماری، گالری‌ها، فضاهای مسکونی و کافه‌رستوران‌ها بر پایه‌ی انتخاب خاک، مقیاس و کیمیای لعاب.
             </p>
           </header>
 
           <div class="commission-grid">
-            <div style="display:flex; flex-direction:column; gap:20px;">
-              <div style="aspect-ratio:4/5; border:1px solid var(--border-light); overflow:hidden; background:var(--bg-studio);">
-                <img src="assets/images/col-earth-ochre.jpg" alt="سفارش اختصاصی فردا پاتری" style="width:100%; height:100%; object-fit:cover;" />
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <div style="aspect-ratio:4/5; border:1px solid var(--ink-primary); overflow:hidden; background:var(--bg-studio);">
+                <img src="assets/images/col-earth-ochre.jpg" alt="سفارش ویژه آتلیه فردا" style="width:100%; height:100%; object-fit:cover;" />
               </div>
               <div class="dossier-table">
                 <div class="dossier-row">
-                  <span class="dossier-row__label">زمان آماده‌سازی سفارش‌های تکی</span>
+                  <span class="dossier-row__label">زمان اجرای اشیاء منفرد</span>
                   <span class="dossier-row__val">۲ تا ۳ هفته کاری</span>
                 </div>
                 <div class="dossier-row">
-                  <span class="dossier-row__label">ست‌های کافه و رستوران</span>
-                  <span class="dossier-row__val">۴ تا ۶ هفته کاری + تست لعاب</span>
+                  <span class="dossier-row__label">چیدمان‌های معماری و کافه</span>
+                  <span class="dossier-row__val">۴ تا ۶ هفته کاری + آزمون لعاب</span>
                 </div>
                 <div class="dossier-row">
-                  <span class="dossier-row__label">ارتباط مستقیم با کارگاه</span>
+                  <span class="dossier-row__label">مکاتبه با آتلیه</span>
                   <span class="dossier-row__val en">${escapeHTML(DATA.brand.email)}</span>
                 </div>
               </div>
             </div>
 
             <div class="cart-box" id="commissionFormWrap">
-              <h2 class="fa-display" style="font-size:1.2rem; font-weight:700; margin-bottom:6px;">فرم ثبت درخواست سفارش اختصاصی</h2>
-              <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:22px;">
-                ایده، ابعاد یا حال‌وهوای فضای خود را شرح دهید تا پیش‌طرح، نمونه لعاب و برآورد زمان برایتان ارسال شود.
+              <h2 class="fa-display" style="font-size:1.18rem; font-weight:700; margin-bottom:6px;">ثبت درخواست سفارش ویژه</h2>
+              <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:22px;">
+                مقیاس، حال‌وهوای فضا و تعداد مدنظرتان را بنویسید تا پیش‌طرح، تست لعاب و زمان‌بندی کوره برایتان ارسال گردد.
               </p>
 
               <form id="commissionForm" class="form-grid">
                 <div>
-                  <label class="field-label" for="cmName">نام و نام خانوادگی / نام مجموعه *</label>
-                  <input type="text" id="cmName" required class="field-input" placeholder="نام شما یا نام کافه/استودیو" />
+                  <label class="field-label" for="cmName">نام شما / نام دفتر یا مجموعه *</label>
+                  <input type="text" id="cmName" required class="field-input" placeholder="نام شما یا نام دفتر معماری / کافه" />
                 </div>
                 <div>
                   <label class="field-label" for="cmPhone">شماره تماس یا واتساپ *</label>
                   <input type="tel" id="cmPhone" required class="field-input en" placeholder="0912..." />
                 </div>
                 <div>
-                  <label class="field-label" for="cmType">نوع اثر یا پروژه</label>
+                  <label class="field-label" for="cmType">گونه‌ی درخواست</label>
                   <select id="cmType" class="field-select">
-                    <option>گلدان یا حجم دکوراتیو تک‌نسخه</option>
-                    <option>ست ظروف سرو خانگی (۴ تا ۱۲ نفره)</option>
-                    <option>ست ماگ و ظروف کافه / رستوران</option>
-                    <option>آثار حجمی برای پروژه معماری و گالری</option>
+                    <option>حجم یا گلدان تندیس‌وار تک‌نسخه</option>
+                    <option>چیدمان سفره و سرو خانگی (۴ تا ۱۲ نفره)</option>
+                    <option>طراحی ظروف اختصاصی کافه / رستوران</option>
+                    <option>اشیاء حجمی برای پروژه‌ی معماری یا نمایشگاه</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="cmGlaze">حال‌وهوای رنگ و لعاب دلخواه</label>
+                  <label class="field-label" for="cmGlaze">طیف خاک و لعاب مدنظر</label>
                   <select id="cmGlaze" class="field-select">
-                    <option>خاکستر و سنگ‌آهک مات (Ash & Monolith)</option>
-                    <option>شیری نقطه‌دار با لبه خام (Still Morning)</option>
+                    <option>خاکستر و سنگ‌آهک تمام‌مات (Ash & Monolith)</option>
+                    <option>شیری نقطه‌دار با لبه‌ی خام (Still Morning)</option>
                     <option>اکسید قهوه‌ای سوخته و اخرا (Earth Memory)</option>
-                    <option>ذغالی و طیف خاکی (Quiet Table)</option>
+                    <option>ذغالی و طیف لایه‌های زمین (Quiet Table)</option>
                   </select>
                 </div>
                 <div class="form-grid__full">
-                  <label class="field-label" for="cmDetails">توضیحات، ابعاد حدودی یا داستان پروژه *</label>
-                  <textarea id="cmDetails" rows="4" required class="field-textarea" placeholder="تعداد تقریبی، ابعاد مدنظر یا ویژگی‌های فضایی که اثر در آن قرار می‌گیرد..."></textarea>
+                  <label class="field-label" for="cmDetails">شرح پروژه، ابعاد و حال‌وهوای فضا *</label>
+                  <textarea id="cmDetails" rows="4" required class="field-textarea" placeholder="تعداد، ابعاد تقریبی، متریال محیط یا زمان تحویل مدنظرتان..."></textarea>
                 </div>
                 <div class="form-grid__full">
-                  <button type="submit" class="btn btn--primary btn--full">ارسال درخواست سفارش اختصاصی</button>
+                  <button type="submit" class="btn btn--primary btn--full">ارسال درخواست به آتلیه فردا</button>
                 </div>
               </form>
             </div>
@@ -1660,8 +1687,8 @@
     if (state.cart.length === 0) {
       body.innerHTML = `
         <div class="empty-box" style="padding:48px 12px;">
-          <p class="empty-box__desc">سبد سفارش شما خالی است.</p>
-          <a href="#archive" class="btn btn--outline btn--sm" data-close-overlays>مشاهده آثار</a>
+          <p class="empty-box__desc">فهرست سفارش شما خالی است.</p>
+          <a href="#archive" class="btn btn--outline btn--sm" data-close-overlays>ورود به آرشیو اشیاء</a>
         </div>
       `;
       foot.innerHTML = '';
@@ -1675,13 +1702,13 @@
         return `
           <div style="display:grid; grid-template-columns:68px 1fr; gap:14px; padding-block:14px; border-bottom:1px solid var(--border-light); align-items:center;">
             <a href="#piece/${p.id}" data-close-overlays>
-              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--border-light);" />
+              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--ink-primary);" />
             </a>
             <div>
-              <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:2px;">
+              <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.88rem; display:block; margin-bottom:2px;">
                 ${escapeHTML(p.titleFa)}
               </a>
-              <div style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:8px;">
+              <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:8px;">
                 ${formatPrice(p.price)} تومان
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -1699,12 +1726,12 @@
       .join('');
 
     foot.innerHTML = `
-      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.95rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.94rem;">
         <span>جمع آثار</span>
         <span>${formatPrice(totals.subtotal)} تومان</span>
       </div>
-      <a href="#checkout" class="btn btn--primary btn--full" data-close-overlays>تسویه و تکمیل سفارش</a>
-      <a href="#cart" class="btn btn--outline btn--full btn--sm" data-close-overlays>مشاهده صفحه کامل سبد</a>
+      <a href="#checkout" class="btn btn--primary btn--full" data-close-overlays>ثبت نشانی و تسویه</a>
+      <a href="#cart" class="btn btn--outline btn--full btn--sm" data-close-overlays>مشاهده‌ی کامل فهرست سفارش</a>
     `;
   }
 
@@ -1713,7 +1740,7 @@
     if (state.wishlist.length === 0) {
       body.innerHTML = `
         <div class="empty-box" style="padding:48px 12px;">
-          <p class="empty-box__desc">هنوز اثری را نشان نکرده‌اید. روی علامت قلب کنار هر اثر بزنید تا اینجا ذخیره شود.</p>
+          <p class="empty-box__desc">هنوز اثری را برنگزیده‌اید. با علامت قلب کنار هر اثر می‌توانید آن را اینجا نگه دارید.</p>
         </div>
       `;
       return;
@@ -1726,13 +1753,13 @@
         return `
           <div style="display:grid; grid-template-columns:68px 1fr; gap:14px; padding-block:14px; border-bottom:1px solid var(--border-light); align-items:center;">
             <a href="#piece/${p.id}" data-close-overlays>
-              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--border-light);" />
+              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--ink-primary);" />
             </a>
             <div>
-              <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.9rem; display:block;">${escapeHTML(p.titleFa)}</a>
-              <span style="font-size:0.82rem; color:var(--ink-muted); display:block; margin-bottom:8px;">${formatPrice(p.price)} تومان</span>
+              <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.88rem; display:block;">${escapeHTML(p.titleFa)}</a>
+              <span style="font-size:0.8rem; color:var(--ink-muted); display:block; margin-bottom:8px;">${formatPrice(p.price)} تومان</span>
               <div style="display:flex; gap:10px; align-items:center;">
-                <button type="button" class="btn btn--primary btn--sm" style="padding:6px 12px; font-size:0.78rem;" data-cart-delta="${p.id}:1">+ افزودن به سبد</button>
+                <button type="button" class="btn btn--primary btn--sm" style="padding:6px 12px; font-size:0.76rem;" data-cart-delta="${p.id}:1">+ افزودن به سفارش</button>
                 <button type="button" class="remove-btn" data-wish-toggle="${p.id}">حذف</button>
               </div>
             </div>
@@ -1765,17 +1792,17 @@
       : DATA.pieces.slice(0, 4);
 
     if (matches.length === 0) {
-      container.innerHTML = `<p style="grid-column:1/-1; color:var(--ink-muted); font-size:0.9rem;">اثری مطابق با «${escapeHTML(query)}» یافت نشد.</p>`;
+      container.innerHTML = `<p style="grid-column:1/-1; color:var(--ink-muted); font-size:0.88rem;">شیئی مطابق با «${escapeHTML(query)}» در آرشیو یافت نشد.</p>`;
       return;
     }
 
     container.innerHTML = matches
       .map(
         (p) => `
-      <a href="#piece/${p.id}" data-close-overlays style="display:flex; flex-direction:column; gap:8px; background:var(--bg-white); border:1px solid var(--border-light); padding:10px;">
+      <a href="#piece/${p.id}" data-close-overlays style="display:flex; flex-direction:column; gap:8px; background:var(--bg-white); border:1px solid var(--ink-primary); padding:10px;">
         <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:100%; aspect-ratio:3/4; object-fit:cover; background:var(--bg-studio-cool);" />
-        <strong style="font-size:0.86rem;">${escapeHTML(p.titleFa)}</strong>
-        <span style="font-size:0.78rem; color:var(--ink-muted);">${formatPrice(p.price)} تومان</span>
+        <strong style="font-size:0.84rem;">${escapeHTML(p.titleFa)}</strong>
+        <span style="font-size:0.76rem; color:var(--ink-muted);">${formatPrice(p.price)} تومان</span>
       </a>
     `
       )
@@ -1801,6 +1828,7 @@
     const { route } = parseHash();
     const isOverHero = route === 'home' && window.scrollY < 72;
     headerEl.classList.toggle('is-over-hero', isOverHero);
+    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
 
     document.querySelectorAll('.header-nav__link').forEach((link) => {
@@ -1867,7 +1895,7 @@
   }
 
   /* ========================================================================
-     OVERLAY CONTROLS & INFO MODALS
+     OVERLAY CONTROLS & PROTOCOL MODALS
      ======================================================================== */
   function closeAllOverlays() {
     overlayBackdrop.classList.remove('is-open');
@@ -1888,26 +1916,26 @@
 
   const INFO_TOPICS = {
     shipping: {
-      title: 'راهنمای بسته‌بندی و ارسال ضدضربه',
+      title: 'بسته‌بندی گالری و ارسال ایمن',
       body: `
-        <p>تمامی آثار سرامیکی فردا پاتری پیش از ارسال با لایه‌های حبابی ضخیم، فوم محافظ و کارتن پنج‌لایه بسته‌بندی می‌شوند تا در برابر ضربه کاملاً ایمن باشند.</p>
-        <p style="margin-top:12px;">• <strong>تهران:</strong> ارسال با پیک اختصاصی کارگاه طی ۱ تا ۲ روز کاری (امکان تحویل حضوری نیز فراهم است).</p>
-        <p style="margin-top:6px;">• <strong>سراسر ایران:</strong> ارسال با پست پیشتاز ویژه طی ۳ تا ۵ روز کاری — رایگان برای سفارش‌های بالای ۱۰ میلیون تومان.</p>
+        <p>تمامی اشیاء آتلیه فردا پیش از خروج از آرشیو با فوم محافظ، لایه‌های حبابی متراکم و کارتن پنج‌لایه بسته‌بندی می‌شوند.</p>
+        <p style="margin-top:12px;">• <strong>تهران:</strong> تحویل اختصاصی آتلیه طی ۱ تا ۲ روز کاری (امکان ملاقات و تحویل حضوری نیز فراهم است).</p>
+        <p style="margin-top:6px;">• <strong>سراسر ایران:</strong> ارسال پستی ویژه طی ۳ تا ۵ روز کاری — رایگان برای سفارش‌های بالای ۱۰ میلیون تومان.</p>
       `
     },
     care: {
-      title: 'اصول نگهداری از ظروف استون‌ور دست‌ساز',
+      title: 'آیین نگهداری از استون‌ور دست‌ساخته',
       body: `
-        <p>ظروف استون‌ور فردا در دمای بالای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و مقاومت بالایی در برابر رطوبت و استفاده‌ی روزمره دارند.</p>
-        <p style="margin-top:12px;">• برای حفظ بافت مات و لطافت لعاب‌های معدنی، شست‌وشوی دستی با آب ولرم و اسفنج نرم پیشنهاد می‌شود.</p>
-        <p style="margin-top:6px;">• از انتقال ناگهانی ظرف از یخچال به فر داغ (شوک حرارتی) خودداری نمایید.</p>
+        <p>اشیاء استون‌ور آتلیه فردا در دمای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و در برابر رطوبت و کاربری روزمره دوام بالایی دارند.</p>
+        <p style="margin-top:12px;">• برای حفظ لطافت مات و بافت معدنی لعاب، شست‌وشوی دستی با آب ولرم و اسفنج نرم توصیه می‌شود.</p>
+        <p style="margin-top:6px;">• از انتقال ناگهانی ظرف از سرمای یخچال به حرارت مستقیم (شوک حرارتی) پرهیز نمایید.</p>
       `
     },
     returns: {
-      title: 'قوانین تعویض و ضمانت سلامت ارسال',
+      title: 'ضمانت اصالت و سلامت تحویل',
       body: `
-        <p>سلامت فیزیکی تمامی آثار تا لحظه‌ی تحویل توسط کارگاه فردا تضمین می‌شود. در صورت بروز هرگونه شکستگی یا آسیب احتمالی هنگام حمل‌ونقل، کافی است تا ۲۴ ساعت پس از تحویل تصویر بسته را ارسال کنید تا قطعه جایگزین ساخته و ارسال شود یا مبلغ کامل عودت گردد.</p>
-        <p style="margin-top:12px;">همچنین به دلیل دست‌ساز بودن تمامی آثار، تفاوت‌های میلی‌متری در بافت لعاب و فرم، بخشی از اصالت و شناسنامه‌ی هر اثر است.</p>
+        <p>سلامت فیزیکی تمامی اشیاء تا لحظه‌ی تحویل در تمام شهرها توسط آتلیه فردا تضمین می‌شود. در صورت بروز هرگونه آسیب احتمالی در حمل‌ونقل، کافی است تا ۲۴ ساعت پس از تحویل تصویر بسته را ارسال کنید تا نسخه‌ی جایگزین آماده گردد یا مبلغ کامل بازگردانده شود.</p>
+        <p style="margin-top:12px;">تفاوت‌های ظریف در بافت لعاب و انحنای لبه‌ها نشانه‌ی دست‌ساخته بودن و شناسنامه‌ی یگانه‌ی هر شیء است.</p>
       `
     }
   };
@@ -1922,10 +1950,9 @@
   }
 
   /* ========================================================================
-     EVENT BINDING (DELEGATED + VIEW-SPECIFIC)
+     EVENT BINDING
      ======================================================================== */
   function bindViewEvents() {
-    // Archive select dropdowns
     const bindSelect = (id, key) => {
       const el = document.getElementById(id);
       if (el) {
@@ -1948,7 +1975,6 @@
       });
     }
 
-    // Share Piece Link
     const shareBtn = document.getElementById('sharePieceBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
@@ -1959,13 +1985,12 @@
       });
     }
 
-    // Cart page controls
     const giftToggle = document.getElementById('giftWrapToggle');
     if (giftToggle) {
       giftToggle.addEventListener('change', () => {
         state.giftWrap = giftToggle.checked;
         saveJSON('farda_gift_wrap', state.giftWrap);
-        showToast(state.giftWrap ? 'بسته‌بندی هدیه رایگان فعال شد.' : 'بسته‌بندی هدیه غیرفعال شد.');
+        showToast(state.giftWrap ? 'بسته‌بندی هدیه‌ی آتلیه فعال شد.' : 'بسته‌بندی هدیه غیرفعال شد.');
       });
     }
 
@@ -1993,10 +2018,10 @@
         if (DATA.discountCodes[val]) {
           state.discountCode = val;
           saveJSON('farda_discount', val);
-          showToast(`کد تخفیف ${val} با موفقیت اعمال شد.`);
+          showToast(`کد ${val} با موفقیت اعمال شد.`);
           renderCurrentRoute(true);
         } else {
-          showToast('کد تخفیف معتبر نیست. می‌توانید از FARDA10 استفاده کنید.');
+          showToast('کد واردشده معتبر نیست. می‌توانید از FARDA10 استفاده کنید.');
         }
       });
     }
@@ -2010,7 +2035,6 @@
       });
     }
 
-    // Checkout form submission
     const checkoutForm = document.getElementById('checkoutForm');
     if (checkoutForm) {
       checkoutForm.addEventListener('submit', (e) => {
@@ -2054,7 +2078,6 @@
         state.orders.unshift(orderRecord);
         saveJSON('farda_orders', state.orders);
 
-        // Clear cart
         state.cart = [];
         state.discountCode = '';
         saveJSON('farda_cart', []);
@@ -2067,7 +2090,6 @@
       });
     }
 
-    // Commission form submission
     const commissionForm = document.getElementById('commissionForm');
     if (commissionForm) {
       commissionForm.addEventListener('submit', (e) => {
@@ -2076,15 +2098,15 @@
         const type = document.getElementById('cmType').value;
         document.getElementById('commissionFormWrap').innerHTML = `
           <div class="empty-box" style="padding:36px 12px;">
-            <span class="receipt-code">COMMISSION RECEIVED</span>
-            <h2 class="empty-box__title">درخواست شما با موفقیت ثبت شد</h2>
+            <span class="receipt-code">COMMISSION REGISTERED</span>
+            <h2 class="empty-box__title">درخواست شما در آتلیه فردا ثبت شد</h2>
             <p class="empty-box__desc">
-              سپاس ${escapeHTML(name)} عزیز. درخواست «${escapeHTML(type)}» به کارگاه فردا ارسال شد و ظرف ۴۸ ساعت با شما برای بررسی نمونه لعاب و ابعاد تماس می‌گیریم.
+              سپاس ${escapeHTML(name)} گرامی. درخواست «${escapeHTML(type)}» ثبت شد و ظرف ۴۸ ساعت برای بررسی آزمون لعاب و مقیاس با شما تماس می‌گیریم.
             </p>
-            <a href="#collections" class="btn btn--primary">مرور کالکشن‌های موجود</a>
+            <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
           </div>
         `;
-        showToast('درخواست سفارش اختصاصی شما ثبت شد.');
+        showToast('درخواست سفارش ویژه ثبت شد.');
       });
     }
   }
@@ -2093,20 +2115,17 @@
   document.addEventListener('click', (e) => {
     const target = e.target;
 
-    // Close overlays
     if (target.closest('[data-close-overlays]')) {
       closeAllOverlays();
       return;
     }
 
-    // Info modal triggers
     const infoBtn = target.closest('[data-info-modal]');
     if (infoBtn) {
       openInfoModal(infoBtn.getAttribute('data-info-modal'));
       return;
     }
 
-    // Home filter chips
     const homeChip = target.closest('[data-home-chip]');
     if (homeChip) {
       state.homeChip = homeChip.getAttribute('data-home-chip');
@@ -2114,7 +2133,6 @@
       return;
     }
 
-    // Archive filter chips
     const archiveChip = target.closest('[data-archive-chip]');
     if (archiveChip) {
       state.archive.chip = archiveChip.getAttribute('data-archive-chip');
@@ -2122,7 +2140,6 @@
       return;
     }
 
-    // Archive grid density toggle
     const densityBtn = target.closest('[data-density]');
     if (densityBtn) {
       state.archive.density = densityBtn.getAttribute('data-density');
@@ -2130,7 +2147,6 @@
       return;
     }
 
-    // Card angle preview arrows
     const slideBtn = target.closest('[data-card-slide]');
     if (slideBtn) {
       e.preventDefault();
@@ -2153,7 +2169,6 @@
       return;
     }
 
-    // Piece detail gallery thumbnails
     const pieceImgBtn = target.closest('[data-piece-img]');
     if (pieceImgBtn) {
       state.pieceGalleryIndex = Number(pieceImgBtn.getAttribute('data-piece-img')) || 0;
@@ -2161,7 +2176,6 @@
       return;
     }
 
-    // Lightbox trigger
     const lightboxTrigger = target.closest('[data-lightbox-src]');
     if (lightboxTrigger) {
       const src = lightboxTrigger.getAttribute('data-lightbox-src');
@@ -2172,7 +2186,6 @@
       return;
     }
 
-    // Accordion toggle
     const accBtn = target.closest('[data-accordion-toggle]');
     if (accBtn) {
       const expanded = accBtn.getAttribute('aria-expanded') === 'true';
@@ -2184,7 +2197,6 @@
       return;
     }
 
-    // Cart add / stepper delta
     const cartDeltaBtn = target.closest('[data-cart-delta]');
     if (cartDeltaBtn) {
       e.preventDefault();
@@ -2194,7 +2206,6 @@
       return;
     }
 
-    // Cart remove
     const cartRemoveBtn = target.closest('[data-cart-remove]');
     if (cartRemoveBtn) {
       removeFromCart(cartRemoveBtn.getAttribute('data-cart-remove'));
@@ -2202,7 +2213,6 @@
       return;
     }
 
-    // Wishlist toggle
     const wishBtn = target.closest('[data-wish-toggle]');
     if (wishBtn) {
       e.preventDefault();
@@ -2214,13 +2224,12 @@
 
   /* --- Static Chrome Listeners --- */
   function initChrome() {
-    // Populate collections inside mobile menu drawer
     document.getElementById('menuCollectionsList').innerHTML = DATA.collections
       .map(
         (c) => `
       <a href="#collection/${c.slug}" data-close-overlays style="display:flex; justify-content:space-between; align-items:center;">
-        <span>${escapeHTML(c.numberFa)} — ${escapeHTML(c.titleFa)}</span>
-        <span class="en" style="font-size:0.72rem; color:var(--ink-muted); letter-spacing:0.12em;">${escapeHTML(c.titleEn)}</span>
+        <span>${escapeHTML(c.numberFa)} — فصل ${escapeHTML(c.titleFa)}</span>
+        <span class="en" style="font-size:0.7rem; color:var(--ink-muted); letter-spacing:0.14em;">${escapeHTML(c.titleEn)}</span>
       </a>
     `
       )
@@ -2262,17 +2271,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Newsletter form
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('newsletterEmail');
       if (email.value.trim()) {
-        showToast('عضویت شما در خبرنامه کوره فردا با موفقیت ثبت شد.');
+        showToast('نشانی شما در گاه‌نامه‌ی گشایش کوره ثبت شد.');
         email.value = '';
       }
     });
 
-    // Floating Studio Concierge
     const popover = document.getElementById('conciergePopover');
     document.getElementById('conciergeToggle').addEventListener('click', () => {
       popover.classList.toggle('is-open');
@@ -2287,11 +2294,10 @@
       if (navigator.clipboard) {
         navigator.clipboard.writeText(DATA.brand.whatsapp).catch(() => {});
       }
-      showToast(`شماره واتساپ کارگاه (${DATA.brand.whatsapp}) کپی شد.`);
+      showToast(`شماره واتساپ آتلیه (${DATA.brand.whatsapp}) کپی شد.`);
       popover.classList.remove('is-open');
     });
 
-    // Escape closes overlays
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAllOverlays();
     });
