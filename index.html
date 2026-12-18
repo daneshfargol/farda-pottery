@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218s" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218s" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218t" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218t" />
 </head>
 <body>
   <!-- ====================================================================
@@ -154,25 +154,33 @@
     </div>
 
     <div class="index-drawer__body">
-      <nav class="index-nav" aria-label="مسیرهای استودیو">
-        <a href="#story" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__text">
-            <span class="index-nav__fa">داستان ما</span>
-            <span class="index-nav__hint">شناخت خاک، دست و آتش ۱۲۴۰ درجه</span>
-          </span>
-          <span class="index-nav__arrow">←</span>
-        </a>
-
+      <nav class="index-nav" aria-label="مسیرهای فردا">
         <div class="index-nav__group">
           <a href="#archive" class="index-nav__link" style="border-bottom:none;" data-close-overlays>
             <span class="index-nav__text">
-              <span class="index-nav__fa">آثار ما</span>
+              <span class="index-nav__fa">آثار فردا</span>
               <span class="index-nav__hint">آرشیو کامل و انتخاب فصل‌ها</span>
             </span>
             <span class="index-nav__badge">۱۲ اثر</span>
           </a>
           <div class="index-submenu" id="menuCollectionsList"></div>
         </div>
+
+        <a href="#story" class="index-nav__link" data-close-overlays>
+          <span class="index-nav__text">
+            <span class="index-nav__fa">داستان فردا</span>
+            <span class="index-nav__hint">شناخت خاک، دست و آتش ۱۲۴۰ درجه</span>
+          </span>
+          <span class="index-nav__arrow">←</span>
+        </a>
+
+        <button type="button" class="index-nav__link" style="width:100%; text-align:right;" data-info-modal="contact" data-close-overlays>
+          <span class="index-nav__text">
+            <span class="index-nav__fa">ارتباط با فردا</span>
+            <span class="index-nav__hint">بازدید حضوری تهران، واتساپ و ایمیل</span>
+          </span>
+          <span class="index-nav__arrow">←</span>
+        </button>
 
         <a href="#journal" class="index-nav__link" data-close-overlays>
           <span class="index-nav__text">
@@ -269,7 +277,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218s"></script>
-  <script src="js/app.js?v=20261218s"></script>
+  <script src="data/catalog.js?v=20261218t"></script>
+  <script src="js/app.js?v=20261218t"></script>
 </body>
 </html>

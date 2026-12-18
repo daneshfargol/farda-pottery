@@ -2078,6 +2078,16 @@
         <p>سلامت فیزیکی تمامی اشیاء تا لحظه‌ی تحویل در تمام شهرها توسط فردا استودیو تضمین می‌شود. در صورت بروز هرگونه آسیب احتمالی در حمل‌ونقل، کافی است تا ۲۴ ساعت پس از تحویل تصویر بسته را ارسال کنید تا نسخه‌ی جایگزین آماده گردد یا مبلغ کامل بازگردانده شود.</p>
         <p style="margin-top:12px;">تفاوت‌های ظریف در بافت لعاب و انحنای لبه‌ها نشانه‌ی دست‌ساخته بودن و شناسنامه‌ی یگانه‌ی هر شیء است.</p>
       `
+    },
+    contact: {
+      title: 'ارتباط با فردا',
+      body: `
+        <p>برای هماهنگی بازدید حضوری از آرشیو، مشاوره‌ی انتخاب حجم برای فضا یا پیگیری سفارش با ما در تماس باشید:</p>
+        <p style="margin-top:14px;">• <strong>نشانی:</strong> تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴ (با وقت قبلی)</p>
+        <p style="margin-top:6px;">• <strong>واتساپ:</strong> <span class="en" dir="ltr">${DATA.brand.whatsapp}</span></p>
+        <p style="margin-top:6px;">• <strong>ایمیل:</strong> <span class="en">${DATA.brand.email}</span></p>
+        <p style="margin-top:6px;">• <strong>اینستاگرام:</strong> <span class="en">${DATA.brand.instagram}</span></p>
+      `
     }
   };
 
@@ -2236,14 +2246,17 @@
   document.addEventListener('click', (e) => {
     const target = e.target;
 
-    if (target.closest('[data-close-overlays]')) {
-      closeAllOverlays();
+    const infoBtn = target.closest('[data-info-modal]');
+    if (infoBtn) {
+      if (target.closest('[data-close-overlays]')) {
+        closeAllOverlays();
+      }
+      openInfoModal(infoBtn.getAttribute('data-info-modal'));
       return;
     }
 
-    const infoBtn = target.closest('[data-info-modal]');
-    if (infoBtn) {
-      openInfoModal(infoBtn.getAttribute('data-info-modal'));
+    if (target.closest('[data-close-overlays]')) {
+      closeAllOverlays();
       return;
     }
 
