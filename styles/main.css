@@ -117,14 +117,14 @@ ol {
 }
 
 .btn--primary {
-  background-color: var(--ink-primary);
-  color: var(--ink-on-dark);
-  border-color: var(--ink-primary);
+  background-color: var(--accent-terracotta);
+  color: #FCF9F4;
+  border-color: var(--accent-terracotta);
 }
 
 .btn--primary:hover {
-  background-color: #292926;
-  border-color: #292926;
+  background-color: var(--accent-kiln);
+  border-color: var(--accent-kiln);
 }
 
 .btn--outline {
@@ -524,12 +524,12 @@ ol {
   color: #fff;
 }
 
-/* Monolith Chapter Index Bar right under Hero */
+/* Sunlit Glaze Chapter Index Bar right under Hero (Replaces Harsh Black Slab) */
 .chapter-index-bar {
-  background-color: var(--bg-kiln);
-  color: var(--ink-on-dark);
-  border-top: 1px solid var(--border-dark-subtle);
-  border-bottom: 1px solid var(--ink-primary);
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .chapter-index-bar__grid {
@@ -538,21 +538,42 @@ ol {
 }
 
 .chapter-index-cell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 20px;
-  border-left: 1px solid var(--border-dark-subtle);
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  padding: 18px 22px;
+  border-left: 1px solid var(--border-light);
+  transition: background-color 200ms ease, color 200ms ease;
 }
+
+.chapter-index-cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  opacity: 0.85;
+  transition: height 180ms ease, opacity 180ms ease;
+}
+
+.chapter-index-cell:nth-child(1)::before { background-color: var(--accent-amber); }
+.chapter-index-cell:nth-child(2)::before { background-color: var(--accent-terracotta); }
+.chapter-index-cell:nth-child(3)::before { background-color: var(--accent-sage); }
+.chapter-index-cell:nth-child(4)::before { background-color: var(--accent-cobalt); }
 
 .chapter-index-cell:last-child {
   border-left: none;
 }
 
 .chapter-index-cell:hover {
-  background-color: var(--bg-kiln-elevated);
+  background-color: var(--bg-white);
+}
+
+.chapter-index-cell:hover::before {
+  height: 4px;
+  opacity: 1;
 }
 
 .chapter-index-cell__left {
@@ -565,22 +586,29 @@ ol {
   font-family: var(--font-latin);
   font-size: 0.68rem;
   letter-spacing: 0.2em;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-muted);
 }
 
 .chapter-index-cell__fa {
   font-family: var(--font-editorial);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-on-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .chapter-index-cell__num {
   font-family: var(--font-latin-display);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   letter-spacing: 0.14em;
-  color: rgba(234, 228, 220, 0.42);
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  opacity: 0.72;
 }
+
+.chapter-index-cell:nth-child(1) .chapter-index-cell__num { color: var(--accent-ochre); }
+.chapter-index-cell:nth-child(2) .chapter-index-cell__num { color: var(--accent-terracotta); }
+.chapter-index-cell:nth-child(3) .chapter-index-cell__num { color: var(--accent-sage); }
+.chapter-index-cell:nth-child(4) .chapter-index-cell__num { color: var(--accent-cobalt); }
 
 /* ==========================================================================
    SECTIONS & ARCHITECTURAL HEADINGS
@@ -716,9 +744,11 @@ ol {
 }
 
 .chip.is-active {
-  background-color: transparent;
-  color: var(--ink-primary);
+  background-color: rgba(200, 90, 50, 0.08);
+  color: var(--accent-kiln);
   font-weight: 700;
+  padding-inline: 12px;
+  border-radius: 6px 6px 0 0;
 }
 
 .chip.is-active::after {
@@ -1206,9 +1236,9 @@ ol {
 }
 
 .plaque-reserve-btn:hover {
-  background-color: var(--ink-primary);
-  color: var(--ink-on-dark);
-  border-color: var(--ink-primary);
+  background-color: var(--accent-terracotta);
+  color: #FCF9F4;
+  border-color: var(--accent-terracotta);
 }
 
 .plaque-reserve-btn:active {
@@ -1489,9 +1519,9 @@ ol {
    KILN PROCESS ARCHITECTURAL RIBBON
    ========================================================================== */
 .kiln-ribbon {
-  background-color: var(--bg-kiln);
+  background-color: var(--bg-footer);
   color: var(--ink-on-dark);
-  border-bottom: 1px solid var(--ink-primary);
+  border-bottom: 1px solid rgba(246, 241, 233, 0.14);
 }
 
 .kiln-ribbon__grid {
@@ -1524,7 +1554,7 @@ ol {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--ink-on-dark);
+  color: var(--accent-amber);
 }
 
 .kiln-cell__en {
