@@ -705,6 +705,15 @@
             <p class="wabi-study__sub">
               نگاهی نزدیک به بافت خاک‌های شاموت‌دار، لبه‌های دست‌ساز و کیمیای لعاب‌های معدنی در دمای ۱۲۴۰ درجه.
             </p>
+            <div class="wabi-swatches" aria-label="پالت لعاب‌های آتلیه">
+              <span class="wabi-swatch" style="background:#B7CFCF;" title="سلادون مه"></span>
+              <span class="wabi-swatch" style="background:#D3C75C;" title="اخرای لیمویی"></span>
+              <span class="wabi-swatch" style="background:#8BA2CD;" title="آبی دلفت"></span>
+              <span class="wabi-swatch" style="background:#E2987B;" title="تراکوتای هلویی"></span>
+              <span class="wabi-swatch" style="background:#37737D;" title="فیروزه‌ای کوره"></span>
+              <span class="wabi-swatch" style="background:#91222C;" title="قرمز اناری کوره"></span>
+              <span class="wabi-swatch" style="background:#704D3B;" title="رس گردویی"></span>
+            </div>
           </header>
 
           <div class="wabi-grid">

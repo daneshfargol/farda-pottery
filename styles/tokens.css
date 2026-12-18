@@ -131,39 +131,52 @@
   --font-latin: 'AbarLow', 'AbarLowFaNum', sans-serif;
   --font-latin-display: 'AbarHigh', 'AbarHighFaNum', sans-serif;
 
-  /* Sunlit Porcelain, Warm Linen & Deep Botanical-Slate Surfaces */
-  --bg-canvas: #F6F1E9;
-  --bg-paper: #EFE7DB;
-  --bg-white: #FCF9F4;
-  --bg-studio: #E7DDD0;
-  --bg-studio-cool: #EAE2D6;
-  --bg-kiln: #23201D;
-  --bg-kiln-elevated: #2F2A26;
-  --bg-footer: #212C28;
+  /* Editorial Bisque, Porcelain & Glazed Ceramic Surfaces */
+  --bg-canvas: #FAF3EA;
+  --bg-paper: #F4E6D6;
+  --bg-white: #FFFBF6;
+  --bg-studio: #EFE2D2;
+  --bg-studio-cool: #ECE8E1;
+  --bg-kiln: #28211C;
+  --bg-kiln-elevated: #3A2E27;
+  --bg-footer: #254B52;
 
-  /* Warm Roasted Umber Ink (Softer, Alive Contrast) */
-  --ink-primary: #2B241E;
-  --ink-secondary: #52473D;
-  --ink-muted: #786B5E;
-  --ink-subtle: #9A8D7F;
-  --ink-on-dark: #F6F1E9;
-  --ink-on-dark-muted: rgba(246, 241, 233, 0.72);
+  /* Warm Walnut-Espresso Ink (Editorial, Never Harsh Black) */
+  --ink-primary: #2F231D;
+  --ink-secondary: #5C4639;
+  --ink-muted: #7C6658;
+  --ink-subtle: #9A8577;
+  --ink-on-dark: #F8E6D2;
+  --ink-on-dark-muted: rgba(248, 230, 210, 0.76);
 
   /* Soft Architectural Borders */
-  --border-light: #DFD5C7;
-  --border-medium: #C4B7A6;
-  --border-strong: #2B241E;
-  --border-dark-subtle: rgba(246, 241, 233, 0.16);
-  --border-dark-strong: rgba(246, 241, 233, 0.36);
-  --border-footer: rgba(246, 241, 233, 0.18);
+  --border-light: #E4D4C1;
+  --border-medium: #CBB7A2;
+  --border-strong: #704D3B;
+  --border-dark-subtle: rgba(248, 230, 210, 0.18);
+  --border-dark-strong: rgba(248, 230, 210, 0.38);
+  --border-footer: rgba(248, 230, 210, 0.18);
 
-  /* Living Ceramic Glaze Accents */
-  --accent-kiln: #B04524;
-  --accent-terracotta: #C85A32;
-  --accent-ochre: #A6653B;
-  --accent-amber: #D99B52;
-  --accent-sage: #4F6F52;
-  --accent-cobalt: #365F70;
+  /* Living Artistic Ceramic Glaze Palette (From Atelier Moodboards) */
+  --glaze-teal: #37737D;
+  --glaze-mist: #B7CFCF;
+  --glaze-sage: #B6BEB1;
+  --glaze-slate: #7397A3;
+  --glaze-periwinkle: #8BA2CD;
+  --glaze-peach: #E2987B;
+  --glaze-ochre: #D3A345;
+  --glaze-citron: #D3C75C;
+  --glaze-oxblood: #91222C;
+  --glaze-walnut: #704D3B;
+  --glaze-bisque: #F8E6D2;
+
+  /* Semantic Aliases */
+  --accent-kiln: #91222C;
+  --accent-terracotta: #E2987B;
+  --accent-ochre: #D3A345;
+  --accent-amber: #D3A345;
+  --accent-sage: #37737D;
+  --accent-cobalt: #7397A3;
 
   /* Layout Metrics */
   --container-max: 1440px;
