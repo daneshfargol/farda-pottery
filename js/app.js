@@ -774,7 +774,7 @@
               ${atelier.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
               <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:6px;">
                 <a href="#story" class="btn btn--primary">خواندن بیانیه‌ی کامل آتلیه</a>
-                <a href="#commission" class="link-line">درخواست همکاری و سفارش ویژه</a>
+                <a href="#archive" class="link-line">مرور آرشیو اشیاء</a>
               </div>
             </div>
           </div>
@@ -947,7 +947,7 @@
                   اشیاء فصل «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
                 </h2>
               </div>
-              <a href="#commission" class="link-line">درخواست ساخت نسخه‌ی ویژه از این فصل</a>
+              <a href="#archive" class="link-line">مرور آرشیو کامل اشیاء</a>
             </div>
 
             <div class="pieces-grid pieces-grid--3col">
@@ -1117,7 +1117,7 @@
               : `
                 <div class="empty-box" style="border:1px solid var(--ink-primary); background:var(--bg-white);">
                   <h3 class="empty-box__title">شیئی با این مشخصات در آرشیو یافت نشد</h3>
-                  <p class="empty-box__desc">می‌توانید پالایش‌ها را بازنشانی کنید یا فرم مدنظرتان را در بخش سفارش ویژه مطرح نمایید.</p>
+                  <p class="empty-box__desc">می‌توانید پالایش‌ها را بازنشانی کنید تا همه‌ی اشیاء آرشیو دوباره نمایش داده شوند.</p>
                   <button type="button" class="btn btn--outline" id="resetFiltersBtn">بازنشانی پالایش‌ها</button>
                 </div>
               `
@@ -1310,7 +1310,7 @@
               <div class="trust-links">
                 <button type="button" data-info-modal="shipping">پروتکل ارسال</button>
                 <button type="button" data-info-modal="returns">ضمانت سلامت تحویل</button>
-                <a href="#commission" style="text-decoration:underline; text-underline-offset:4px;">درخواست مقیاس اختصاصی</a>
+                <button type="button" data-info-modal="care">آیین نگهداری</button>
               </div>
             </div>
           </section>
@@ -1376,7 +1376,7 @@
               </p>
               <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
                 <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
-                <a href="#commission" class="btn btn--outline">هماهنگی ملاقات یا سفارش ویژه</a>
+                <a href="#archive" class="btn btn--outline">آرشیو کامل اشیاء</a>
               </div>
             </div>
           </div>
@@ -1805,94 +1805,6 @@
     `;
   }
 
-  /* --- 10. BESPOKE COMMISSION PAGE --- */
-  function renderCommission() {
-    return `
-      <div class="page-offset">
-        <div class="container">
-          <nav class="breadcrumb">
-            <a href="#home">صفحه نخست</a>
-            <span>/</span>
-            <span>سفارش ویژه</span>
-          </nav>
-
-          <header class="archive-header">
-            <span class="archive-header__en">BESPOKE & ARCHITECTURAL COMMISSIONS</span>
-            <h1 class="archive-header__title">سفارش ویژه و همکاری با فضاهای منتخب</h1>
-            <p class="section-head__desc" style="margin-inline:auto;">
-              طراحی و اجرای اشیاء سرامیکی اختصاصی برای پروژه‌های معماری، گالری‌ها، فضاهای مسکونی و کافه‌رستوران‌ها بر پایه‌ی انتخاب خاک، مقیاس و کیمیای لعاب.
-            </p>
-          </header>
-
-          <div class="commission-grid">
-            <div style="display:flex; flex-direction:column; gap:18px;">
-              <div style="aspect-ratio:4/5; border:1px solid var(--ink-primary); overflow:hidden; background:var(--bg-studio);">
-                <img src="assets/images/col-earth-ochre.jpg" alt="سفارش ویژه آتلیه فردا" style="width:100%; height:100%; object-fit:cover;" />
-              </div>
-              <div class="dossier-table">
-                <div class="dossier-row">
-                  <span class="dossier-row__label">زمان اجرای اشیاء منفرد</span>
-                  <span class="dossier-row__val">۲ تا ۳ هفته کاری</span>
-                </div>
-                <div class="dossier-row">
-                  <span class="dossier-row__label">چیدمان‌های معماری و کافه</span>
-                  <span class="dossier-row__val">۴ تا ۶ هفته کاری + آزمون لعاب</span>
-                </div>
-                <div class="dossier-row">
-                  <span class="dossier-row__label">مکاتبه با آتلیه</span>
-                  <span class="dossier-row__val en">${escapeHTML(DATA.brand.email)}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="cart-box" id="commissionFormWrap">
-              <h2 class="fa-display" style="font-size:1.18rem; font-weight:700; margin-bottom:6px;">ثبت درخواست سفارش ویژه</h2>
-              <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:22px;">
-                مقیاس، حال‌وهوای فضا و تعداد مدنظرتان را بنویسید تا پیش‌طرح، تست لعاب و زمان‌بندی کوره برایتان ارسال گردد.
-              </p>
-
-              <form id="commissionForm" class="form-grid">
-                <div>
-                  <label class="field-label" for="cmName">نام شما / نام دفتر یا مجموعه *</label>
-                  <input type="text" id="cmName" required class="field-input" placeholder="نام شما یا نام دفتر معماری / کافه" />
-                </div>
-                <div>
-                  <label class="field-label" for="cmPhone">شماره تماس یا واتساپ *</label>
-                  <input type="tel" id="cmPhone" required class="field-input en" placeholder="0912..." />
-                </div>
-                <div>
-                  <label class="field-label" for="cmType">گونه‌ی درخواست</label>
-                  <select id="cmType" class="field-select">
-                    <option>حجم یا گلدان تندیس‌وار تک‌نسخه</option>
-                    <option>چیدمان سفره و سرو خانگی (۴ تا ۱۲ نفره)</option>
-                    <option>طراحی ظروف اختصاصی کافه / رستوران</option>
-                    <option>اشیاء حجمی برای پروژه‌ی معماری یا نمایشگاه</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="cmGlaze">طیف خاک و لعاب مدنظر</label>
-                  <select id="cmGlaze" class="field-select">
-                    <option>خاکستر و سنگ‌آهک تمام‌مات (Ash & Monolith)</option>
-                    <option>شیری نقطه‌دار با لبه‌ی خام (Still Morning)</option>
-                    <option>اکسید قهوه‌ای سوخته و اخرا (Earth Memory)</option>
-                    <option>ذغالی و طیف لایه‌های زمین (Quiet Table)</option>
-                  </select>
-                </div>
-                <div class="form-grid__full">
-                  <label class="field-label" for="cmDetails">شرح پروژه، ابعاد و حال‌وهوای فضا *</label>
-                  <textarea id="cmDetails" rows="4" required class="field-textarea" placeholder="تعداد، ابعاد تقریبی، متریال محیط یا زمان تحویل مدنظرتان..."></textarea>
-                </div>
-                <div class="form-grid__full">
-                  <button type="submit" class="btn btn--primary btn--full">ارسال درخواست به آتلیه فردا</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
   /* ========================================================================
      DRAWERS & SEARCH RENDERERS
      ======================================================================== */
@@ -2093,9 +2005,6 @@
         break;
       case 'receipt':
         html = renderReceipt(param);
-        break;
-      case 'commission':
-        html = renderCommission();
         break;
       case 'home':
       default:
@@ -2306,26 +2215,6 @@
         window.location.hash = `#receipt/${orderId}`;
       });
     }
-
-    const commissionForm = document.getElementById('commissionForm');
-    if (commissionForm) {
-      commissionForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('cmName').value;
-        const type = document.getElementById('cmType').value;
-        document.getElementById('commissionFormWrap').innerHTML = `
-          <div class="empty-box" style="padding:36px 12px;">
-            <span class="receipt-code">COMMISSION REGISTERED</span>
-            <h2 class="empty-box__title">درخواست شما در آتلیه فردا ثبت شد</h2>
-            <p class="empty-box__desc">
-              سپاس ${escapeHTML(name)} گرامی. درخواست «${escapeHTML(type)}» ثبت شد و ظرف ۴۸ ساعت برای بررسی آزمون لعاب و مقیاس با شما تماس می‌گیریم.
-            </p>
-            <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
-          </div>
-        `;
-        showToast('درخواست سفارش ویژه ثبت شد.');
-      });
-    }
   }
 
   /* --- Global Delegated Click Listener --- */
@@ -2517,9 +2406,6 @@
       popover.classList.toggle('is-open');
     });
     document.getElementById('closeConciergeBtn').addEventListener('click', () => {
-      popover.classList.remove('is-open');
-    });
-    document.getElementById('conciergeCommissionLink').addEventListener('click', () => {
       popover.classList.remove('is-open');
     });
     document.getElementById('copyWhatsAppBtn').addEventListener('click', () => {

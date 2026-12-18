@@ -2612,14 +2612,6 @@ ol {
   margin-bottom: 16px;
 }
 
-.commission-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 44px;
-  align-items: start;
-  padding-bottom: 92px;
-}
-
 /* ==========================================================================
    DEEP CHARRED OLIVE-BASALT FOOTER (#1B1D1B)
    ========================================================================== */
@@ -3106,7 +3098,6 @@ body.is-hero-top .floating-concierge {
   .collection-hero,
   .piece-detail,
   .cart-layout,
-  .commission-grid,
   .footer-main {
     grid-template-columns: 1fr;
   }
