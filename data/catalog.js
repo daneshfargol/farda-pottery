@@ -18,7 +18,7 @@ window.FARDA_DATA = {
     manifestoFa:
       'خاک، حافظه‌ی فشرده‌ی زمین است. در آتلیه فردا، هر شیء در تقاطع سکوت دست و داغِ ۱۲۴۰ درجه‌ی کوره شکل می‌گیرد؛ نه برای پُر کردن فضا، که برای ساختن مکثی ماندگار در آن.',
     hero: {
-      eyebrowEn: 'FARDA ATELIER — TEHRAN',
+      eyebrowEn: 'TEHRAN — CERAMIC OBJECTS',
       titleEn: 'FARDA ATELIER',
       titleFa: 'حجم‌های خاموش؛ مابین خاک، سایه و آتش',
       leadFa:
