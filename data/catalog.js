@@ -1,25 +1,25 @@
 /* ==========================================================================
-   FARDA STUDIO — Curated Chapters, Objects & Archive Data
+   FARDA ATELIER — Curated Chapters, Objects & Archive Data
    برای افزودن مجموعه جدید یا جایگزینی تصاویر واقعی، مسیر عکس‌ها در پوشه
    assets/images/ و متن‌های این فایل را ویرایش کنید.
    ========================================================================== */
 
 window.FARDA_DATA = {
   brand: {
-    nameEn: 'FARDA STUDIO',
-    atelierEn: 'FARDA STUDIO',
-    nameFa: 'فردا استودیو',
-    subtitleFa: 'استودیو سرامیک و اشیاء حجمی معاصر',
+    nameEn: 'FARDA ATELIER',
+    atelierEn: 'FARDA ATELIER',
+    nameFa: 'آتلیه فردا',
+    subtitleFa: 'آتلیه سرامیک و اشیاء حجمی معاصر',
     cityFa: 'تهران، ایران',
-    instagram: '@farda.studio',
+    instagram: '@farda.atelier',
     whatsapp: '+98 912 000 0000',
-    email: 'studio@fardastudio.ir',
+    email: 'atelier@farda.ir',
     studioAddressFa: 'تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴ — ملاقات با وقت قبلی',
     manifestoFa:
-      'خاک، حافظه‌ی فشرده‌ی زمین است. در فردا استودیو، هر شیء در تقاطع سکوت دست و داغِ ۱۲۴۰ درجه‌ی کوره شکل می‌گیرد؛ نه برای پُر کردن فضا، که برای ساختن مکثی ماندگار در آن.',
+      'خاک، حافظه‌ی فشرده‌ی زمین است. در آتلیه فردا، هر شیء در تقاطع سکوت دست و داغِ ۱۲۴۰ درجه‌ی کوره شکل می‌گیرد؛ نه برای پُر کردن فضا، که برای ساختن مکثی ماندگار در آن.',
     hero: {
-      eyebrowEn: 'FARDA STUDIO — TEHRAN',
-      titleEn: 'FARDA STUDIO',
+      eyebrowEn: 'FARDA ATELIER — TEHRAN',
+      titleEn: 'FARDA ATELIER',
       titleFa: 'حجم‌های خاموش؛ مابین خاک، سایه و آتش',
       leadFa:
         'اشیاء دست‌ساخته‌ای در مرز میان کارکرد و تندیس؛ هر قطعه با ردّ انگشت، دمای کوره و شناسنامه‌ی یگانه‌ی خود متولد می‌شود.',
@@ -28,12 +28,12 @@ window.FARDA_DATA = {
     },
     atelier: {
       image: 'assets/images/atelier-hands.jpg',
-      eyebrowEn: 'STUDIO STATEMENT — FARDA',
-      titleFa: 'فردا استودیو؛ زیستن در مکثِ ماده',
+      eyebrowEn: 'ATELIER STATEMENT — FARDA',
+      titleFa: 'آتلیه فردا؛ زیستن در مکثِ ماده',
       quoteFa:
         '«زیبایی در تقارن سردِ ماشین نیست؛ در همان لرزش بی‌تکرار دست بر لبه‌ی ظرف و داغِ خاموش آتش بر پوسته‌ی لعاب است.»',
       paragraphsFa: [
-        'فردا استودیو از میل به کُند کردنِ شتاب روزمره و بازگشت به صراحتِ مواد طبیعی شکل گرفت. تمامی اشیاء این استودیو به‌صورت دستی — بر چرخ سفالگری یا با شکل‌دهی آزاد — از خاک‌های استون‌ور شاموت‌دار و غنی از اکسید آهن ساخته می‌شوند.',
+        'آتلیه فردا از میل به کُند کردنِ شتاب روزمره و بازگشت به صراحتِ مواد طبیعی شکل گرفت. تمامی اشیاء این آتلیه به‌صورت دستی — بر چرخ سفالگری یا با شکل‌دهی آزاد — از خاک‌های استون‌ور شاموت‌دار و غنی از اکسید آهن ساخته می‌شوند.',
         'هر مجموعه همچون یک فصل مستقل است؛ حاصل ماه‌ها پژوهش بر کیمیای لعاب‌های معدنی، خاکستر و اخرا و ثبت دقیق رفتار آتش در کوره. هیچ دو قطعه‌ای عینِ هم نیستند، چرا که کوره همواره آخرین امضا را پای شیء می‌گذارد.'
       ],
       steps: [
@@ -62,14 +62,14 @@ window.FARDA_DATA = {
     },
     {
       id: 'tehran-courier',
-      titleFa: 'تحویل اختصاصی فردا استودیو (تهران)',
+      titleFa: 'تحویل اختصاصی آتلیه فردا (تهران)',
       etaFa: '۱ تا ۲ روز کاری با هماهنگی زمان تحویل',
       price: 180000,
       freeAbove: 12000000
     },
     {
       id: 'studio-pickup',
-      titleFa: 'ملاقات و تحویل حضوری در فردا استودیو (تهران)',
+      titleFa: 'ملاقات و تحویل حضوری در آتلیه فردا (تهران)',
       etaFa: 'آماده تحویل ۲۴ ساعت پس از ثبت نهایی',
       price: 0,
       freeAbove: 0
@@ -77,8 +77,8 @@ window.FARDA_DATA = {
   ],
 
   discountCodes: {
-    FARDA10: { percent: 10, labelFa: 'کد همراهان فردا استودیو (۱۰٪)' },
-    STUDIO15: { percent: 15, labelFa: 'کد ویژه کلکسیونرها (۱۵٪)' }
+    FARDA10: { percent: 10, labelFa: 'کد همراهان آتلیه فردا (۱۰٪)' },
+    ATELIER15: { percent: 15, labelFa: 'کد ویژه کلکسیونرها (۱۵٪)' }
   },
 
   collections: [
@@ -92,7 +92,7 @@ window.FARDA_DATA = {
       storyFa:
         'تأملی بر سکوت صخره‌های خاکستری در گرگ‌ومیش سپیده‌دم و ته‌نشینیِ خاکستر در کوره. این فصل بر تقابلِ جرم و تعلیق استوار است؛ کاسه‌ها و حجم‌هایی که بر پایه‌های استوانه‌ای قاطع ایستاده‌اند تا همچون مجسمه‌های معماری در فضا تنفس کنند.',
       storyExtendedFa: [
-        'فصل «خاکستر و سنگ» حاصل شش ماه آزمون پیوسته بر نسبت شاموت درشت و لعاب‌های تمام‌مات بدون براقیت است. دغدغه‌ی استودیو خلق سطوحی بود که در لمس، یادآور سنگ تراش‌خورده و گچ خام باشند اما از نظر کارکرد کاملاً مقاوم و ضدآب بمانند.',
+        'فصل «خاکستر و سنگ» حاصل شش ماه آزمون پیوسته بر نسبت شاموت درشت و لعاب‌های تمام‌مات بدون براقیت است. دغدغه‌ی آتلیه خلق سطوحی بود که در لمس، یادآور سنگ تراش‌خورده و گچ خام باشند اما از نظر کارکرد کاملاً مقاوم و ضدآب بمانند.',
         'هر شیء در این مجموعه نخست در دو بخش جداگانه روی چرخ شکل می‌گیرد و در مرحله‌ی چرمی با ظرافت پیوند می‌خورد. در دمای ۱۲۴۰ درجه، ذرات آهن درون خاک به سطح لعاب سر می‌کشند و لکه‌هایی یگانه و غیرقابل تکرار بر جای می‌گذارند.'
       ],
       clayFa: 'استون‌ور شاموت‌دار خاکستری',
@@ -114,14 +114,14 @@ window.FARDA_DATA = {
       storyFa:
         'برای سکوت پنج‌دقیقه‌ای پیش از هیاهوی شهر؛ لحظه‌ای که گرمای نوشیدنی از پسِ لعاب شیریِ نیمه‌مات به کف دست می‌نشیند. لبه‌های برهنه‌ی این فصل، رنگ برشته‌ی خاک خام را عریان نگه داشته‌اند تا تماس لب با اصالت گل گسسته نشود.',
       storyExtendedFa: [
-        '«سحرِ خاکی» بازاندیشیِ استودیو در اشیایی است که هر بامداد بی‌واسطه لمسشان می‌کنیم. دسته‌های ماگ‌ها با دست کشیده شده‌اند تا تعادل وزن ظرف در دست بی‌تکلف و دقیق باشد.',
+        '«سحرِ خاکی» بازاندیشیِ آتلیه در اشیایی است که هر بامداد بی‌واسطه لمسشان می‌کنیم. دسته‌های ماگ‌ها با دست کشیده شده‌اند تا تعادل وزن ظرف در دست بی‌تکلف و دقیق باشد.',
         'لعاب شیریِ دست‌ساخته‌ی این مجموعه در ضخامت‌های متفاوت رفتارهای گوناگونی نشان می‌دهد؛ هرجا که لایه نازک‌تر است، ته‌رنگ گرم و اخرایی خاک زیرین از پشت آن آشکار می‌شود.'
       ],
       clayFa: 'استون‌ور نقطه‌دار کرم و آهن‌دار',
       glazeFa: 'لعاب شیری نیمه‌مات با لبه خام',
       firingTempFa: '۱۲۲۰ درجه سانتی‌گراد',
       yearFa: 'فصل ۰۲ — ۱۴۰۵',
-      editionNoteFa: 'تیراژ محدود استودیو — کارکردی و روزمره',
+      editionNoteFa: 'تیراژ محدود آتلیه — کارکردی و روزمره',
       coverImage: 'assets/images/col-morning-mugs.jpg',
       secondaryImage: 'assets/images/col-morning-espresso.jpg',
       tags: ['دست‌ساخته', 'ایمن خوراکی', 'آیین نوشیدن']
@@ -186,7 +186,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: false,
       isHandmade: true,
@@ -204,7 +204,7 @@ window.FARDA_DATA = {
       careFa:
         'برای حفظ بافت مات و معدنی لعاب، با دستمال نمدار یا آب ولرم و اسفنج نرم به‌صورت دستی شسته شود. از قرار دادن در ماشین ظرفشویی و شوک حرارتی ناگهانی پرهیز نمایید.',
       images: [
-        { src: 'assets/images/col-ash-pedestal.jpg', alt: 'کاسه پایه‌دار مونولیت — نمای اصلی استودیو', focus: 'center center' },
+        { src: 'assets/images/col-ash-pedestal.jpg', alt: 'کاسه پایه‌دار مونولیت — نمای اصلی آتلیه', focus: 'center center' },
         { src: 'assets/images/hero-monolith.jpg', alt: 'کاسه پایه‌دار مونولیت در ترکیب فصل خاکستر و سنگ', focus: '65% 65%' }
       ]
     },
@@ -220,7 +220,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: true,
       isHandmade: true,
@@ -270,7 +270,7 @@ window.FARDA_DATA = {
       storyFa:
         'سه‌گانه‌ای هم‌نفس در ارتفاع‌های متفاوت که بر پایه‌ی ریتم سایه‌روشن طراحی شده است. کنار هم نشستن این سه حجم بر کنسول یا جزیره‌ی فضا، منظره‌ای خاموش و معماری می‌آفریند.',
       careFa:
-        'شست‌وشوی ملایم دستی با آب ولرم. هر سه قطعه در جعبه‌ی اختصاصی استودیو همراه با شناسنامه‌ی مجموعه عرضه می‌شوند.',
+        'شست‌وشوی ملایم دستی با آب ولرم. هر سه قطعه در جعبه‌ی اختصاصی آتلیه همراه با شناسنامه‌ی مجموعه عرضه می‌شوند.',
       images: [
         { src: 'assets/images/hero-monolith.jpg', alt: 'سه‌گانه‌ی معماری مونولیت', focus: 'center center' },
         { src: 'assets/images/col-ash-pedestal.jpg', alt: 'جزئیات بافت کاسه پایه‌دار', focus: 'center center' }
@@ -290,7 +290,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 4,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: false,
       isLimited: false,
       isHandmade: true,
@@ -324,7 +324,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 3,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: false,
       isLimited: true,
       isHandmade: true,
@@ -336,7 +336,7 @@ window.FARDA_DATA = {
       dimensionsFa: 'فنجان: ۶ × ۶.۵ سانتی‌متر (۹۰ میلی‌لیتر) | نعلبکی: ۱۳ سانتی‌متر',
       weightFa: '۵۲۰ گرم (چیدمان دو نفره)',
       foodSafeFa: 'ایمن خوراکی — حفظ پایدار دمای اسپرسو',
-      shortNoteFa: 'تیراژ محدود استودیو — شامل ۲ فنجان و ۲ نعلبکی ارگانیک',
+      shortNoteFa: 'تیراژ محدود آتلیه — شامل ۲ فنجان و ۲ نعلبکی ارگانیک',
       storyFa:
         'نعلبکی‌های این ست با لبه‌های آزاد و کمی نامتقارن شکل گرفته‌اند تا حضور دست در هر جزئیات ملموس بماند. ضخامت دیواره‌ی فنجان گرمای اسپرسو را طولانی‌تر نگاه می‌دارد.',
       careFa:
@@ -358,7 +358,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: true,
       isHandmade: true,
@@ -377,7 +377,7 @@ window.FARDA_DATA = {
         'بی‌شوینده‌های قوی و صرفاً با آب داغ شسته شود تا رایحه‌ی طبیعی چای در بافت درونی حفظ شود. بر شعله‌ی مستقیم قرار نگیرد.',
       images: [
         { src: 'assets/images/col-morning-teapot.jpg', alt: 'قوری و پیاله‌ی آیین چای', focus: 'center center' },
-        { src: 'assets/images/atelier-hands.jpg', alt: 'مکث دست بر چرخ در فردا استودیو', focus: 'center center' }
+        { src: 'assets/images/atelier-hands.jpg', alt: 'مکث دست بر چرخ در آتلیه فردا', focus: 'center center' }
       ]
     },
 
@@ -394,7 +394,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: false,
       isHandmade: true,
@@ -410,7 +410,7 @@ window.FARDA_DATA = {
       storyFa:
         'گفت‌وگویی میان انضباط استوانه‌ی تیره و بی‌نظمیِ شاعرانه‌ی سنگ خام. قطعه‌ی فوقانی به‌صورت آزاد از خاک شاموت‌دار شکل گرفته و همچون درپوشی تندیس‌وار بر دهانه می‌نشیند؛ با برداشتن آن، استوانه به گلدانی مینیمال بدل می‌گردد.',
       careFa:
-        'با دستمال خشک یا اندکی نمدار تمیز شود. هر دو قطعه همراه با شناسنامه‌ی امضاشده‌ی استودیو تحویل می‌شوند.',
+        'با دستمال خشک یا اندکی نمدار تمیز شود. هر دو قطعه همراه با شناسنامه‌ی امضاشده‌ی آتلیه تحویل می‌شوند.',
       images: [
         { src: 'assets/images/col-earth-basalt.jpg', alt: 'حجم و گلدان سنگ و بازالت', focus: 'center center' },
         { src: 'assets/images/col-earth-branch.jpg', alt: 'نمای مکمل فصل حافظه خاک', focus: 'center center' }
@@ -428,7 +428,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: true,
       isHandmade: true,
@@ -462,7 +462,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 1,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: true,
       isLimited: false,
       isHandmade: true,
@@ -498,7 +498,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 3,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: false,
       isLimited: true,
       isHandmade: true,
@@ -566,7 +566,7 @@ window.FARDA_DATA = {
       availability: 'ready',
       availabilityLabelFa: 'آماده تحویل',
       stock: 2,
-      leadTimeFa: 'تحویل از آرشیو استودیو طی ۴۸ ساعت',
+      leadTimeFa: 'تحویل از آرشیو آتلیه طی ۴۸ ساعت',
       isOneOfAKind: false,
       isLimited: true,
       isHandmade: true,
