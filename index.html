@@ -8,8 +8,8 @@
     name="description"
     content="آتلیه فردا (Farda Atelier) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218ac" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218ac" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218ad" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218ad" />
 </head>
 <body>
   <!-- ====================================================================
@@ -223,11 +223,11 @@
     <div class="drawer__body" id="wishlistDrawerBody"></div>
   </aside>
 
-  <!-- Editorial Search Overlay -->
+  <!-- Compact Dark Burgundy Search Bar -->
   <section class="search-modal" id="searchModal" aria-label="جستجو در آرشیو">
-    <div class="container">
+    <div class="search-modal__box">
       <div class="search-bar-wrap">
-        <svg class="search-bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg class="search-bar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
@@ -235,24 +235,12 @@
           type="text"
           id="searchInput"
           class="search-bar-input"
-          placeholder="جستجو در آثار، فصل‌ها، لعاب یا کد اثر (مثلاً مونولیت، ماگ، خاکستر)..."
+          placeholder="جستجو (نام اثر، لعاب، فصل یا کد)..."
         />
         <button type="button" class="search-clear-btn is-hidden" id="searchClearBtn">پاک کردن</button>
         <button type="button" class="search-close-btn" data-close-overlays aria-label="بستن جستجو">×</button>
       </div>
-
-      <div class="search-quick-tags" id="searchQuickTags" aria-label="پیشنهادهای جستجو">
-        <span class="search-quick-label">جستجوی سریع:</span>
-        <button type="button" class="search-tag" data-search-tag="مونولیت">مونولیت</button>
-        <button type="button" class="search-tag" data-search-tag="خاکستر">خاکستر</button>
-        <button type="button" class="search-tag" data-search-tag="گلدان">گلدان</button>
-        <button type="button" class="search-tag" data-search-tag="کاسه">کاسه</button>
-        <button type="button" class="search-tag" data-search-tag="ماگ">ماگ و قوری</button>
-        <button type="button" class="search-tag" data-search-tag="اخرا">اخرا</button>
-      </div>
-
-      <div class="search-meta-bar" id="searchMetaBar"></div>
-      <div id="searchResults" class="search-results"></div>
+      <div id="searchResults" class="search-results is-empty"></div>
     </div>
   </section>
 
@@ -296,7 +284,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218ac"></script>
-  <script src="js/app.js?v=20261218ac"></script>
+  <script src="data/catalog.js?v=20261218ad"></script>
+  <script src="js/app.js?v=20261218ad"></script>
 </body>
 </html>

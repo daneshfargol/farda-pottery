@@ -1912,7 +1912,6 @@
 
   function renderSearchResults(query) {
     const container = document.getElementById('searchResults');
-    const metaBar = document.getElementById('searchMetaBar');
     const clearBtn = document.getElementById('searchClearBtn');
     const q = (query || '').trim().toLowerCase();
 
@@ -1920,33 +1919,32 @@
       clearBtn.classList.toggle('is-hidden', q.length === 0);
     }
 
-    const matches = q
-      ? DATA.pieces.filter((p) => {
-          const col = getCollection(p.collectionSlug);
-          const haystack = [
-            p.titleFa,
-            p.titleEn,
-            p.sku,
-            p.glazeLabelFa,
-            p.clayFa,
-            p.categoryLabelFa,
-            col ? col.titleFa : '',
-            col ? col.titleEn : ''
-          ]
-            .join(' ')
-            .toLowerCase();
-          return haystack.includes(q);
-        })
-      : DATA.pieces.slice(0, 4);
-
-    if (metaBar) {
-      metaBar.innerHTML = q
-        ? `<span>نتایج جستجو برای «${escapeHTML(query)}»</span><span>${toFaDigits(matches.length)} اثر</span>`
-        : `<span>پیشنهادهای برگزیدهٔ آتلیه</span><a href="#archive" data-close-overlays style="color:var(--glaze-burgundy); font-weight:600;">مشاهدهٔ همه (${toFaDigits(DATA.pieces.length)}) ←</a>`;
+    if (!q) {
+      container.classList.add('is-empty');
+      container.innerHTML = '';
+      return;
     }
 
+    container.classList.remove('is-empty');
+    const matches = DATA.pieces.filter((p) => {
+      const col = getCollection(p.collectionSlug);
+      const haystack = [
+        p.titleFa,
+        p.titleEn,
+        p.sku,
+        p.glazeLabelFa,
+        p.clayFa,
+        p.categoryLabelFa,
+        col ? col.titleFa : '',
+        col ? col.titleEn : ''
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
     if (matches.length === 0) {
-      container.innerHTML = `<p style="grid-column:1/-1; color:var(--ink-muted); font-size:0.88rem; padding:16px 0;">شیئی مطابق با «${escapeHTML(query)}» در آرشیو یافت نشد.</p>`;
+      container.innerHTML = `<p style="color:rgba(214,189,168,0.72); font-size:0.82rem; padding:4px 2px;">شیئی مطابق با «${escapeHTML(query)}» یافت نشد.</p>`;
       return;
     }
 
@@ -1959,12 +1957,8 @@
         <div>
           <span class="search-result-row__meta">${escapeHTML(p.sku)} · فصل ${escapeHTML(col ? col.titleFa : '')}</span>
           <strong class="search-result-row__title">${escapeHTML(p.titleFa)}</strong>
-          <span class="search-result-row__craft">${escapeHTML(p.glazeLabelFa || p.clayFa)}</span>
         </div>
-        <div class="search-result-row__end">
-          <span class="search-result-row__price">${formatPrice(p.price)}<span>تومان</span></span>
-          <span class="search-result-row__arrow">←</span>
-        </div>
+        <span class="search-result-row__price">${formatPrice(p.price)}<span>تومان</span></span>
       </a>
     `;
       })
@@ -2454,15 +2448,6 @@
         input.focus();
       });
     }
-
-    document.querySelectorAll('[data-search-tag]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = document.getElementById('searchInput');
-        input.value = btn.getAttribute('data-search-tag') || '';
-        renderSearchResults(input.value);
-        input.focus();
-      });
-    });
 
     overlayBackdrop.addEventListener('click', closeAllOverlays);
 
