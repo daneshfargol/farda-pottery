@@ -19,6 +19,7 @@
     giftWrap: loadJSON('farda_gift_wrap', false),
     orders: loadJSON('farda_orders', []),
     homeChip: 'all',
+    heroSlide: 0,
     archive: {
       chip: 'all',
       collection: 'all',
@@ -197,7 +198,7 @@
     wishBadge.classList.toggle('is-hidden', wishCount === 0);
   }
 
-  /* --- Reusable Architectural Piece Card --- */
+  /* --- Reusable Museum Plinth Piece Plate --- */
   function renderPieceCard(piece, options = {}) {
     const col = getCollection(piece.collectionSlug);
     const imgIdx = state.cardImageIndex[piece.id] || 0;
@@ -205,40 +206,36 @@
     const isWished = state.wishlist.includes(piece.id);
     const cartEntry = getCartItem(piece.id);
 
-    const quickControl = cartEntry
+    const actionControl = cartEntry
       ? `
-        <div class="inline-stepper" style="height:40px; border-width:1px 0 0 0; border-color:var(--ink-primary);">
-          <button type="button" class="inline-stepper__btn" data-cart-delta="${piece.id}:1" aria-label="افزایش تعداد">+</button>
-          <span class="inline-stepper__val" style="font-size:0.82rem;">${toFaDigits(cartEntry.qty)} در فهرست</span>
-          <button type="button" class="inline-stepper__btn" data-cart-delta="${piece.id}:-1" aria-label="کاهش تعداد">−</button>
+        <div class="plaque-stepper">
+          <button type="button" data-cart-delta="${piece.id}:1" aria-label="افزایش تعداد">+</button>
+          <span>${toFaDigits(cartEntry.qty)}</span>
+          <button type="button" data-cart-delta="${piece.id}:-1" aria-label="کاهش تعداد">−</button>
         </div>
       `
       : `
-        <button type="button" class="quick-add-btn" data-cart-delta="${piece.id}:1">
-          <span>+ افزودن به فهرست سفارش</span>
+        <button type="button" class="plaque-reserve-btn" data-cart-delta="${piece.id}:1">
+          + رزرو اثر
         </button>
       `;
+
+    const craftLine = options.showStorySnippet
+      ? piece.shortNoteFa
+      : `${piece.clayFa || ''}${piece.firingTempFa ? ' · ' + piece.firingTempFa.replace(' درجه سانتی‌گراد', '°C') : ''}`;
+
+    const dotsHTML =
+      piece.images.length > 1
+        ? `
+          <div class="piece-card__dots" aria-hidden="true">
+            ${piece.images.map((_, i) => `<span class="piece-card__dot ${i === imgIdx ? 'is-active' : ''}"></span>`).join('')}
+          </div>
+        `
+        : '';
 
     return `
       <article class="piece-card" data-piece-card="${piece.id}">
         <div class="piece-card__media">
-          <div class="piece-card__badges">
-            <span class="status-tag ${piece.availability === 'made-to-order' ? 'status-tag--order' : ''}">
-              ${escapeHTML(piece.availabilityLabelFa)}
-            </span>
-            ${piece.isOneOfAKind ? '<span class="status-tag status-tag--subtle">تک‌نسخه</span>' : ''}
-          </div>
-
-          <button
-            type="button"
-            class="piece-card__wish ${isWished ? 'is-wished' : ''}"
-            data-wish-toggle="${piece.id}"
-            aria-label="افزودن به برگزیده‌ها"
-            title="برگزیدن اثر"
-          >
-            ${isWished ? '♥' : '♡'}
-          </button>
-
           ${
             piece.images.length > 1
               ? `
@@ -249,7 +246,7 @@
           `
               : ''
           }
-
+          ${dotsHTML}
           <a href="#piece/${piece.id}" class="piece-card__img-link">
             <img
               src="${escapeHTML(activeImg.src)}"
@@ -259,29 +256,144 @@
               loading="lazy"
             />
           </a>
-
-          <div class="piece-card__quick ${cartEntry ? 'is-in-cart' : ''}">
-            ${quickControl}
-          </div>
         </div>
 
         <div class="piece-card__body">
           <div class="piece-card__meta-row">
-            <a href="#collection/${piece.collectionSlug}" class="piece-card__collection">
-              فصل ${escapeHTML(col ? col.titleFa : '')}
-            </a>
-            <span class="piece-card__sku">${escapeHTML(piece.sku)}</span>
+            <div class="piece-card__catalog">
+              <span class="piece-card__sku">${escapeHTML(piece.sku)}</span>
+              <span>·</span>
+              <a href="#collection/${piece.collectionSlug}" class="piece-card__collection">
+                فصل ${escapeHTML(col ? col.titleFa : '')}
+              </a>
+            </div>
+            <span class="piece-card__status-dot ${piece.availability === 'made-to-order' ? 'piece-card__status-dot--order' : ''}">
+              ${piece.isOneOfAKind && piece.availability === 'ready' ? 'تک‌نسخه' : escapeHTML(piece.availabilityLabelFa)}
+            </span>
           </div>
+
           <a href="#piece/${piece.id}" class="piece-card__title">${escapeHTML(piece.titleFa)}</a>
           <span class="piece-card__en">${escapeHTML(piece.titleEn)}</span>
+          ${craftLine ? `<p class="piece-card__craft">${escapeHTML(craftLine)}</p>` : ''}
+
+          <div class="piece-card__footer">
+            <div class="piece-card__price">${formatPrice(piece.price)}<span>تومان</span></div>
+            <div class="piece-card__actions">
+              <button
+                type="button"
+                class="plaque-wish-btn ${isWished ? 'is-wished' : ''}"
+                data-wish-toggle="${piece.id}"
+                aria-label="افزودن به برگزیده‌ها"
+                title="برگزیدن اثر"
+              >
+                ${isWished ? '♥' : '♡'}
+              </button>
+              ${actionControl}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* --- Lead Monograph Diptych for Curated Home Exhibition --- */
+  function renderLeadExhibitionPiece(piece) {
+    if (!piece) return '';
+    const col = getCollection(piece.collectionSlug);
+    const imgIdx = state.cardImageIndex[piece.id] || 0;
+    const activeImg = piece.images[imgIdx] || piece.images[0];
+    const isWished = state.wishlist.includes(piece.id);
+    const cartEntry = getCartItem(piece.id);
+
+    const actionControl = cartEntry
+      ? `
+        <div class="plaque-stepper" style="padding:5px 10px;">
+          <button type="button" data-cart-delta="${piece.id}:1" aria-label="افزایش تعداد">+</button>
+          <span>${toFaDigits(cartEntry.qty)} در فهرست</span>
+          <button type="button" data-cart-delta="${piece.id}:-1" aria-label="کاهش تعداد">−</button>
+        </div>
+      `
+      : `
+        <button type="button" class="plaque-reserve-btn" style="padding:8px 16px; font-size:0.8rem;" data-cart-delta="${piece.id}:1">
+          + افزودن به فهرست سفارش
+        </button>
+      `;
+
+    return `
+      <article class="exhibition-lead" data-piece-card="${piece.id}">
+        <div class="exhibition-lead__media">
           ${
-            options.showStorySnippet
-              ? `<p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:4px; line-height:1.72;">${escapeHTML(piece.shortNoteFa)}</p>`
+            piece.images.length > 1
+              ? `
+            <div class="piece-card__arrows">
+              <button type="button" class="card-arrow" data-card-slide="${piece.id}:prev" aria-label="نمای قبلی">‹</button>
+              <button type="button" class="card-arrow" data-card-slide="${piece.id}:next" aria-label="نمای بعدی">›</button>
+            </div>
+            <div class="piece-card__dots" aria-hidden="true">
+              ${piece.images.map((_, i) => `<span class="piece-card__dot ${i === imgIdx ? 'is-active' : ''}"></span>`).join('')}
+            </div>
+          `
               : ''
           }
-          <div class="piece-card__price">
-            <div>${formatPrice(piece.price)}<span>تومان</span></div>
-            <a href="#piece/${piece.id}" aria-label="مشاهده جزئیات" style="font-size:0.85rem; color:var(--ink-muted);">←</a>
+          <a href="#piece/${piece.id}" class="exhibition-lead__img-link">
+            <img
+              src="${escapeHTML(activeImg.src)}"
+              alt="${escapeHTML(activeImg.alt || piece.titleFa)}"
+              class="exhibition-lead__img"
+              style="object-position:${activeImg.focus || 'center center'};"
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <div class="exhibition-lead__content">
+          <div>
+            <div class="exhibition-lead__eyebrow">
+              <span>اثر شاخص گزیده · <strong class="en" style="letter-spacing:0.14em;">${escapeHTML(piece.sku)}</strong> · فصل ${escapeHTML(col ? col.titleFa : '')}</span>
+              <span class="piece-card__status-dot ${piece.availability === 'made-to-order' ? 'piece-card__status-dot--order' : ''}">
+                ${escapeHTML(piece.availabilityLabelFa)}
+              </span>
+            </div>
+
+            <a href="#piece/${piece.id}" class="exhibition-lead__title">${escapeHTML(piece.titleFa)}</a>
+            <span class="exhibition-lead__en">${escapeHTML(piece.titleEn)}</span>
+            <p class="exhibition-lead__note">${escapeHTML(piece.shortNoteFa || piece.storyFa)}</p>
+          </div>
+
+          <div class="exhibition-lead__specs">
+            <div>
+              <span class="exhibition-spec__label">بدنه خاک</span>
+              <span class="exhibition-spec__val">${escapeHTML(piece.clayFa || 'استون‌ور شاموت‌دار')}</span>
+            </div>
+            <div>
+              <span class="exhibition-spec__label">پوسته لعاب</span>
+              <span class="exhibition-spec__val">${escapeHTML(piece.glazeLabelFa || 'لعاب معدنی مات')}</span>
+            </div>
+            <div>
+              <span class="exhibition-spec__label">دمای پخت</span>
+              <span class="exhibition-spec__val">${escapeHTML(piece.firingTempFa || '۱۲۴۰ درجه سانتی‌گراد')}</span>
+            </div>
+            <div>
+              <span class="exhibition-spec__label">ابعاد</span>
+              <span class="exhibition-spec__val">${escapeHTML(piece.dimensionsFa || 'تک‌نسخه دست‌ساز')}</span>
+            </div>
+          </div>
+
+          <div class="exhibition-lead__footer">
+            <div class="exhibition-lead__price">${formatPrice(piece.price)}<span>تومان</span></div>
+            <div class="exhibition-lead__actions">
+              <button
+                type="button"
+                class="plaque-wish-btn ${isWished ? 'is-wished' : ''}"
+                data-wish-toggle="${piece.id}"
+                aria-label="افزودن به برگزیده‌ها"
+                title="برگزیدن اثر"
+              >
+                ${isWished ? '♥' : '♡'}
+              </button>
+              ${actionControl}
+              <a href="#piece/${piece.id}" class="btn btn--outline" style="padding:7px 14px; font-size:0.78rem;">شناسنامه اثر ←</a>
+            </div>
           </div>
         </div>
       </article>
@@ -313,7 +425,9 @@
   function renderHome() {
     const hero = DATA.brand.hero;
     const featuredCol = getCollection(hero.featuredCollectionSlug);
-    const filteredHomePieces = filterByChip(DATA.pieces, state.homeChip).slice(0, 8);
+    const filteredHomePieces = filterByChip(DATA.pieces, state.homeChip).slice(0, 7);
+    const leadPiece = filteredHomePieces[0] || null;
+    const galleryPieces = filteredHomePieces.slice(1);
 
     const chips = [
       { id: 'all', label: 'همه اشیاء' },
@@ -396,31 +510,107 @@
 
     const atelier = DATA.brand.atelier;
 
+    const heroSlides = [
+      {
+        src: hero.image,
+        alt: 'آتلیه فردا — فصل خاکستر و سنگ',
+        kicker: `EDITION ${featuredCol.number} — ${featuredCol.titleEn}`,
+        caption: 'سه ظرف سنگی و گلدان استوانه‌ای از پخت ۱۲۴۰ درجه',
+        focus: 'center 68%'
+      },
+      {
+        src: 'assets/images/col-ash-vessel.jpg',
+        alt: 'گلدان تندیس‌وار خاکستر — آتلیه فردا',
+        kicker: 'FP-02 — ASH MONOLITH',
+        caption: 'تندیس خاکی با پوسته‌ی خام خاکستر و اکسید آهن',
+        focus: 'center center'
+      },
+      {
+        src: 'assets/images/col-earth-basalt.jpg',
+        alt: 'فصل حافظه خاک — گلدان بازالت',
+        kicker: 'EDITION 03 — EARTH MEMORY',
+        caption: 'فرم آزاد دست‌ساز با لعاب منگنز سوخته',
+        focus: 'center center'
+      }
+    ];
+    const activeHeroSlide = heroSlides[state.heroSlide % heroSlides.length] || heroSlides[0];
+
+    const wabiStudyItems = DATA.pieces.slice(0, 9).map((p, idx) => {
+      const crops = [
+        'center 35%',
+        '48% 28%',
+        '60% 45%',
+        '40% 60%',
+        '55% 32%',
+        '50% 50%',
+        '45% 38%',
+        '52% 65%',
+        '48% 42%'
+      ];
+      return {
+        piece: p,
+        img: p.images[0],
+        crop: crops[idx % crops.length]
+      };
+    });
+
     return `
-      <!-- HERO: Deep Obsidian Architectural Opening -->
-      <section class="hero">
-        <div class="hero__media">
-          <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
-          <div class="hero__scrim"></div>
-        </div>
+      <!-- SECTION 1: Split Architectural Hero (Warm Bone Rail + Obsidian Gallery) -->
+      <section class="hero" aria-label="معرفی آتلیه فردا">
+        <div class="hero__rail">
+          <div>
+            <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
+            <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
+            <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
+            <p class="hero__lead">${escapeHTML(hero.leadFa)}</p>
+          </div>
 
-        <div class="container hero__top">
-          <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
-          <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
-          <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
-        </div>
-
-        <div class="container">
-          <div class="hero__bottom">
-            <div class="hero__caption">
-              <span class="hero__caption-kicker">EDITION ${featuredCol.number} — ${escapeHTML(featuredCol.titleEn)}</span>
-              <p class="hero__caption-text">${escapeHTML(hero.leadFa)}</p>
-            </div>
+          <div class="hero__rail-bottom">
             <div class="hero__actions">
-              <a href="#collection/${featuredCol.slug}" class="btn btn--ghost-light">
+              <a href="#collection/${featuredCol.slug}" class="btn btn--primary">
                 ورود به فصل ${escapeHTML(featuredCol.titleFa)}
               </a>
-              <a href="#archive" class="link-line link-line--light">مرور آرشیو اشیاء</a>
+              <a href="#archive" class="link-line">مرور آرشیو اشیاء</a>
+            </div>
+            <div class="hero__stamp">
+              <span>TEHRAN · HAND-BUILT & WHEEL-THROWN</span>
+              <span>1240°C</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__gallery">
+          <img
+            src="${escapeHTML(activeHeroSlide.src)}"
+            alt="${escapeHTML(activeHeroSlide.alt)}"
+            class="hero__img"
+            style="object-position:${activeHeroSlide.focus};"
+          />
+          <div class="hero__scrim"></div>
+
+          <div class="hero__gallery-bar">
+            <div class="hero__gallery-caption">
+              <span class="hero__caption-kicker">${escapeHTML(activeHeroSlide.kicker)}</span>
+              <span class="hero__caption-text">${escapeHTML(activeHeroSlide.caption)}</span>
+            </div>
+
+            <div class="hero__slider-controls">
+              <div class="hero__dots" aria-label="اسلایدهای گالری">
+                ${heroSlides
+                  .map(
+                    (_, i) => `
+                  <button
+                    type="button"
+                    class="hero__dot ${i === state.heroSlide % heroSlides.length ? 'is-active' : ''}"
+                    data-hero-dot="${i}"
+                    aria-label="اسلاید ${toFaDigits(i + 1)}"
+                  ></button>
+                `
+                  )
+                  .join('')}
+              </div>
+              <button type="button" class="hero__arrow" data-hero-slide="prev" aria-label="تصویر قبلی">‹</button>
+              <button type="button" class="hero__arrow" data-hero-slide="next" aria-label="تصویر بعدی">›</button>
             </div>
           </div>
         </div>
@@ -460,34 +650,35 @@
             </p>
           </div>
 
-          <div class="chip-bar" role="tablist" aria-label="پالایش اشیاء">
-            ${chips
-              .map(
-                (c) => `
-              <button
-                type="button"
-                class="chip ${state.homeChip === c.id ? 'is-active' : ''}"
-                data-home-chip="${c.id}"
-              >
-                ${escapeHTML(c.label)}
-              </button>
-            `
-              )
-              .join('')}
+          <div class="atelier-index-wrap">
+            <div class="chip-bar" role="tablist" aria-label="پالایش اشیاء">
+              ${chips
+                .map((c) => {
+                  const count = filterByChip(DATA.pieces, c.id).length;
+                  return `
+                <button
+                  type="button"
+                  class="chip ${state.homeChip === c.id ? 'is-active' : ''}"
+                  data-home-chip="${c.id}"
+                >
+                  <span class="chip__dot" aria-hidden="true"></span>
+                  <span>${escapeHTML(c.label)}</span>
+                  <span class="chip__count">${toFaDigits(count)}</span>
+                </button>
+              `;
+                })
+                .join('')}
+            </div>
+            <span class="atelier-index-note">پخت ۱۴۰۵ · کوره ۱۲۴۰°C</span>
           </div>
 
-          <div class="curated-frame">
-            <aside class="vertical-rail" aria-hidden="true">
-              <a href="#archive" class="vertical-rail__link">
-                <span class="en" style="letter-spacing:0.2em;">COMPLETE ARCHIVE</span>
-                <span class="vertical-rail__line"></span>
-                <span>آرشیو کامل اشیاء</span>
-              </a>
-            </aside>
-
-            <div class="pieces-grid">
-              ${filteredHomePieces.map((p) => renderPieceCard(p)).join('')}
-            </div>
+          <div class="exhibition-showcase">
+            ${leadPiece ? renderLeadExhibitionPiece(leadPiece) : ''}
+            ${
+              galleryPieces.length
+                ? `<div class="exhibition-grid">${galleryPieces.map((p) => renderPieceCard(p)).join('')}</div>`
+                : ''
+            }
           </div>
 
           <div style="text-align:left; margin-top:32px; padding-top:20px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
@@ -537,13 +728,60 @@
         </div>
       </section>
 
-      <!-- SECTION 5: Atelier Statement & Tactile Craft -->
+      <!-- SECTION 4B: Wabi-Sabi 3x3 Macro Glaze & Texture Study -->
+      <section class="wabi-study" aria-label="مطالعه لعاب و بافت">
+        <div class="container">
+          <header class="wabi-study__header">
+            <span class="wabi-study__en">WABI-SABI · GLAZE & SURFACE STUDY</span>
+            <h2 class="wabi-study__title">تأمل بر پوسته، لبه و ردّ آتش</h2>
+            <p class="wabi-study__sub">
+              نگاهی نزدیک به بافت خاک‌های شاموت‌دار، لبه‌های دست‌ساز و کیمیای لعاب‌های معدنی در دمای ۱۲۴۰ درجه.
+            </p>
+          </header>
+
+          <div class="wabi-grid">
+            ${wabiStudyItems
+              .map(
+                (item) => `
+              <a href="#piece/${item.piece.id}" class="wabi-tile" title="${escapeHTML(item.piece.titleFa)}">
+                <img
+                  src="${escapeHTML(item.img.src)}"
+                  alt="${escapeHTML(item.piece.glazeLabelFa || item.piece.titleFa)}"
+                  class="wabi-tile__img"
+                  style="object-position:${item.crop};"
+                  loading="lazy"
+                />
+                <div class="wabi-tile__overlay">
+                  <span class="wabi-tile__sku">${escapeHTML(item.piece.sku)}</span>
+                  <span class="wabi-tile__glaze">${escapeHTML(item.piece.glazeLabelFa || item.piece.titleFa)}</span>
+                </div>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+
+          <p class="wabi-study__footnote">
+            «زیبایی در نقصِ صادقانه‌ی دست و رفتار غیرقابل پیش‌بینی آتش است.»
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Atelier Statement & 3-Frame Vertical Wheel Triptych -->
       <section class="atelier-section">
         <div class="container">
           <div class="atelier-grid">
             <div class="atelier-media">
-              <div class="atelier-media__frame">
-                <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — مکث دست بر خاک خام" loading="lazy" />
+              <div class="atelier-triptych">
+                <div class="atelier-triptych__frame">
+                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — تمرکز دست بر چرخ" style="object-position:center 22%;" loading="lazy" />
+                </div>
+                <div class="atelier-triptych__frame">
+                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — فرم‌دهی خاک خام" style="object-position:center 60%; transform:scale(1.18);" loading="lazy" />
+                </div>
+                <div class="atelier-triptych__frame">
+                  <img src="assets/images/col-earth-ochre.jpg" alt="آتلیه فردا — پخت و بافت نهایی" style="object-position:center 55%;" loading="lazy" />
+                </div>
               </div>
               <div class="atelier-media__caption">
                 <span>آتلیه فردا — تهران</span>
@@ -805,17 +1043,20 @@
 
           <div class="chip-bar chip-bar--centered" style="margin-bottom:26px;">
             ${chips
-              .map(
-                (c) => `
+              .map((c) => {
+                const count = filterByChip(DATA.pieces, c.id).length;
+                return `
               <button
                 type="button"
                 class="chip ${f.chip === c.id ? 'is-active' : ''}"
                 data-archive-chip="${c.id}"
               >
-                ${escapeHTML(c.label)}
+                <span class="chip__dot" aria-hidden="true"></span>
+                <span>${escapeHTML(c.label)}</span>
+                <span class="chip__count">${toFaDigits(count)}</span>
               </button>
-            `
-              )
+            `;
+              })
               .join('')}
           </div>
 
@@ -2123,6 +2364,21 @@
     const infoBtn = target.closest('[data-info-modal]');
     if (infoBtn) {
       openInfoModal(infoBtn.getAttribute('data-info-modal'));
+      return;
+    }
+
+    const heroSlideBtn = target.closest('[data-hero-slide]');
+    if (heroSlideBtn) {
+      const dir = heroSlideBtn.getAttribute('data-hero-slide');
+      state.heroSlide = (state.heroSlide + (dir === 'next' ? 1 : 2)) % 3;
+      renderCurrentRoute(true);
+      return;
+    }
+
+    const heroDotBtn = target.closest('[data-hero-dot]');
+    if (heroDotBtn) {
+      state.heroSlide = Number(heroDotBtn.getAttribute('data-hero-dot')) || 0;
+      renderCurrentRoute(true);
       return;
     }
 
