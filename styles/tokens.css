@@ -1,7 +1,7 @@
 /* ==========================================================================
-   FARDA POTTERY ATELIER — Deep Architectural Design Tokens
-   Typeface: Abar Pro (Low / Mid / High — FaNum & Latin Family)
-   Palette: Smoked Travertine · Charred Basalt · Deep Olive-Ash · Oxblood
+   FARDA ATELIER — Deep Architectural Design Tokens
+   Typeface: Abar Pro (Low / Mid / High — FaNum & Latin Family, Weights 400-900)
+   Palette: Burgundy · Earthy Sand · Roasted Walnut Espresso
    ========================================================================== */
 
 /* --- Abar Pro FaNum (Persian Copy, Prices & Persian Numerals) --- */
@@ -26,6 +26,20 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'AbarLowFaNum';
+  src: url('../assets/fonts/AbarLowFaNum-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLowFaNum';
+  src: url('../assets/fonts/AbarLowFaNum-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'AbarMidFaNum';
@@ -45,6 +59,20 @@
   font-family: 'AbarMidFaNum';
   src: url('../assets/fonts/AbarMidFaNum-Bold.woff2') format('woff2');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMidFaNum';
+  src: url('../assets/fonts/AbarMidFaNum-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMidFaNum';
+  src: url('../assets/fonts/AbarMidFaNum-Black.woff2') format('woff2');
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -72,13 +100,20 @@
 }
 @font-face {
   font-family: 'AbarHighFaNum';
+  src: url('../assets/fonts/AbarHighFaNum-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHighFaNum';
   src: url('../assets/fonts/AbarHighFaNum-Black.woff2') format('woff2');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
-/* --- Abar Pro Latin Family (English Editorial Headings & SKUs) --- */
+/* --- Abar Pro Latin Family (English Editorial Headings, Captions & SKUs) --- */
 @font-face {
   font-family: 'AbarLow';
   src: url('../assets/fonts/AbarLow-Regular.woff2') format('woff2');
@@ -97,6 +132,56 @@
   font-family: 'AbarLow';
   src: url('../assets/fonts/AbarLow-Bold.woff2') format('woff2');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLow';
+  src: url('../assets/fonts/AbarLow-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarLow';
+  src: url('../assets/fonts/AbarLow-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AbarMid';
+  src: url('../assets/fonts/AbarMid-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMid';
+  src: url('../assets/fonts/AbarMid-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMid';
+  src: url('../assets/fonts/AbarMid-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMid';
+  src: url('../assets/fonts/AbarMid-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarMid';
+  src: url('../assets/fonts/AbarMid-Black.woff2') format('woff2');
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -122,14 +207,29 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'AbarHigh';
+  src: url('../assets/fonts/AbarHigh-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AbarHigh';
+  src: url('../assets/fonts/AbarHigh-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Fonts */
-  --font-body: 'AbarLowFaNum', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-editorial: 'AbarMidFaNum', 'AbarLowFaNum', sans-serif;
-  --font-display: 'AbarHighFaNum', 'AbarMidFaNum', sans-serif;
-  --font-latin: 'AbarLow', 'AbarLowFaNum', sans-serif;
-  --font-latin-display: 'AbarHigh', 'AbarHighFaNum', sans-serif;
+  --font-body: 'AbarLowFaNum', 'AbarLow', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'AbarMidFaNum', 'AbarMid', 'AbarLowFaNum', sans-serif;
+  --font-display: 'AbarHighFaNum', 'AbarHigh', 'AbarMidFaNum', sans-serif;
+  --font-latin: 'AbarLow', 'AbarLowFaNum', -apple-system, sans-serif;
+  --font-latin-editorial: 'AbarMid', 'AbarMidFaNum', -apple-system, sans-serif;
+  --font-latin-display: 'AbarHigh', 'AbarHighFaNum', -apple-system, sans-serif;
 
   /* Refined Earthy Sand, Warm Clay-Linen & Roasted Espresso Surfaces */
   --bg-canvas: #F4EFE7;
