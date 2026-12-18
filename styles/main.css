@@ -2985,11 +2985,11 @@ ol {
 }
 
 .index-nav__arrow--down {
-  transform: rotate(-90deg);
+  transform: rotate(0deg);
 }
 
 .index-nav__toggle[aria-expanded='true'] .index-nav__arrow--down {
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
   color: var(--glaze-burgundy);
 }
 
