@@ -1391,6 +1391,33 @@
     `;
   }
 
+  /* --- JOURNAL PLACEHOLDER VIEW (مجله فردا) --- */
+  function renderJournal() {
+    return `
+      <div class="page-offset">
+        <div class="container">
+          <nav class="breadcrumb">
+            <a href="#home">صفحه نخست</a>
+            <span>/</span>
+            <span>مجلهٔ فردا</span>
+          </nav>
+
+          <header class="archive-header" style="padding-block:64px 88px;">
+            <span class="archive-header__en">FARDA JOURNAL — COMING SOON</span>
+            <h1 class="archive-header__title">مجلهٔ فردا</h1>
+            <p class="section-head__desc" style="margin-inline:auto; max-width:520px;">
+              این بخش به‌زودی میزبان یادداشت‌های پژوهشی دربارهٔ خاک، کیمیای لعاب‌های معدنی، گفتگو با سفالگران و گزارش گشایش کوره‌های استودیو خواهد بود.
+            </p>
+            <div style="margin-top:28px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+              <a href="#archive" class="btn btn--primary">مرور آثار ما</a>
+              <a href="#story" class="btn btn--outline">خواندن داستان ما</a>
+            </div>
+          </header>
+        </div>
+      </div>
+    `;
+  }
+
   /* --- 7. ORDER LIST / CART VIEW --- */
   function renderCart() {
     const totals = getCartTotals();
@@ -1982,6 +2009,9 @@
       case 'story':
         html = renderStory();
         break;
+      case 'journal':
+        html = renderJournal();
+        break;
       case 'cart':
         html = renderCart();
         break;
@@ -2330,6 +2360,29 @@
 
   /* --- Static Chrome Listeners --- */
   function initChrome() {
+    const colList = document.getElementById('menuCollectionsList');
+    if (colList) {
+      colList.innerHTML =
+        `<a href="#archive" class="index-submenu__link" data-close-overlays>
+          <span>همهٔ آثار</span>
+          <span class="index-submenu__num">${toFaDigits(DATA.pieces.length)} اثر</span>
+        </a>` +
+        DATA.collections
+          .map(
+            (c) => `
+          <a href="#collection/${c.slug}" class="index-submenu__link" data-close-overlays>
+            <span>${escapeHTML(c.numberFa)} · فصل ${escapeHTML(c.titleFa)}</span>
+            <span class="index-submenu__num">${toFaDigits(getPiecesByCollection(c.slug).length)} اثر</span>
+          </a>
+        `
+          )
+          .join('');
+    }
+
+    const openMenuBtn = document.getElementById('openMenuBtn');
+    if (openMenuBtn) {
+      openMenuBtn.addEventListener('click', () => openOverlay('menuDrawer'));
+    }
     document.getElementById('openCartBtn').addEventListener('click', () => {
       renderCartDrawer();
       openOverlay('cartDrawer');
