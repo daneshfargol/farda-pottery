@@ -3345,7 +3345,8 @@ body.is-hero-top .floating-concierge {
 
 @media (max-width: 960px) {
   .header-nav {
-    display: none;
+    gap: 12px;
+    font-size: 0.78rem;
   }
   .header-inner {
     padding-block: 13px;

@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218p" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218p" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218q" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218q" />
 </head>
 <body>
   <!-- ====================================================================
@@ -17,26 +17,14 @@
        ==================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <!-- Start Zone (Right in RTL): Index Menu + Search -->
-      <div class="header-zone header-zone--start">
-        <button type="button" class="icon-action" id="openMenuBtn" aria-label="فهرست استودیو">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <line x1="3" y1="7" x2="21" y2="7"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="17" x2="15" y2="17"></line>
-          </svg>
-          <span class="icon-action__text">فهرست</span>
-        </button>
-        <button type="button" class="icon-action" id="openSearchBtn" aria-label="جستجو">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-          </svg>
-          <span class="icon-action__text">جستجو</span>
-        </button>
-      </div>
+      <!-- Start Zone (Right in RTL): Clean Single-Row Studio Links -->
+      <nav class="header-zone header-zone--start header-nav" aria-label="مسیرهای اصلی">
+        <a href="#archive" class="header-nav__link" data-nav="archive">آرشیو آثار</a>
+        <a href="#collections" class="header-nav__link" data-nav="collections">فصل‌ها</a>
+        <a href="#story" class="header-nav__link" data-nav="story">داستان ما</a>
+      </nav>
 
-      <!-- Center Zone: Framed Atelier Mark -->
+      <!-- Center Zone: Framed Studio Mark -->
       <div class="header-center">
         <a href="#home" class="brand-box" aria-label="صفحه نخست فردا استودیو">
           <span class="brand-box__fa">فردا استودیو</span>
@@ -45,8 +33,15 @@
         </a>
       </div>
 
-      <!-- End Zone (Left in RTL): Saved Works + Order List -->
+      <!-- End Zone (Left in RTL): Search + Saved Works + Order List -->
       <div class="header-zone header-zone--end">
+        <button type="button" class="icon-action" id="openSearchBtn" aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span class="icon-action__text">جستجو</span>
+        </button>
         <button type="button" class="icon-action" id="openWishlistBtn" aria-label="برگزیده‌ها">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M12 20.4l-1.2-1.1C5.6 14.6 2.5 11.7 2.5 8.1 2.5 5.2 4.8 3 7.6 3c1.6 0 3.2.8 4.4 2.1C13.2 3.8 14.8 3 16.4 3c2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.1 6.5-8.3 11.2L12 20.4z"></path>
@@ -144,66 +139,6 @@
        ==================================================================== -->
   <div class="overlay-backdrop" id="overlayBackdrop"></div>
 
-  <!-- Artistic Navigation Index Drawer (Right in RTL) -->
-  <aside class="drawer drawer--right index-drawer" id="menuDrawer" aria-label="فهرست استودیو">
-    <div class="index-drawer__head">
-      <div class="index-drawer__brand">
-        <span class="index-drawer__eyebrow">FARDA STUDIO — INDEX</span>
-        <span class="index-drawer__title">فردا استودیو</span>
-      </div>
-      <button type="button" class="index-drawer__close" data-close-overlays aria-label="بستن منو">×</button>
-    </div>
-
-    <div class="index-drawer__body">
-      <div>
-        <span class="index-chapters__label">آثار و دسته‌بندی‌ها</span>
-        <div class="index-cat-grid">
-          <a href="#archive" class="index-cat-pill index-cat-pill--all" data-close-overlays>
-            <span>همه آثار</span>
-            <span class="index-cat-pill__count">۱۲</span>
-          </a>
-          <a href="#archive?tag=ready" class="index-cat-pill" data-close-overlays>
-            <span>آماده تحویل</span>
-            <span class="index-cat-pill__count">۱۰</span>
-          </a>
-          <a href="#archive?category=vases" class="index-cat-pill" data-close-overlays>
-            <span>گلدان و حجم</span>
-            <span class="index-cat-pill__count">۴</span>
-          </a>
-          <a href="#archive?category=bowls" class="index-cat-pill" data-close-overlays>
-            <span>کاسه و پایه‌دار</span>
-            <span class="index-cat-pill__count">۳</span>
-          </a>
-          <a href="#archive?category=mugs" class="index-cat-pill" data-close-overlays>
-            <span>ماگ و نوشیدنی</span>
-            <span class="index-cat-pill__count">۳</span>
-          </a>
-          <a href="#archive?category=tableware" class="index-cat-pill" data-close-overlays>
-            <span>دیس و سرو</span>
-            <span class="index-cat-pill__count">۲</span>
-          </a>
-        </div>
-      </div>
-
-      <div>
-        <span class="index-chapters__label">فصل‌های استودیو</span>
-        <div id="menuCollectionsList" class="index-chapters__list"></div>
-      </div>
-
-      <div class="index-drawer__help">
-        <div class="index-help-links">
-          <a href="#cart" class="index-help-btn" data-close-overlays>فهرست سفارش</a>
-          <a href="#story" class="index-help-btn" data-close-overlays>داستان استودیو</a>
-          <button type="button" class="index-help-btn" data-info-modal="shipping">ارسال و بسته‌بندی</button>
-        </div>
-        <div class="index-drawer__colophon">
-          <span>تهران · خیابان فرشته</span>
-          <span class="en" style="letter-spacing:0.08em;">@farda.studio</span>
-        </div>
-      </div>
-    </div>
-  </aside>
-
   <!-- Quick Order Drawer (Left in RTL) -->
   <aside class="drawer drawer--left" id="cartDrawer" aria-label="فهرست سفارش">
     <div class="drawer__head">
@@ -283,7 +218,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218p"></script>
-  <script src="js/app.js?v=20261218p"></script>
+  <script src="data/catalog.js?v=20261218q"></script>
+  <script src="js/app.js?v=20261218q"></script>
 </body>
 </html>

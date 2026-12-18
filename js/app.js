@@ -2330,23 +2330,6 @@
 
   /* --- Static Chrome Listeners --- */
   function initChrome() {
-    document.getElementById('menuCollectionsList').innerHTML = DATA.collections
-      .map((c) => {
-        const count = getPiecesByCollection(c.slug).length;
-        return `
-      <a href="#collection/${c.slug}" class="index-chapter-row" data-close-overlays>
-        <img src="${escapeHTML(c.coverImage)}" alt="${escapeHTML(c.titleFa)}" class="index-chapter-row__thumb" loading="lazy" />
-        <div>
-          <span class="index-chapter-row__fa">فصل ${escapeHTML(c.titleFa)}</span>
-          <span class="index-chapter-row__en en" style="letter-spacing:0.14em;">${escapeHTML(c.titleEn)}</span>
-        </div>
-        <span class="index-chapter-row__num">${toFaDigits(count)} اثر</span>
-      </a>
-    `;
-      })
-      .join('');
-
-    document.getElementById('openMenuBtn').addEventListener('click', () => openOverlay('menuDrawer'));
     document.getElementById('openCartBtn').addEventListener('click', () => {
       renderCartDrawer();
       openOverlay('cartDrawer');
