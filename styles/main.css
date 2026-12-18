@@ -2923,6 +2923,48 @@ ol {
   border-bottom: 1px solid rgba(110, 75, 58, 0.14);
 }
 
+.index-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.index-cat-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: var(--bg-paper);
+  border: 1px solid rgba(110, 75, 58, 0.16);
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.index-cat-pill:hover {
+  background-color: var(--glaze-burgundy);
+  border-color: var(--glaze-burgundy);
+  color: var(--glaze-cream);
+}
+
+.index-cat-pill--all {
+  background-color: rgba(99, 29, 39, 0.08);
+  border-color: rgba(99, 29, 39, 0.28);
+  color: var(--glaze-burgundy);
+}
+
+.index-cat-pill__count {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-cat-pill:hover .index-cat-pill__count {
+  color: var(--glaze-champagne);
+}
+
 .index-nav {
   display: flex;
   flex-direction: column;

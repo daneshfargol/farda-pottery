@@ -1959,9 +1959,9 @@
     const { route, param, params } = parseHash();
 
     if (route === 'archive' && !preserveScroll) {
-      if (params.get('category')) state.archive.category = params.get('category');
-      if (params.get('collection')) state.archive.collection = params.get('collection');
-      if (params.get('tag')) state.archive.chip = params.get('tag');
+      state.archive.category = params.get('category') || 'all';
+      state.archive.collection = params.get('collection') || 'all';
+      state.archive.chip = params.get('tag') || 'all';
     }
 
     let html = '';
@@ -2330,22 +2330,15 @@
 
   /* --- Static Chrome Listeners --- */
   function initChrome() {
-    const chapterHints = {
-      'ash-and-monolith': 'حجم‌های سنگی و کاسه‌های پایه‌دار',
-      'still-morning': 'ماگ، قوری و آیین نوشیدن روزمره',
-      'earth-memory': 'گلدان‌های تندیس‌وار و دست‌ساز آزاد',
-      'quiet-table': 'دیس و کاسه‌های سرو غذا'
-    };
     document.getElementById('menuCollectionsList').innerHTML = DATA.collections
       .map((c) => {
         const count = getPiecesByCollection(c.slug).length;
-        const hint = chapterHints[c.slug] || c.subtitleFa;
         return `
       <a href="#collection/${c.slug}" class="index-chapter-row" data-close-overlays>
         <img src="${escapeHTML(c.coverImage)}" alt="${escapeHTML(c.titleFa)}" class="index-chapter-row__thumb" loading="lazy" />
         <div>
-          <span class="index-chapter-row__fa">${escapeHTML(c.titleFa)}</span>
-          <span class="index-chapter-row__en">${escapeHTML(hint)}</span>
+          <span class="index-chapter-row__fa">فصل ${escapeHTML(c.titleFa)}</span>
+          <span class="index-chapter-row__en en" style="letter-spacing:0.14em;">${escapeHTML(c.titleEn)}</span>
         </div>
         <span class="index-chapter-row__num">${toFaDigits(count)} اثر</span>
       </a>

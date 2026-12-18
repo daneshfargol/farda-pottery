@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218o" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218o" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218p" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218p" />
 </head>
 <body>
   <!-- ====================================================================
@@ -155,47 +155,49 @@
     </div>
 
     <div class="index-drawer__body">
-      <p class="index-drawer__intro">
-        اشیاء سرامیکی دست‌ساخته در تهران؛ برای مشاهده‌ی آثار بر اساس نوع ظرف، فصل یا وضعیت آماده تحویل از مسیرهای زیر بروید.
-      </p>
-
-      <nav class="index-nav" aria-label="مسیرهای استودیو">
-        <a href="#home" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__text">
-            <span class="index-nav__fa">صفحه نخست و گزیده پخت</span>
-            <span class="index-nav__hint">تازه‌ترین آثار و مطالعه لعاب‌ها</span>
-          </span>
-          <span class="index-nav__badge">شروع</span>
-        </a>
-        <a href="#archive" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__text">
-            <span class="index-nav__fa">آرشیو کامل اشیاء</span>
-            <span class="index-nav__hint">فیلتر بر اساس گلدان، کاسه، ماگ، دیس و لعاب</span>
-          </span>
-          <span class="index-nav__badge">۱۲ اثر</span>
-        </a>
-        <a href="#story" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__text">
-            <span class="index-nav__fa">داستان و فرآیند ساخت</span>
-            <span class="index-nav__hint">شناخت خاک استون‌ور، چرخ‌کاری و پخت ۱۲۴۰°C</span>
-          </span>
-          <span class="index-nav__badge">بیانیه</span>
-        </a>
-      </nav>
+      <div>
+        <span class="index-chapters__label">آثار و دسته‌بندی‌ها</span>
+        <div class="index-cat-grid">
+          <a href="#archive" class="index-cat-pill index-cat-pill--all" data-close-overlays>
+            <span>همه آثار</span>
+            <span class="index-cat-pill__count">۱۲</span>
+          </a>
+          <a href="#archive?tag=ready" class="index-cat-pill" data-close-overlays>
+            <span>آماده تحویل</span>
+            <span class="index-cat-pill__count">۱۰</span>
+          </a>
+          <a href="#archive?category=vases" class="index-cat-pill" data-close-overlays>
+            <span>گلدان و حجم</span>
+            <span class="index-cat-pill__count">۴</span>
+          </a>
+          <a href="#archive?category=bowls" class="index-cat-pill" data-close-overlays>
+            <span>کاسه و پایه‌دار</span>
+            <span class="index-cat-pill__count">۳</span>
+          </a>
+          <a href="#archive?category=mugs" class="index-cat-pill" data-close-overlays>
+            <span>ماگ و نوشیدنی</span>
+            <span class="index-cat-pill__count">۳</span>
+          </a>
+          <a href="#archive?category=tableware" class="index-cat-pill" data-close-overlays>
+            <span>دیس و سرو</span>
+            <span class="index-cat-pill__count">۲</span>
+          </a>
+        </div>
+      </div>
 
       <div>
-        <span class="index-chapters__label">انتخاب بر اساس فصل و حال‌وهوا</span>
+        <span class="index-chapters__label">فصل‌های استودیو</span>
         <div id="menuCollectionsList" class="index-chapters__list"></div>
       </div>
 
       <div class="index-drawer__help">
         <div class="index-help-links">
-          <button type="button" class="index-help-btn" data-info-modal="shipping">نحوه ارسال و بسته‌بندی</button>
-          <button type="button" class="index-help-btn" data-info-modal="care">نگهداری از سرامیک</button>
-          <button type="button" class="index-help-btn" data-info-modal="returns">ضمانت سلامت</button>
+          <a href="#cart" class="index-help-btn" data-close-overlays>فهرست سفارش</a>
+          <a href="#story" class="index-help-btn" data-close-overlays>داستان استودیو</a>
+          <button type="button" class="index-help-btn" data-info-modal="shipping">ارسال و بسته‌بندی</button>
         </div>
         <div class="index-drawer__colophon">
-          <span>بازدید حضوری: تهران، فرشته (با هماهنگی)</span>
+          <span>تهران · خیابان فرشته</span>
           <span class="en" style="letter-spacing:0.08em;">@farda.studio</span>
         </div>
       </div>
@@ -281,7 +283,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218o"></script>
-  <script src="js/app.js?v=20261218o"></script>
+  <script src="data/catalog.js?v=20261218p"></script>
+  <script src="js/app.js?v=20261218p"></script>
 </body>
 </html>
