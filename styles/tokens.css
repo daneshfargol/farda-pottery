@@ -157,10 +157,12 @@
   --border-dark-strong: rgba(234, 228, 220, 0.36);
   --border-footer: rgba(234, 228, 220, 0.18);
 
-  /* Deep Earth Accents */
-  --accent-kiln: #7D241C;
-  --accent-ochre: #6F432A;
-  --accent-sage: #3E483E;
+  /* Ceramic Glaze & Earth Accents */
+  --accent-kiln: #9A3B26;
+  --accent-terracotta: #B85D3B;
+  --accent-ochre: #8C5633;
+  --accent-amber: #C98E5B;
+  --accent-sage: #5A6B58;
 
   /* Layout Metrics */
   --container-max: 1440px;

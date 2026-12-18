@@ -555,62 +555,30 @@
     });
 
     return `
-      <!-- SECTION 1: Split Architectural Hero (Warm Bone Rail + Obsidian Gallery) -->
+      <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
       <section class="hero" aria-label="معرفی آتلیه فردا">
-        <div class="hero__rail">
-          <div>
-            <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
-            <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
-            <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
-            <p class="hero__lead">${escapeHTML(hero.leadFa)}</p>
-          </div>
-
-          <div class="hero__rail-bottom">
-            <div class="hero__actions">
-              <a href="#collection/${featuredCol.slug}" class="btn btn--primary">
-                ورود به فصل ${escapeHTML(featuredCol.titleFa)}
-              </a>
-              <a href="#archive" class="link-line">مرور آرشیو اشیاء</a>
-            </div>
-            <div class="hero__stamp">
-              <span>TEHRAN · HAND-BUILT & WHEEL-THROWN</span>
-              <span>1240°C</span>
-            </div>
-          </div>
+        <div class="hero__media">
+          <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
+          <div class="hero__scrim"></div>
         </div>
 
-        <div class="hero__gallery">
-          <img
-            src="${escapeHTML(activeHeroSlide.src)}"
-            alt="${escapeHTML(activeHeroSlide.alt)}"
-            class="hero__img"
-            style="object-position:${activeHeroSlide.focus};"
-          />
-          <div class="hero__scrim"></div>
+        <div class="container hero__top">
+          <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
+          <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
+          <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
+        </div>
 
-          <div class="hero__gallery-bar">
-            <div class="hero__gallery-caption">
-              <span class="hero__caption-kicker">${escapeHTML(activeHeroSlide.kicker)}</span>
-              <span class="hero__caption-text">${escapeHTML(activeHeroSlide.caption)}</span>
+        <div class="container">
+          <div class="hero__bottom">
+            <div class="hero__caption">
+              <span class="hero__caption-kicker">EDITION ${featuredCol.number} — ${escapeHTML(featuredCol.titleEn)}</span>
+              <p class="hero__caption-text">${escapeHTML(hero.leadFa)}</p>
             </div>
-
-            <div class="hero__slider-controls">
-              <div class="hero__dots" aria-label="اسلایدهای گالری">
-                ${heroSlides
-                  .map(
-                    (_, i) => `
-                  <button
-                    type="button"
-                    class="hero__dot ${i === state.heroSlide % heroSlides.length ? 'is-active' : ''}"
-                    data-hero-dot="${i}"
-                    aria-label="اسلاید ${toFaDigits(i + 1)}"
-                  ></button>
-                `
-                  )
-                  .join('')}
-              </div>
-              <button type="button" class="hero__arrow" data-hero-slide="prev" aria-label="تصویر قبلی">‹</button>
-              <button type="button" class="hero__arrow" data-hero-slide="next" aria-label="تصویر بعدی">›</button>
+            <div class="hero__actions">
+              <a href="#collection/${featuredCol.slug}" class="btn btn--ghost-light hero__cta-warm">
+                ورود به فصل ${escapeHTML(featuredCol.titleFa)}
+              </a>
+              <a href="#archive" class="link-line link-line--light">مرور آرشیو اشیاء</a>
             </div>
           </div>
         </div>
