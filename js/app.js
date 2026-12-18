@@ -567,21 +567,6 @@
           <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
           <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
         </div>
-
-        <div class="container">
-          <div class="hero__bottom">
-            <div class="hero__caption">
-              <span class="hero__caption-kicker">EDITION ${featuredCol.number} — ${escapeHTML(featuredCol.titleEn)}</span>
-              <p class="hero__caption-text">${escapeHTML(hero.leadFa)}</p>
-            </div>
-            <div class="hero__actions">
-              <a href="#collection/${featuredCol.slug}" class="btn btn--ghost-light hero__cta-warm">
-                ورود به فصل ${escapeHTML(featuredCol.titleFa)}
-              </a>
-              <a href="#archive" class="link-line link-line--light">مرور آرشیو اشیاء</a>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- MONOLITH CHAPTER INDEX BAR -->
