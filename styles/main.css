@@ -117,14 +117,14 @@ ol {
 }
 
 .btn--primary {
-  background-color: var(--glaze-oxblood);
-  color: var(--glaze-bisque);
-  border-color: var(--glaze-oxblood);
+  background-color: var(--glaze-burgundy);
+  color: var(--glaze-cream);
+  border-color: var(--glaze-burgundy);
 }
 
 .btn--primary:hover {
-  background-color: #771b24;
-  border-color: #771b24;
+  background-color: var(--glaze-burgundy-dark);
+  border-color: var(--glaze-burgundy-dark);
 }
 
 .btn--outline {
@@ -194,7 +194,7 @@ ol {
   top: 0;
   inset-inline: 0;
   z-index: 100;
-  background-color: rgba(250, 243, 234, 0.97);
+  background-color: rgba(244, 239, 231, 0.97);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
   color: var(--ink-primary);
@@ -204,9 +204,9 @@ ol {
 }
 
 .site-header.is-over-hero {
-  background-color: rgba(31, 25, 22, 0.58);
+  background-color: rgba(35, 26, 22, 0.56);
   backdrop-filter: blur(8px);
-  border-bottom-color: rgba(248, 230, 210, 0.24);
+  border-bottom-color: rgba(244, 236, 226, 0.2);
   color: var(--ink-on-dark);
 }
 
@@ -429,14 +429,13 @@ ol {
   inset: 0;
   z-index: 2;
   background:
-    radial-gradient(ellipse 60% 45% at 80% 88%, rgba(226, 152, 123, 0.24) 0%, transparent 65%),
-    radial-gradient(ellipse 52% 42% at 18% 25%, rgba(55, 115, 125, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 68% 48% at 50% 94%, rgba(99, 29, 39, 0.28) 0%, transparent 66%),
     linear-gradient(
       to bottom,
-      rgba(26, 22, 20, 0.72) 0%,
-      rgba(26, 22, 20, 0.28) 42%,
-      rgba(26, 22, 20, 0.22) 66%,
-      rgba(30, 24, 21, 0.86) 100%
+      rgba(26, 19, 16, 0.74) 0%,
+      rgba(26, 19, 16, 0.28) 42%,
+      rgba(26, 19, 16, 0.22) 66%,
+      rgba(34, 20, 19, 0.88) 100%
     );
 }
 
@@ -514,22 +513,22 @@ ol {
 }
 
 .hero__cta-warm {
-  border-color: rgba(226, 152, 123, 0.7);
-  background-color: rgba(145, 34, 44, 0.32);
+  border-color: rgba(214, 189, 168, 0.55);
+  background-color: rgba(99, 29, 39, 0.48);
 }
 
 .hero__cta-warm:hover {
-  background-color: var(--glaze-oxblood);
-  border-color: var(--glaze-oxblood);
-  color: var(--glaze-bisque);
+  background-color: var(--glaze-burgundy);
+  border-color: var(--glaze-champagne);
+  color: var(--glaze-cream);
 }
 
-/* Deep Ceramic Teal Chapter Index Bar with Circular Glaze Swatch Dots */
+/* Deep Velvety Burgundy Chapter Index Bar right under Hero */
 .chapter-index-bar {
-  background-color: var(--glaze-teal);
-  color: var(--glaze-bisque);
-  border-top: 1px solid rgba(183, 207, 207, 0.3);
-  border-bottom: 3px solid var(--glaze-ochre);
+  background-color: var(--glaze-burgundy-dark);
+  color: var(--glaze-cream);
+  border-top: 1px solid rgba(214, 189, 168, 0.22);
+  border-bottom: 2px solid var(--glaze-clay);
 }
 
 .chapter-index-bar__grid {
@@ -544,7 +543,7 @@ ol {
   justify-content: space-between;
   gap: 12px;
   padding: 18px 22px;
-  border-left: 1px solid rgba(248, 230, 210, 0.18);
+  border-left: 1px solid rgba(244, 236, 226, 0.14);
   transition: background-color 200ms ease, color 200ms ease;
 }
 
@@ -554,24 +553,20 @@ ol {
   bottom: 0;
   inset-inline: 0;
   height: 0;
+  background-color: var(--glaze-champagne);
   transition: height 180ms ease;
 }
-
-.chapter-index-cell:nth-child(1)::before { background-color: var(--glaze-mist); }
-.chapter-index-cell:nth-child(2)::before { background-color: var(--glaze-peach); }
-.chapter-index-cell:nth-child(3)::before { background-color: var(--glaze-citron); }
-.chapter-index-cell:nth-child(4)::before { background-color: var(--glaze-periwinkle); }
 
 .chapter-index-cell:last-child {
   border-left: none;
 }
 
 .chapter-index-cell:hover {
-  background-color: #2f646d;
+  background-color: var(--glaze-burgundy);
 }
 
 .chapter-index-cell:hover::before {
-  height: 3px;
+  height: 2px;
 }
 
 .chapter-index-cell__left {
@@ -584,14 +579,14 @@ ol {
   font-family: var(--font-latin);
   font-size: 0.68rem;
   letter-spacing: 0.2em;
-  color: rgba(248, 230, 210, 0.78);
+  color: rgba(214, 189, 168, 0.82);
 }
 
 .chapter-index-cell__fa {
   font-family: var(--font-editorial);
   font-size: 0.92rem;
-  font-weight: 700;
-  color: #fffbf6;
+  font-weight: 600;
+  color: var(--glaze-cream);
 }
 
 .chapter-index-cell__num {
@@ -599,25 +594,21 @@ ol {
   align-items: center;
   gap: 8px;
   font-family: var(--font-latin-display);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   letter-spacing: 0.14em;
-  font-weight: 700;
-  color: var(--glaze-bisque);
+  font-weight: 600;
+  color: var(--glaze-champagne);
 }
 
 .chapter-index-cell__num::after {
   content: '';
-  width: 11px;
-  height: 11px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 2px rgba(248, 230, 210, 0.22);
+  background-color: var(--glaze-clay);
+  opacity: 0.78;
 }
-
-.chapter-index-cell:nth-child(1) .chapter-index-cell__num::after { background-color: var(--glaze-mist); }
-.chapter-index-cell:nth-child(2) .chapter-index-cell__num::after { background-color: var(--glaze-peach); }
-.chapter-index-cell:nth-child(3) .chapter-index-cell__num::after { background-color: var(--glaze-citron); }
-.chapter-index-cell:nth-child(4) .chapter-index-cell__num::after { background-color: var(--glaze-periwinkle); }
 
 /* ==========================================================================
    SECTIONS & ARCHITECTURAL HEADINGS
@@ -737,7 +728,7 @@ ol {
   bottom: -1px;
   inset-inline: 0;
   height: 2px;
-  background-color: var(--glaze-oxblood);
+  background-color: var(--glaze-burgundy);
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -753,11 +744,11 @@ ol {
 }
 
 .chip.is-active {
-  background-color: rgba(248, 230, 210, 0.72);
-  color: var(--glaze-oxblood);
+  background-color: rgba(99, 29, 39, 0.07);
+  color: var(--glaze-burgundy);
   font-weight: 700;
   padding-inline: 12px;
-  border-radius: 6px 6px 0 0;
+  border-radius: 5px 5px 0 0;
 }
 
 .chip.is-active::after {
@@ -806,8 +797,8 @@ ol {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 0;
   background-color: var(--bg-white);
-  border: 1px solid rgba(112, 77, 59, 0.16);
-  border-top: 3px solid var(--glaze-teal);
+  border: 1px solid rgba(110, 75, 58, 0.16);
+  border-top: 2px solid var(--glaze-burgundy);
   overflow: hidden;
 }
 
@@ -1138,15 +1129,15 @@ ol {
 
 .piece-card__status-dot::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: var(--glaze-teal);
+  background-color: var(--glaze-walnut);
   flex-shrink: 0;
 }
 
 .piece-card__status-dot--order::before {
-  background-color: var(--glaze-oxblood);
+  background-color: var(--glaze-burgundy);
 }
 
 .piece-card__title {
@@ -1245,9 +1236,9 @@ ol {
 }
 
 .plaque-reserve-btn:hover {
-  background-color: var(--glaze-teal);
-  color: #FFFBF6;
-  border-color: var(--glaze-teal);
+  background-color: var(--glaze-burgundy);
+  color: var(--glaze-cream);
+  border-color: var(--glaze-burgundy);
 }
 
 .plaque-reserve-btn:active {
@@ -1294,33 +1285,33 @@ ol {
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
   border-top: 1px solid var(--border-light);
-  background-color: #edf3f2;
+  background-color: #f2ece3;
   color: var(--ink-primary);
 }
 
 .editorial-split:nth-child(3) {
-  background-color: #f8ebd9;
+  background-color: #eae0d4;
 }
 
 .editorial-split--reverse .editorial-split__media {
   order: 2;
   border-left: none;
-  border-right: 1px solid rgba(112, 77, 59, 0.22);
+  border-right: 1px solid rgba(110, 75, 58, 0.22);
 }
 
 .editorial-split--reverse .editorial-split__content {
   order: 1;
 }
 
-/* Rich Glaze Editorial Contrast Splits (Chapter 02: Walnut Clay, Chapter 04: Ceramic Teal) */
+/* Deep Espresso-Walnut & Velvety Burgundy Editorial Splits */
 .editorial-split--dark {
-  background-color: #593d2f;
-  color: var(--glaze-bisque);
-  border-top-color: rgba(248, 230, 210, 0.16);
+  background-color: #30221c;
+  color: var(--glaze-cream);
+  border-top-color: rgba(244, 236, 226, 0.14);
 }
 
 .editorial-split--dark:nth-child(4) {
-  background-color: #2f616a;
+  background-color: #46151d;
 }
 
 .editorial-split--dark .editorial-split__media {
@@ -1536,10 +1527,10 @@ ol {
    KILN PROCESS ARCHITECTURAL RIBBON
    ========================================================================== */
 .kiln-ribbon {
-  background-color: var(--glaze-walnut);
-  color: var(--glaze-bisque);
-  border-top: 3px solid var(--glaze-ochre);
-  border-bottom: 1px solid rgba(248, 230, 210, 0.16);
+  background-color: var(--glaze-espresso);
+  color: var(--glaze-cream);
+  border-top: 2px solid var(--glaze-burgundy);
+  border-bottom: 1px solid rgba(244, 236, 226, 0.14);
 }
 
 .kiln-ribbon__grid {
@@ -1599,10 +1590,10 @@ ol {
    WABI-SABI 3x3 MACRO GLAZE & TEXTURE STUDY
    ========================================================================== */
 .wabi-study {
-  background-color: #ecf0ec;
+  background-color: #ede5da;
   padding-block: 86px;
-  border-top: 1px solid rgba(182, 190, 177, 0.55);
-  border-bottom: 1px solid rgba(182, 190, 177, 0.55);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .wabi-swatches {
@@ -1632,7 +1623,7 @@ ol {
   font-family: var(--font-latin);
   font-size: 0.7rem;
   letter-spacing: 0.28em;
-  color: var(--glaze-teal);
+  color: var(--glaze-burgundy);
   display: block;
   margin-bottom: 8px;
 }
@@ -2965,18 +2956,18 @@ body.is-hero-top .floating-concierge {
   align-items: center;
   gap: 8px;
   padding: 9px 18px;
-  background-color: var(--glaze-teal);
-  color: var(--glaze-bisque);
-  border: 1px solid rgba(248, 230, 210, 0.35);
+  background-color: var(--glaze-burgundy);
+  color: var(--glaze-cream);
+  border: 1px solid rgba(214, 189, 168, 0.35);
   font-size: 0.78rem;
   font-weight: 600;
   transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .concierge-btn:hover {
-  background-color: var(--glaze-oxblood);
-  color: var(--glaze-bisque);
-  border-color: var(--glaze-oxblood);
+  background-color: var(--glaze-espresso);
+  color: var(--glaze-cream);
+  border-color: var(--glaze-champagne);
 }
 
 .concierge-popover {

@@ -705,14 +705,13 @@
             <p class="wabi-study__sub">
               نگاهی نزدیک به بافت خاک‌های شاموت‌دار، لبه‌های دست‌ساز و کیمیای لعاب‌های معدنی در دمای ۱۲۴۰ درجه.
             </p>
-            <div class="wabi-swatches" aria-label="پالت لعاب‌های آتلیه">
-              <span class="wabi-swatch" style="background:#B7CFCF;" title="سلادون مه"></span>
-              <span class="wabi-swatch" style="background:#D3C75C;" title="اخرای لیمویی"></span>
-              <span class="wabi-swatch" style="background:#8BA2CD;" title="آبی دلفت"></span>
-              <span class="wabi-swatch" style="background:#E2987B;" title="تراکوتای هلویی"></span>
-              <span class="wabi-swatch" style="background:#37737D;" title="فیروزه‌ای کوره"></span>
-              <span class="wabi-swatch" style="background:#91222C;" title="قرمز اناری کوره"></span>
-              <span class="wabi-swatch" style="background:#704D3B;" title="رس گردویی"></span>
+            <div class="wabi-swatches" aria-label="پالت رنگ آتلیه فردا">
+              <span class="wabi-swatch" style="background:#F4ECE2;" title="خاک استخوانی"></span>
+              <span class="wabi-swatch" style="background:#D6BDA8;" title="ماسه‌ای شامپاینی"></span>
+              <span class="wabi-swatch" style="background:#B89B82;" title="خاک رس خام"></span>
+              <span class="wabi-swatch" style="background:#6E4B3A;" title="قهوه‌ای گردویی"></span>
+              <span class="wabi-swatch" style="background:#631D27;" title="برگاندی کوره"></span>
+              <span class="wabi-swatch" style="background:#38261E;" title="اسپرسو سوخته"></span>
             </div>
           </header>
 
