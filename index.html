@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218k" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218k" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218l" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218l" />
 </head>
 <body>
   <!-- ====================================================================
@@ -144,27 +144,49 @@
        ==================================================================== -->
   <div class="overlay-backdrop" id="overlayBackdrop"></div>
 
-  <!-- Navigation Menu Drawer (Right in RTL) -->
-  <aside class="drawer drawer--right" id="menuDrawer" aria-label="فهرست استودیو">
-    <div class="drawer__head">
-      <span class="drawer__title">فردا استودیو — INDEX</span>
-      <button type="button" class="close-btn" data-close-overlays aria-label="بستن منو">×</button>
-    </div>
-    <div class="drawer__body" style="display:flex; flex-direction:column; gap:26px;">
-      <nav style="display:flex; flex-direction:column; gap:14px; font-family:var(--font-display); font-size:1.22rem; font-weight:700;">
-        <a href="#home" data-close-overlays>صفحه نخست</a>
-        <a href="#collections" data-close-overlays>فصل‌ها و مجموعه‌ها</a>
-        <a href="#archive" data-close-overlays>آرشیو اشیاء</a>
-        <a href="#story" data-close-overlays>بیانیه استودیو</a>
-        <a href="#cart" data-close-overlays>فهرست سفارش</a>
-      </nav>
-      <div style="border-top:1px solid var(--ink-primary); padding-top:20px;">
-        <span class="en-display" style="font-size:0.7rem; color:var(--ink-muted); display:block; margin-bottom:12px; text-align:right;">CHAPTERS / COLLECTIONS</span>
-        <div id="menuCollectionsList" style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem;"></div>
+  <!-- Artistic Navigation Index Drawer (Right in RTL) -->
+  <aside class="drawer drawer--right index-drawer" id="menuDrawer" aria-label="فهرست استودیو">
+    <div class="index-drawer__head">
+      <div class="index-drawer__brand">
+        <span class="index-drawer__eyebrow">FARDA STUDIO — INDEX</span>
+        <span class="index-drawer__title">فردا استودیو</span>
       </div>
-      <div style="border-top:1px solid var(--border-light); padding-top:18px; font-size:0.82rem; color:var(--ink-muted);">
-        تهران — فردا استودیو<br />
-        کد اختصاصی همراهان استودیو: <strong class="en" style="color:var(--ink-primary);">FARDA10</strong>
+      <button type="button" class="index-drawer__close" data-close-overlays aria-label="بستن منو">×</button>
+    </div>
+
+    <div class="index-drawer__body">
+      <nav class="index-nav" aria-label="مسیرهای استودیو">
+        <a href="#home" class="index-nav__link" data-close-overlays>
+          <span class="index-nav__right">
+            <span class="index-nav__num">01</span>
+            <span class="index-nav__fa">صفحه نخست</span>
+          </span>
+          <span class="index-nav__en">HOME</span>
+        </a>
+        <a href="#archive" class="index-nav__link" data-close-overlays>
+          <span class="index-nav__right">
+            <span class="index-nav__num">02</span>
+            <span class="index-nav__fa">آرشیو اشیاء</span>
+          </span>
+          <span class="index-nav__en">ARCHIVE</span>
+        </a>
+        <a href="#story" class="index-nav__link" data-close-overlays>
+          <span class="index-nav__right">
+            <span class="index-nav__num">03</span>
+            <span class="index-nav__fa">بیانیه استودیو</span>
+          </span>
+          <span class="index-nav__en">MANIFESTO</span>
+        </a>
+      </nav>
+
+      <div>
+        <span class="index-chapters__label">CHAPTERS · فصل‌های استودیو</span>
+        <div id="menuCollectionsList" class="index-chapters__list"></div>
+      </div>
+
+      <div class="index-drawer__colophon">
+        <span>تهران · خیابان فرشته</span>
+        <span class="en" style="letter-spacing:0.1em;">@farda.studio</span>
       </div>
     </div>
   </aside>
@@ -248,7 +270,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218k"></script>
-  <script src="js/app.js?v=20261218k"></script>
+  <script src="data/catalog.js?v=20261218l"></script>
+  <script src="js/app.js?v=20261218l"></script>
 </body>
 </html>

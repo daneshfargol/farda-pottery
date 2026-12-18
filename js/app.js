@@ -2333,9 +2333,13 @@
     document.getElementById('menuCollectionsList').innerHTML = DATA.collections
       .map(
         (c) => `
-      <a href="#collection/${c.slug}" data-close-overlays style="display:flex; justify-content:space-between; align-items:center;">
-        <span>${escapeHTML(c.numberFa)} — فصل ${escapeHTML(c.titleFa)}</span>
-        <span class="en" style="font-size:0.7rem; color:var(--ink-muted); letter-spacing:0.14em;">${escapeHTML(c.titleEn)}</span>
+      <a href="#collection/${c.slug}" class="index-chapter-row" data-close-overlays>
+        <img src="${escapeHTML(c.coverImage)}" alt="${escapeHTML(c.titleFa)}" class="index-chapter-row__thumb" loading="lazy" />
+        <div>
+          <span class="index-chapter-row__fa">${escapeHTML(c.titleFa)}</span>
+          <span class="index-chapter-row__en">${escapeHTML(c.titleEn)}</span>
+        </div>
+        <span class="index-chapter-row__num">${escapeHTML(c.number)}</span>
       </a>
     `
       )
