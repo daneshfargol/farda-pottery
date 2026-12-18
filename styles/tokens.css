@@ -180,7 +180,7 @@
   --gutter-desktop: 56px;
   --gutter-tablet: 28px;
   --gutter-mobile: 18px;
-  --header-height: 102px;
+  --header-height: 68px;
 
   /* Sharp Motion */
   --ease-gallery: cubic-bezier(0.19, 1, 0.22, 1);
