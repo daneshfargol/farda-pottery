@@ -2906,13 +2906,21 @@ ol {
 }
 
 .index-drawer__body {
-  padding: 28px 26px 24px;
+  padding: 22px 24px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
   flex: 1;
   overflow-y: auto;
+}
+
+.index-drawer__intro {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(110, 75, 58, 0.14);
 }
 
 .index-nav {
@@ -2924,8 +2932,9 @@ ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 13px 2px;
-  border-bottom: 1px solid rgba(110, 75, 58, 0.14);
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid rgba(110, 75, 58, 0.12);
   transition: padding-inline 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
 }
 
@@ -2938,50 +2947,56 @@ ol {
   color: var(--glaze-burgundy);
 }
 
-.index-nav__right {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.index-nav__num {
-  font-family: var(--font-latin);
-  font-size: 0.72rem;
-  color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
+.index-nav__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .index-nav__fa {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  color: var(--ink-primary);
 }
 
-.index-nav__en {
-  font-family: var(--font-latin);
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
-  color: var(--ink-subtle);
+.index-nav__link:hover .index-nav__fa {
+  color: var(--glaze-burgundy);
+}
+
+.index-nav__hint {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.index-nav__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--glaze-burgundy);
+  background-color: rgba(99, 29, 39, 0.08);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .index-chapters__label {
-  font-family: var(--font-latin);
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
   color: var(--glaze-burgundy);
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .index-chapters__list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .index-chapter-row {
   display: grid;
-  grid-template-columns: 42px 1fr auto;
+  grid-template-columns: 44px 1fr auto;
   align-items: center;
   gap: 12px;
   padding: 6px;
@@ -2994,8 +3009,8 @@ ol {
 }
 
 .index-chapter-row__thumb {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
   border: 1px solid rgba(110, 75, 58, 0.18);
   background-color: var(--bg-studio);
@@ -3003,7 +3018,7 @@ ol {
 
 .index-chapter-row__fa {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.35;
@@ -3011,26 +3026,53 @@ ol {
 
 .index-chapter-row__en {
   display: block;
-  font-family: var(--font-latin);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.71rem;
   color: var(--ink-muted);
+  line-height: 1.4;
 }
 
 .index-chapter-row__num {
-  font-family: var(--font-latin);
   font-size: 0.72rem;
-  color: var(--glaze-burgundy);
+  color: var(--ink-muted);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.index-drawer__help {
+  padding-top: 14px;
+  border-top: 1px solid rgba(110, 75, 58, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.index-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.index-help-btn {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-paper);
+  border: 1px solid rgba(110, 75, 58, 0.18);
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.index-help-btn:hover {
+  background-color: var(--glaze-burgundy);
+  color: var(--glaze-cream);
+  border-color: var(--glaze-burgundy);
 }
 
 .index-drawer__colophon {
-  padding-top: 16px;
-  border-top: 1px solid rgba(110, 75, 58, 0.16);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 

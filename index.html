@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218m" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218m" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218n" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218n" />
 </head>
 <body>
   <!-- ====================================================================
@@ -155,38 +155,49 @@
     </div>
 
     <div class="index-drawer__body">
+      <p class="index-drawer__intro">
+        اشیاء سرامیکی دست‌ساخته در تهران؛ برای مشاهده‌ی آثار بر اساس نوع ظرف، فصل یا وضعیت آماده تحویل از مسیرهای زیر بروید.
+      </p>
+
       <nav class="index-nav" aria-label="مسیرهای استودیو">
         <a href="#home" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__right">
-            <span class="index-nav__num">01</span>
-            <span class="index-nav__fa">صفحه نخست</span>
+          <span class="index-nav__text">
+            <span class="index-nav__fa">صفحه نخست و گزیده پخت</span>
+            <span class="index-nav__hint">تازه‌ترین آثار و مطالعه لعاب‌ها</span>
           </span>
-          <span class="index-nav__en">HOME</span>
+          <span class="index-nav__badge">شروع</span>
         </a>
         <a href="#archive" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__right">
-            <span class="index-nav__num">02</span>
-            <span class="index-nav__fa">آرشیو اشیاء</span>
+          <span class="index-nav__text">
+            <span class="index-nav__fa">آرشیو کامل اشیاء</span>
+            <span class="index-nav__hint">فیلتر بر اساس گلدان، کاسه، ماگ، دیس و لعاب</span>
           </span>
-          <span class="index-nav__en">ARCHIVE</span>
+          <span class="index-nav__badge">۱۲ اثر</span>
         </a>
         <a href="#story" class="index-nav__link" data-close-overlays>
-          <span class="index-nav__right">
-            <span class="index-nav__num">03</span>
-            <span class="index-nav__fa">بیانیه استودیو</span>
+          <span class="index-nav__text">
+            <span class="index-nav__fa">داستان و فرآیند ساخت</span>
+            <span class="index-nav__hint">شناخت خاک استون‌ور، چرخ‌کاری و پخت ۱۲۴۰°C</span>
           </span>
-          <span class="index-nav__en">MANIFESTO</span>
+          <span class="index-nav__badge">بیانیه</span>
         </a>
       </nav>
 
       <div>
-        <span class="index-chapters__label">CHAPTERS · فصل‌های استودیو</span>
+        <span class="index-chapters__label">انتخاب بر اساس فصل و حال‌وهوا</span>
         <div id="menuCollectionsList" class="index-chapters__list"></div>
       </div>
 
-      <div class="index-drawer__colophon">
-        <span>تهران · خیابان فرشته</span>
-        <span class="en" style="letter-spacing:0.1em;">@farda.studio</span>
+      <div class="index-drawer__help">
+        <div class="index-help-links">
+          <button type="button" class="index-help-btn" data-info-modal="shipping">نحوه ارسال و بسته‌بندی</button>
+          <button type="button" class="index-help-btn" data-info-modal="care">نگهداری از سرامیک</button>
+          <button type="button" class="index-help-btn" data-info-modal="returns">ضمانت سلامت</button>
+        </div>
+        <div class="index-drawer__colophon">
+          <span>بازدید حضوری: تهران، فرشته (با هماهنگی)</span>
+          <span class="en" style="letter-spacing:0.08em;">@farda.studio</span>
+        </div>
       </div>
     </div>
   </aside>
@@ -270,7 +281,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218m"></script>
-  <script src="js/app.js?v=20261218m"></script>
+  <script src="data/catalog.js?v=20261218n"></script>
+  <script src="js/app.js?v=20261218n"></script>
 </body>
 </html>

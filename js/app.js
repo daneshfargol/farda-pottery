@@ -2330,19 +2330,27 @@
 
   /* --- Static Chrome Listeners --- */
   function initChrome() {
+    const chapterHints = {
+      'ash-and-monolith': 'حجم‌های سنگی و کاسه‌های پایه‌دار',
+      'still-morning': 'ماگ، قوری و آیین نوشیدن روزمره',
+      'earth-memory': 'گلدان‌های تندیس‌وار و دست‌ساز آزاد',
+      'quiet-table': 'دیس و کاسه‌های سرو غذا'
+    };
     document.getElementById('menuCollectionsList').innerHTML = DATA.collections
-      .map(
-        (c) => `
+      .map((c) => {
+        const count = getPiecesByCollection(c.slug).length;
+        const hint = chapterHints[c.slug] || c.subtitleFa;
+        return `
       <a href="#collection/${c.slug}" class="index-chapter-row" data-close-overlays>
         <img src="${escapeHTML(c.coverImage)}" alt="${escapeHTML(c.titleFa)}" class="index-chapter-row__thumb" loading="lazy" />
         <div>
           <span class="index-chapter-row__fa">${escapeHTML(c.titleFa)}</span>
-          <span class="index-chapter-row__en">${escapeHTML(c.titleEn)}</span>
+          <span class="index-chapter-row__en">${escapeHTML(hint)}</span>
         </div>
-        <span class="index-chapter-row__num">${escapeHTML(c.number)}</span>
+        <span class="index-chapter-row__num">${toFaDigits(count)} اثر</span>
       </a>
-    `
-      )
+    `;
+      })
       .join('');
 
     document.getElementById('openMenuBtn').addEventListener('click', () => openOverlay('menuDrawer'));
