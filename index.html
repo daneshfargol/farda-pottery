@@ -8,8 +8,8 @@
     name="description"
     content="فردا استودیو (Farda Studio) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261218t" />
-  <link rel="stylesheet" href="styles/main.css?v=20261218t" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261218u" />
+  <link rel="stylesheet" href="styles/main.css?v=20261218u" />
 </head>
 <body>
   <!-- ====================================================================
@@ -156,14 +156,24 @@
     <div class="index-drawer__body">
       <nav class="index-nav" aria-label="مسیرهای فردا">
         <div class="index-nav__group">
-          <a href="#archive" class="index-nav__link" style="border-bottom:none;" data-close-overlays>
+          <button
+            type="button"
+            class="index-nav__link index-nav__toggle"
+            id="worksSubmenuToggle"
+            aria-expanded="false"
+            aria-controls="menuCollectionsList"
+            style="width:100%; text-align:right; border-bottom:none;"
+          >
             <span class="index-nav__text">
               <span class="index-nav__fa">آثار فردا</span>
               <span class="index-nav__hint">آرشیو کامل و انتخاب فصل‌ها</span>
             </span>
-            <span class="index-nav__badge">۱۲ اثر</span>
-          </a>
-          <div class="index-submenu" id="menuCollectionsList"></div>
+            <span class="index-nav__right-meta">
+              <span class="index-nav__badge">۱۲ اثر</span>
+              <span class="index-nav__chevron" aria-hidden="true">▾</span>
+            </span>
+          </button>
+          <div class="index-submenu" id="menuCollectionsList" hidden></div>
         </div>
 
         <a href="#story" class="index-nav__link" data-close-overlays>
@@ -277,7 +287,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261218t"></script>
-  <script src="js/app.js?v=20261218t"></script>
+  <script src="data/catalog.js?v=20261218u"></script>
+  <script src="js/app.js?v=20261218u"></script>
 </body>
 </html>

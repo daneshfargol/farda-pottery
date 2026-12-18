@@ -2396,6 +2396,15 @@
     if (openMenuBtn) {
       openMenuBtn.addEventListener('click', () => openOverlay('menuDrawer'));
     }
+
+    const worksToggle = document.getElementById('worksSubmenuToggle');
+    if (worksToggle && colList) {
+      worksToggle.addEventListener('click', () => {
+        const expanded = worksToggle.getAttribute('aria-expanded') === 'true';
+        worksToggle.setAttribute('aria-expanded', String(!expanded));
+        colList.hidden = expanded;
+      });
+    }
     document.getElementById('openCartBtn').addEventListener('click', () => {
       renderCartDrawer();
       openOverlay('cartDrawer');
