@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FARDA POTTERY ATELIER — Editorial Archive, Chapters & Order System
+   FARDA STUDIO — Editorial Archive, Chapters & Order System
    ========================================================================== */
 (function () {
   'use strict';
@@ -144,8 +144,8 @@
       } else if (nextQty > piece.stock) {
         showToast(
           piece.isOneOfAKind
-            ? `«${piece.titleFa}» تک‌نسخه است و تنها ۱ عدد در آرشیو آتلیه موجود است.`
-            : `سقف موجودی فعلی این اثر در آتلیه ${toFaDigits(piece.stock)} عدد است.`
+            ? `«${piece.titleFa}» تک‌نسخه است و تنها ۱ عدد در آرشیو استودیو موجود است.`
+            : `سقف موجودی فعلی این اثر در استودیو ${toFaDigits(piece.stock)} عدد است.`
         );
         return;
       } else {
@@ -513,14 +513,14 @@
     const heroSlides = [
       {
         src: hero.image,
-        alt: 'آتلیه فردا — فصل خاکستر و سنگ',
+        alt: 'فردا استودیو — فصل خاکستر و سنگ',
         kicker: `EDITION ${featuredCol.number} — ${featuredCol.titleEn}`,
         caption: 'سه ظرف سنگی و گلدان استوانه‌ای از پخت ۱۲۴۰ درجه',
         focus: 'center 68%'
       },
       {
         src: 'assets/images/col-ash-vessel.jpg',
-        alt: 'گلدان تندیس‌وار خاکستر — آتلیه فردا',
+        alt: 'گلدان تندیس‌وار خاکستر — فردا استودیو',
         kicker: 'FP-02 — ASH MONOLITH',
         caption: 'تندیس خاکی با پوسته‌ی خام خاکستر و اکسید آهن',
         focus: 'center center'
@@ -556,9 +556,9 @@
 
     return `
       <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
-      <section class="hero" aria-label="معرفی آتلیه فردا">
+      <section class="hero" aria-label="معرفی فردا استودیو">
         <div class="hero__media">
-          <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
+          <img src="${escapeHTML(hero.image)}" alt="فردا استودیو — فصل خاکستر و سنگ" class="hero__img" />
           <div class="hero__scrim"></div>
         </div>
 
@@ -599,7 +599,7 @@
               <h2 class="section-head__title" style="margin-bottom:0;">گزیده‌ی آخرین پخت</h2>
             </div>
             <p class="section-head__desc" style="max-width:440px;">
-              قطعاتی محدود از تازه‌ترین گشایش کوره در آتلیه فردا؛ برای فضاهایی که سکوت و بافت در آن‌ها معنا دارد.
+              قطعاتی محدود از تازه‌ترین گشایش کوره در فردا استودیو؛ برای فضاهایی که سکوت و بافت در آن‌ها معنا دارد.
             </p>
           </div>
 
@@ -635,19 +635,19 @@
           </div>
 
           <div style="text-align:left; margin-top:32px; padding-top:20px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-            <span style="font-size:0.82rem; color:var(--ink-muted);">نمایش ${toFaDigits(filteredHomePieces.length)} اثر از مجموع ${toFaDigits(DATA.pieces.length)} شیء ثبت‌شده در آرشیو آتلیه</span>
+            <span style="font-size:0.82rem; color:var(--ink-muted);">نمایش ${toFaDigits(filteredHomePieces.length)} اثر از مجموع ${toFaDigits(DATA.pieces.length)} شیء ثبت‌شده در آرشیو استودیو</span>
             <a href="#archive" class="btn btn--outline">ورود به آرشیو کامل و پالایش پیشرفته ←</a>
           </div>
         </div>
       </section>
 
       <!-- SECTION 3: Chapters of the Atelier (Alternating Smoked-Stone & Obsidian Splits) -->
-      <section aria-label="فصل‌های آتلیه فردا">
+      <section aria-label="فصل‌های فردا استودیو">
         <div class="container" style="padding-bottom:32px;">
           <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
             <div>
               <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
-              <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
+              <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های استودیو</h2>
             </div>
             <p class="section-head__desc" style="max-width:440px;">
               هر مجموعه، تأملی مجزا بر یک خاک، یک کیمیای معدنی و یک سکون تازه در معماری فضا است.
@@ -660,7 +660,7 @@
       </section>
 
       <!-- SECTION 4: Kiln Process Architectural Ribbon -->
-      <section class="kiln-ribbon" aria-label="مراحل شکل‌گیری در آتلیه">
+      <section class="kiln-ribbon" aria-label="مراحل شکل‌گیری در استودیو">
         <div class="container">
           <div class="kiln-ribbon__grid">
             ${atelier.steps
@@ -690,7 +690,7 @@
             <p class="wabi-study__sub">
               نگاهی نزدیک به بافت خاک‌های شاموت‌دار، لبه‌های دست‌ساز و کیمیای لعاب‌های معدنی در دمای ۱۲۴۰ درجه.
             </p>
-            <div class="wabi-swatches" aria-label="پالت رنگ آتلیه فردا">
+            <div class="wabi-swatches" aria-label="پالت رنگ فردا استودیو">
               <span class="wabi-swatch" style="background:#F4ECE2;" title="خاک استخوانی"></span>
               <span class="wabi-swatch" style="background:#D6BDA8;" title="ماسه‌ای شامپاینی"></span>
               <span class="wabi-swatch" style="background:#B89B82;" title="خاک رس خام"></span>
@@ -735,18 +735,18 @@
             <div class="atelier-media">
               <div class="atelier-triptych">
                 <div class="atelier-triptych__frame">
-                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — تمرکز دست بر چرخ" style="object-position:center 22%;" loading="lazy" />
+                  <img src="${escapeHTML(atelier.image)}" alt="فردا استودیو — تمرکز دست بر چرخ" style="object-position:center 22%;" loading="lazy" />
                 </div>
                 <div class="atelier-triptych__frame">
-                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — فرم‌دهی خاک خام" style="object-position:center 60%; transform:scale(1.18);" loading="lazy" />
+                  <img src="${escapeHTML(atelier.image)}" alt="فردا استودیو — فرم‌دهی خاک خام" style="object-position:center 60%; transform:scale(1.18);" loading="lazy" />
                 </div>
                 <div class="atelier-triptych__frame">
-                  <img src="assets/images/col-earth-ochre.jpg" alt="آتلیه فردا — پخت و بافت نهایی" style="object-position:center 55%;" loading="lazy" />
+                  <img src="assets/images/col-earth-ochre.jpg" alt="فردا استودیو — پخت و بافت نهایی" style="object-position:center 55%;" loading="lazy" />
                 </div>
               </div>
               <div class="atelier-media__caption">
-                <span>آتلیه فردا — تهران</span>
-                <span class="en" style="letter-spacing:0.16em;">FARDA POTTERY ATELIER</span>
+                <span>فردا استودیو — تهران</span>
+                <span class="en" style="letter-spacing:0.16em;">FARDA STUDIO</span>
               </div>
             </div>
 
@@ -758,7 +758,7 @@
               <blockquote class="atelier-quote">${escapeHTML(atelier.quoteFa)}</blockquote>
               ${atelier.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
               <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:6px;">
-                <a href="#story" class="btn btn--primary">خواندن بیانیه‌ی کامل آتلیه</a>
+                <a href="#story" class="btn btn--primary">خواندن بیانیه‌ی کامل استودیو</a>
                 <a href="#archive" class="link-line">مرور آرشیو اشیاء</a>
               </div>
             </div>
@@ -812,8 +812,8 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">FARDA ATELIER — CURATED CHAPTERS</span>
-            <h1 class="archive-header__title">فصل‌ها و مجموعه‌های آتلیه فردا</h1>
+            <span class="archive-header__en">FARDA STUDIO — CURATED CHAPTERS</span>
+            <h1 class="archive-header__title">فصل‌ها و مجموعه‌های فردا استودیو</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               مجموعه‌ها به‌صورت فصلی و در تیراژ محدود متولد می‌شوند. وارد هر فصل شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
             </p>
@@ -995,8 +995,8 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">FARDA ATELIER — OBJECT ARCHIVE</span>
-            <h1 class="archive-header__title">آرشیو اشیاء آتلیه فردا</h1>
+            <span class="archive-header__en">FARDA STUDIO — OBJECT ARCHIVE</span>
+            <h1 class="archive-header__title">آرشیو اشیاء فردا استودیو</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               پالایش بر اساس فصل، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
             </p>
@@ -1052,7 +1052,7 @@
               </select>
 
               <select class="select-box" id="filterSort" aria-label="چیدمان نمایش">
-                <option value="curated" ${f.sort === 'curated' ? 'selected' : ''}>چیدمان آتلیه</option>
+                <option value="curated" ${f.sort === 'curated' ? 'selected' : ''}>چیدمان استودیو</option>
                 <option value="ready-first" ${f.sort === 'ready-first' ? 'selected' : ''}>اولویت آثار آماده تحویل</option>
                 <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>کمترین بها</option>
                 <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>بیشترین بها</option>
@@ -1198,7 +1198,7 @@
             <!-- Left Column: Framed Atelier Dossier & Inline Order Controls -->
             <div class="piece-info">
               <div class="piece-info__top">
-                <span class="piece-sku-label">شناسه در آرشیو آتلیه: <span>${escapeHTML(piece.sku)}</span></span>
+                <span class="piece-sku-label">شناسه در آرشیو استودیو: <span>${escapeHTML(piece.sku)}</span></span>
                 <button type="button" class="share-btn" id="sharePieceBtn">کپی لینک اثر</button>
               </div>
 
@@ -1286,7 +1286,7 @@
                   </button>
                   <div class="accordion-panel" hidden>
                     <p>
-                      تمامی آثار آتلیه فردا در بسته‌بندی دو لایه ضدضربه به همراه کارت شناسنامه و روایت دست‌نویس اثر عرضه می‌شوند. سلامت فیزیکی شیء تا لحظه‌ی تحویل در تمام ایران توسط آتلیه تضمین می‌شود.
+                      تمامی آثار فردا استودیو در بسته‌بندی دو لایه ضدضربه به همراه کارت شناسنامه و روایت دست‌نویس اثر عرضه می‌شوند. سلامت فیزیکی شیء تا لحظه‌ی تحویل در تمام ایران توسط استودیو تضمین می‌شود.
                     </p>
                   </div>
                 </div>
@@ -1323,7 +1323,7 @@
     `;
   }
 
-  /* --- 6. ATELIER MANIFESTO VIEW --- */
+  /* --- 6. STUDIO MANIFESTO VIEW --- */
   function renderStory() {
     const a = DATA.brand.atelier;
     return `
@@ -1332,12 +1332,12 @@
           <nav class="breadcrumb">
             <a href="#home">صفحه نخست</a>
             <span>/</span>
-            <span>بیانیه آتلیه فردا</span>
+            <span>بیانیه فردا استودیو</span>
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">ATELIER MANIFESTO — FARDA POTTERY</span>
-            <h1 class="archive-header__title">بیانیه‌ی آتلیه فردا</h1>
+            <span class="archive-header__en">STUDIO MANIFESTO — FARDA STUDIO</span>
+            <h1 class="archive-header__title">بیانیه‌ی فردا استودیو</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               ${escapeHTML(DATA.brand.manifestoFa)}
             </p>
@@ -1346,7 +1346,7 @@
           <div class="atelier-grid" style="padding-block:28px 72px;">
             <div class="atelier-media">
               <div class="atelier-media__frame">
-                <img src="${escapeHTML(a.image)}" alt="آتلیه فردا" />
+                <img src="${escapeHTML(a.image)}" alt="فردا استودیو" />
               </div>
               <div class="atelier-media__caption">
                 <span>${escapeHTML(DATA.brand.studioAddressFa)}</span>
@@ -1357,10 +1357,10 @@
               <blockquote class="atelier-quote">${escapeHTML(a.quoteFa)}</blockquote>
               ${a.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
               <p class="atelier-text">
-                نام «فردا» برای ما ایستگاهی است میان امروز و آنچه در سکوت کوره دگرگون می‌شود؛ جایی که خاک خامِ نرم، پس از بیست‌وچهار ساعت آتش، به حجمی ماندگار بدل می‌گردد. هر قطعه با شماره‌ی ثبت و شناسنامه‌ی آتلیه روانه‌ی خانه‌ی شما می‌شود.
+                نام «فردا» برای ما ایستگاهی است میان امروز و آنچه در سکوت کوره دگرگون می‌شود؛ جایی که خاک خامِ نرم، پس از بیست‌وچهار ساعت آتش، به حجمی ماندگار بدل می‌گردد. هر قطعه با شماره‌ی ثبت و شناسنامه‌ی استودیو روانه‌ی خانه‌ی شما می‌شود.
               </p>
               <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
-                <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
+                <a href="#collections" class="btn btn--primary">مرور فصل‌های استودیو</a>
                 <a href="#archive" class="btn btn--outline">آرشیو کامل اشیاء</a>
               </div>
             </div>
@@ -1409,7 +1409,7 @@
               <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted);">ORDER LIST IS EMPTY</span>
               <h1 class="empty-box__title">فهرست سفارش شما در حال حاضر خالی است.</h1>
               <p class="empty-box__desc">
-                فصل‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
+                فصل‌ها و آرشیو فردا استودیو را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
               </p>
               <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
                 <a href="#archive" class="btn btn--primary">ورود به آرشیو اشیاء</a>
@@ -1461,7 +1461,7 @@
           </nav>
 
           <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
-            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">ATELIER ORDER LIST</span>
+            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">STUDIO ORDER LIST</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.25rem); font-weight:700;">
               فهرست سفارش شما (${toFaDigits(getCartCount())} شیء)
             </h1>
@@ -1476,13 +1476,13 @@
               <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
                 <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">
                   <input type="checkbox" id="giftWrapToggle" ${state.giftWrap ? 'checked' : ''} style="accent-color:var(--ink-primary); width:16px; height:16px;" />
-                  <span>بسته‌بندی هدیه‌ی آتلیه همراه با کارت دست‌نویس روایت شیء (رایگان)</span>
+                  <span>بسته‌بندی هدیه‌ی استودیو همراه با کارت دست‌نویس روایت شیء (رایگان)</span>
                 </label>
                 <span style="font-size:0.76rem; color:var(--ink-muted);">امکان ثبت یادداشت در گام بعد</span>
               </div>
 
               <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px;">
-                <label for="discountInput" class="field-label">کد اختصاصی همراهان آتلیه (برای تست: <span class="en">FARDA10</span>)</label>
+                <label for="discountInput" class="field-label">کد اختصاصی همراهان استودیو (برای تست: <span class="en">FARDA10</span>)</label>
                 <div class="discount-row">
                   <input
                     type="text"
@@ -1640,7 +1640,7 @@
                   <label class="shipping-option">
                     <input type="radio" name="paymentMethod" value="transfer" />
                     <div>
-                      <span class="shipping-option__title">انتقال بانکی مستقیم و هماهنگی با آتلیه فردا</span>
+                      <span class="shipping-option__title">انتقال بانکی مستقیم و هماهنگی با فردا استودیو</span>
                       <span class="shipping-option__meta">اطلاعات واریز پس از ثبت سفارش در رسید نهایی درج می‌گردد.</span>
                     </div>
                   </label>
@@ -1701,7 +1701,7 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn--primary btn--full">ثبت نهایی و صدور رسید آتلیه</button>
+              <button type="submit" class="btn btn--primary btn--full">ثبت نهایی و صدور رسید استودیو</button>
               <a href="#cart" class="btn btn--outline btn--full btn--sm">بازگشت به فهرست سفارش</a>
             </aside>
           </form>
@@ -1730,12 +1730,12 @@
       <div class="page-offset">
         <div class="container">
           <div class="receipt-card">
-            <span class="receipt-code">ATELIER ORDER #${escapeHTML(order.id)}</span>
+            <span class="receipt-code">STUDIO ORDER #${escapeHTML(order.id)}</span>
             <h1 class="fa-display" style="font-size:1.7rem; font-weight:700; margin-bottom:10px;">
-              سفارش شما با موفقیت در آتلیه فردا ثبت شد
+              سفارش شما با موفقیت در فردا استودیو ثبت شد
             </h1>
             <p style="font-size:0.9rem; color:var(--ink-secondary); margin-bottom:24px;">
-              سپاس از انتخاب شما، ${escapeHTML(order.customer.fullName)} گرامی. آتلیه فردا برای هماهنگی نهایی بسته‌بندی و تحویل با شماره <span class="en">${escapeHTML(order.customer.phone)}</span> تماس خواهد گرفت.
+              سپاس از انتخاب شما، ${escapeHTML(order.customer.fullName)} گرامی. فردا استودیو برای هماهنگی نهایی بسته‌بندی و تحویل با شماره <span class="en">${escapeHTML(order.customer.phone)}</span> تماس خواهد گرفت.
             </p>
 
             <div class="dossier-table" style="margin-bottom:26px;">
@@ -1753,7 +1753,7 @@
               </div>
               <div class="dossier-row">
                 <span class="dossier-row__label">روش پرداخت</span>
-                <span class="dossier-row__val">${order.paymentMethod === 'gateway' ? 'درگاه آنلاین (تأییدشده — نسخه پیش‌نمایش)' : 'انتقال بانکی مستقیم با آتلیه'}</span>
+                <span class="dossier-row__val">${order.paymentMethod === 'gateway' ? 'درگاه آنلاین (تأییدشده — نسخه پیش‌نمایش)' : 'انتقال بانکی مستقیم با استودیو'}</span>
               </div>
               ${
                 order.giftWrap
@@ -1782,7 +1782,7 @@
 
             <div class="no-print" style="display:flex; gap:12px; flex-wrap:wrap;">
               <button type="button" class="btn btn--primary" onclick="window.print()">چاپ یا ذخیره‌ی PDF رسید</button>
-              <a href="#home" class="btn btn--outline">بازگشت به آتلیه فردا</a>
+              <a href="#home" class="btn btn--outline">بازگشت به فردا استودیو</a>
             </div>
           </div>
         </div>
@@ -2029,15 +2029,15 @@
     shipping: {
       title: 'بسته‌بندی گالری و ارسال ایمن',
       body: `
-        <p>تمامی اشیاء آتلیه فردا پیش از خروج از آرشیو با فوم محافظ، لایه‌های حبابی متراکم و کارتن پنج‌لایه بسته‌بندی می‌شوند.</p>
-        <p style="margin-top:12px;">• <strong>تهران:</strong> تحویل اختصاصی آتلیه طی ۱ تا ۲ روز کاری (امکان ملاقات و تحویل حضوری نیز فراهم است).</p>
+        <p>تمامی اشیاء فردا استودیو پیش از خروج از آرشیو با فوم محافظ، لایه‌های حبابی متراکم و کارتن پنج‌لایه بسته‌بندی می‌شوند.</p>
+        <p style="margin-top:12px;">• <strong>تهران:</strong> تحویل اختصاصی استودیو طی ۱ تا ۲ روز کاری (امکان ملاقات و تحویل حضوری نیز فراهم است).</p>
         <p style="margin-top:6px;">• <strong>سراسر ایران:</strong> ارسال پستی ویژه طی ۳ تا ۵ روز کاری — رایگان برای سفارش‌های بالای ۱۰ میلیون تومان.</p>
       `
     },
     care: {
       title: 'آیین نگهداری از استون‌ور دست‌ساخته',
       body: `
-        <p>اشیاء استون‌ور آتلیه فردا در دمای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و در برابر رطوبت و کاربری روزمره دوام بالایی دارند.</p>
+        <p>اشیاء استون‌ور فردا استودیو در دمای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و در برابر رطوبت و کاربری روزمره دوام بالایی دارند.</p>
         <p style="margin-top:12px;">• برای حفظ لطافت مات و بافت معدنی لعاب، شست‌وشوی دستی با آب ولرم و اسفنج نرم توصیه می‌شود.</p>
         <p style="margin-top:6px;">• از انتقال ناگهانی ظرف از سرمای یخچال به حرارت مستقیم (شوک حرارتی) پرهیز نمایید.</p>
       `
@@ -2045,7 +2045,7 @@
     returns: {
       title: 'ضمانت اصالت و سلامت تحویل',
       body: `
-        <p>سلامت فیزیکی تمامی اشیاء تا لحظه‌ی تحویل در تمام شهرها توسط آتلیه فردا تضمین می‌شود. در صورت بروز هرگونه آسیب احتمالی در حمل‌ونقل، کافی است تا ۲۴ ساعت پس از تحویل تصویر بسته را ارسال کنید تا نسخه‌ی جایگزین آماده گردد یا مبلغ کامل بازگردانده شود.</p>
+        <p>سلامت فیزیکی تمامی اشیاء تا لحظه‌ی تحویل در تمام شهرها توسط فردا استودیو تضمین می‌شود. در صورت بروز هرگونه آسیب احتمالی در حمل‌ونقل، کافی است تا ۲۴ ساعت پس از تحویل تصویر بسته را ارسال کنید تا نسخه‌ی جایگزین آماده گردد یا مبلغ کامل بازگردانده شود.</p>
         <p style="margin-top:12px;">تفاوت‌های ظریف در بافت لعاب و انحنای لبه‌ها نشانه‌ی دست‌ساخته بودن و شناسنامه‌ی یگانه‌ی هر شیء است.</p>
       `
     }
@@ -2101,7 +2101,7 @@
       giftToggle.addEventListener('change', () => {
         state.giftWrap = giftToggle.checked;
         saveJSON('farda_gift_wrap', state.giftWrap);
-        showToast(state.giftWrap ? 'بسته‌بندی هدیه‌ی آتلیه فعال شد.' : 'بسته‌بندی هدیه غیرفعال شد.');
+        showToast(state.giftWrap ? 'بسته‌بندی هدیه‌ی استودیو فعال شد.' : 'بسته‌بندی هدیه غیرفعال شد.');
       });
     }
 
@@ -2397,7 +2397,7 @@
       if (navigator.clipboard) {
         navigator.clipboard.writeText(DATA.brand.whatsapp).catch(() => {});
       }
-      showToast(`شماره واتساپ آتلیه (${DATA.brand.whatsapp}) کپی شد.`);
+      showToast(`شماره واتساپ استودیو (${DATA.brand.whatsapp}) کپی شد.`);
       popover.classList.remove('is-open');
     });
 
