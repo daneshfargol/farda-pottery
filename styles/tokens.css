@@ -232,59 +232,68 @@
   --font-latin-display: 'AbarHigh', 'AbarHighFaNum', -apple-system, sans-serif;
 
   /* Refined Earthy Sand, Warm Clay-Linen & Roasted Espresso Surfaces */
-  --bg-canvas: #F4EFE7;
-  --bg-paper: #EAE1D5;
+  --bg-canvas: #F5F0E8;
+  --bg-paper: #EBE2D6;
   --bg-white: #FAF6F0;
+  --bg-plinth: #EFE8DD;
   --bg-studio: #E2D7C8;
-  --bg-studio-cool: #E5DDD2;
-  --bg-kiln: #231A16;
-  --bg-kiln-elevated: #33251F;
-  --bg-footer: #261917;
+  --bg-studio-cool: #E7DFD3;
+  --bg-kiln: #1F1613;
+  --bg-kiln-elevated: #2D201B;
+  --bg-footer: #1E1112;
 
   /* Warm Roasted Espresso Ink */
-  --ink-primary: #2B201A;
-  --ink-secondary: #564237;
-  --ink-muted: #7C675B;
-  --ink-subtle: #9A877B;
-  --ink-on-dark: #F4ECE2;
-  --ink-on-dark-muted: rgba(244, 236, 226, 0.72);
+  --ink-primary: #261B16;
+  --ink-secondary: #534036;
+  --ink-muted: #7B665A;
+  --ink-subtle: #998578;
+  --ink-on-dark: #F6EFE6;
+  --ink-on-dark-muted: rgba(246, 239, 230, 0.7);
 
-  /* Crisp Architectural Earth Borders */
-  --border-light: #DFD4C6;
-  --border-medium: #C4B4A2;
-  --border-strong: #4A3428;
-  --border-dark-subtle: rgba(244, 236, 226, 0.16);
-  --border-dark-strong: rgba(244, 236, 226, 0.36);
-  --border-footer: rgba(244, 236, 226, 0.16);
+  /* Crisp Architectural Hairline Borders (Refined Champagne & Walnut) */
+  --border-hairline: rgba(74, 52, 40, 0.14);
+  --border-light: rgba(74, 52, 40, 0.2);
+  --border-medium: rgba(74, 52, 40, 0.34);
+  --border-strong: rgba(54, 36, 28, 0.56);
+  --border-dark-subtle: rgba(223, 197, 174, 0.16);
+  --border-dark-strong: rgba(223, 197, 174, 0.38);
+  --border-footer: rgba(223, 197, 174, 0.15);
 
-  /* Chic Burgundy, Walnut & Earthy Clay Palette */
-  --glaze-burgundy: #631D27;
-  --glaze-burgundy-dark: #48141C;
-  --glaze-burgundy-soft: #85333F;
-  --glaze-walnut: #6E4B3A;
-  --glaze-espresso: #38261E;
-  --glaze-clay: #B89B82;
-  --glaze-champagne: #D6BDA8;
-  --glaze-cream: #F4ECE2;
+  /* Chic Burgundy, Walnut & Champagne Clay Palette */
+  --glaze-burgundy: #5E1B25;
+  --glaze-burgundy-dark: #3A0F17;
+  --glaze-burgundy-deep: #2A0A10;
+  --glaze-burgundy-soft: #7E2E3A;
+  --glaze-walnut: #6B4938;
+  --glaze-espresso: #2D1E18;
+  --glaze-clay: #B89A80;
+  --glaze-champagne: #DFC5AE;
+  --glaze-champagne-muted: rgba(223, 197, 174, 0.68);
+  --glaze-cream: #F6EFE6;
 
   /* Semantic Aliases */
-  --accent-kiln: #631D27;
-  --accent-terracotta: #631D27;
-  --accent-ochre: #6E4B3A;
-  --accent-amber: #D6BDA8;
-  --accent-sage: #6E4B3A;
-  --accent-cobalt: #85333F;
+  --accent-kiln: #5E1B25;
+  --accent-terracotta: #5E1B25;
+  --accent-ochre: #6B4938;
+  --accent-amber: #DFC5AE;
+  --accent-sage: #6B4938;
+  --accent-cobalt: #7E2E3A;
+
+  /* Layered Gallery Elevation Shadows */
+  --shadow-plinth: 0 1px 2px rgba(34, 18, 14, 0.04), 0 12px 32px rgba(34, 18, 14, 0.045);
+  --shadow-dossier: 0 2px 6px rgba(34, 18, 14, 0.04), 0 22px 54px rgba(34, 18, 14, 0.07);
+  --shadow-sheet: 0 -24px 64px rgba(14, 4, 6, 0.52);
 
   /* Layout Metrics */
   --container-max: 1440px;
-  --gutter-desktop: 56px;
-  --gutter-tablet: 28px;
+  --gutter-desktop: 60px;
+  --gutter-tablet: 30px;
   --gutter-mobile: 18px;
   --header-height: 68px;
 
-  /* Sharp Motion */
-  --ease-gallery: cubic-bezier(0.19, 1, 0.22, 1);
-  --t-fast: 140ms;
-  --t-base: 260ms;
-  --t-slow: 540ms;
+  /* Weighted Luxury Motion */
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-base: 340ms;
+  --t-slow: 880ms;
 }

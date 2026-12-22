@@ -1,0 +1,22 @@
+# آتلیه فردا | Farda Atelier
+
+> Contemporary handmade ceramic objects and sculptural vessels crafted in Tehran from white clay (گل سفید), red terracotta clay (گل رس), and sandstone clay (سنگ‌سر), high-fired up to 1240°C in numbered editions and one-of-a-kind works.
+
+## About the Atelier
+- **Name**: آتلیه فردا (Farda Atelier)
+- **Location**: تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴ (Private viewing by appointment)
+- **Materials**: گل سفید (White Clay), گل رس (Earthenware/Red Clay), سنگ‌سر (Sandstone Clay), custom mineral matte glazes
+- **Contact**: atelier@farda.ir | @farda.atelier
+- **Website**: https://daneshfargol.github.io/farda-pottery/
+
+## Curated Chapters (فصل‌های آتلیه)
+- **۰۱ — فصل خاکستر و سنگ (Ash & Monolith)**: Sculptural vessels and pedestals finished with matte wood-ash and iron-oxide glazes.
+- **۰۲ — فصل سحرِ خاکی (Still Morning)**: Quiet morning ritual vessels, espresso cups, teapots, and hand-formed mugs.
+- **۰۳ — فصل حافظه خاک (Earth Memory)**: Organic freeform basalt, ochre, and branch-inspired ceramic monoliths.
+- **۰۴ — فصل سفره خاموش (Quiet Table)**: Minimalist dining platters, nested bowls, and charred tabletop objects.
+
+## Sections
+- [Home & Opening Exhibition](https://daneshfargol.github.io/farda-pottery/#home)
+- [Curated Chapters](https://daneshfargol.github.io/farda-pottery/#collections)
+- [Complete Object Archive](https://daneshfargol.github.io/farda-pottery/#archive)
+- [Atelier Manifesto & Craft](https://daneshfargol.github.io/farda-pottery/#story)

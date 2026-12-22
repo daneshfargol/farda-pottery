@@ -294,7 +294,7 @@
               </a>
             </div>
             <span class="piece-card__status-dot ${piece.availability === 'made-to-order' ? 'piece-card__status-dot--order' : ''}">
-              ${piece.isOneOfAKind && piece.availability === 'ready' ? 'تک‌نسخه' : escapeHTML(piece.availabilityLabelFa)}
+              ${escapeHTML(piece.availabilityLabelFa)}
             </span>
           </div>
 
@@ -1882,6 +1882,7 @@
     headerEl.classList.toggle('is-over-hero', isOverHero);
     document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
+    document.body.classList.toggle('is-piece-view', route === 'piece');
 
     document.querySelectorAll('.header-nav__link').forEach((link) => {
       const nav = link.getAttribute('data-nav');
