@@ -576,6 +576,8 @@
           <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
           <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
         </div>
+
+        <div class="hero__scroll-whisper" aria-hidden="true"></div>
       </section>
 
       <!-- MONOLITH CHAPTER INDEX BAR -->
