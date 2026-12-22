@@ -196,6 +196,17 @@
     const wishBadge = document.getElementById('wishlistBadge');
     wishBadge.textContent = toFaDigits(wishCount);
     wishBadge.classList.toggle('is-hidden', wishCount === 0);
+
+    const mCartBadge = document.getElementById('mobileCartBadge');
+    if (mCartBadge) {
+      mCartBadge.textContent = toFaDigits(cartCount);
+      mCartBadge.classList.toggle('is-hidden', cartCount === 0);
+    }
+    const mWishBadge = document.getElementById('mobileWishBadge');
+    if (mWishBadge) {
+      mWishBadge.textContent = toFaDigits(wishCount);
+      mWishBadge.classList.toggle('is-hidden', wishCount === 0);
+    }
   }
 
   /* --- Reusable Museum Plinth Piece Plate --- */
@@ -1987,6 +1998,14 @@
         (nav === 'archive' && route === 'piece');
       link.classList.toggle('is-active', active);
     });
+
+    document.querySelectorAll('[data-dock-nav]').forEach((item) => {
+      const nav = item.getAttribute('data-dock-nav');
+      const active =
+        (nav === 'home' && route === 'home') ||
+        (nav === 'archive' && (route === 'archive' || route === 'piece' || route === 'collection' || route === 'collections'));
+      item.classList.toggle('is-active', active);
+    });
   }
 
   function renderCurrentRoute(preserveScroll = false) {
@@ -2420,6 +2439,21 @@
       renderWishlistDrawer();
       openOverlay('wishlistDrawer');
     });
+
+    const mCartBtn = document.getElementById('mobileDockCartBtn');
+    if (mCartBtn) {
+      mCartBtn.addEventListener('click', () => {
+        renderCartDrawer();
+        openOverlay('cartDrawer');
+      });
+    }
+    const mWishBtn = document.getElementById('mobileDockWishBtn');
+    if (mWishBtn) {
+      mWishBtn.addEventListener('click', () => {
+        renderWishlistDrawer();
+        openOverlay('wishlistDrawer');
+      });
+    }
     document.getElementById('openSearchBtn').addEventListener('click', () => {
       openOverlay('searchModal');
       const input = document.getElementById('searchInput');
