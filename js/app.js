@@ -599,207 +599,23 @@
         </div>
       </nav>
 
-      <!-- SECTION 2: Curated Selection From Latest Firing -->
-      <section class="section">
-        <div class="container">
-          <div class="section-head section-head--ruled">
-            <div>
-              <span class="section-head__en">CURATED SELECTION — FROM THE LATEST FIRING</span>
-              <h2 class="section-head__title" style="margin-bottom:0;">گزیده‌ی آخرین پخت</h2>
-            </div>
-            <p class="section-head__desc" style="max-width:440px;">
-              قطعاتی محدود از تازه‌ترین گشایش کوره در آتلیه فردا؛ برای فضاهایی که سکوت و بافت در آن‌ها معنا دارد.
-            </p>
-          </div>
-
-          <div class="atelier-index-wrap">
-            <div class="chip-bar" role="tablist" aria-label="پالایش اشیاء">
-              ${chips
-                .map(
-                  (c) => `
-                <button
-                  type="button"
-                  class="chip ${state.homeChip === c.id ? 'is-active' : ''}"
-                  data-home-chip="${c.id}"
-                >
-                  ${escapeHTML(c.label)}
-                </button>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-
-          <div class="exhibition-showcase">
-            ${leadPiece ? renderLeadExhibitionPiece(leadPiece) : ''}
-            ${
-              galleryPieces.length
-                ? `<div class="exhibition-grid">${galleryPieces.map((p) => renderPieceCard(p)).join('')}</div>`
-                : ''
-            }
-          </div>
-
-          <div style="text-align:left; margin-top:32px; padding-top:20px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-            <span style="font-size:0.82rem; color:var(--ink-muted);">نمایش ${toFaDigits(filteredHomePieces.length)} اثر از مجموع ${toFaDigits(DATA.pieces.length)} شیء ثبت‌شده در آرشیو آتلیه</span>
-            <a href="#archive" class="btn btn--outline">ورود به آرشیو کامل و پالایش پیشرفته ←</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: Chapters of the Atelier (Alternating Smoked-Stone & Obsidian Splits) -->
-      <section aria-label="فصل‌های آتلیه فردا">
+      <!-- CHAPTERS OF THE ATELIER (Collection Explanations & Direct Links to Each Collection's Works) -->
+      <section class="section" style="padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
         <div class="container" style="padding-bottom:32px;">
           <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
             <div>
               <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
               <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
             </div>
-            <p class="section-head__desc" style="max-width:440px;">
-              هر مجموعه، تأملی مجزا بر یک خاک، یک کیمیای معدنی و یک سکون تازه در معماری فضا است.
-            </p>
+            <a href="#archive" class="btn btn--primary">مشاهده همه آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
           </div>
         </div>
         <div class="collections-showcase">
           ${splitsHTML}
         </div>
-      </section>
 
-      <!-- SECTION 4: Kiln Process Architectural Ribbon -->
-      <section class="kiln-ribbon" aria-label="مراحل شکل‌گیری در آتلیه">
-        <div class="container">
-          <div class="kiln-ribbon__grid">
-            ${atelier.steps
-              .map(
-                (s) => `
-              <div class="kiln-cell">
-                <div class="kiln-cell__top">
-                  <span class="kiln-cell__num">${escapeHTML(s.num)}</span>
-                  <span class="kiln-cell__en">${escapeHTML(s.titleEn)}</span>
-                </div>
-                <h3 class="kiln-cell__title">${escapeHTML(s.titleFa)}</h3>
-                <p class="kiln-cell__desc">${escapeHTML(s.descFa)}</p>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4B: Wabi-Sabi 3x3 Macro Glaze & Texture Study -->
-      <section class="wabi-study" aria-label="مطالعه لعاب و بافت">
-        <div class="container">
-          <header class="wabi-study__header">
-            <span class="wabi-study__en">WABI-SABI · GLAZE & SURFACE STUDY</span>
-            <h2 class="wabi-study__title">تأمل بر پوسته، لبه و ردّ آتش</h2>
-            <p class="wabi-study__sub">
-              نگاهی نزدیک به بافت گل سفید، گل رس و سنگ‌سر، لبه‌های دست‌ساز و لعاب‌های پخته‌شده در دمای ۱۲۴۰ درجه.
-            </p>
-            <div class="wabi-swatches" aria-label="پالت رنگ آتلیه فردا">
-              <span class="wabi-swatch" style="background:#F4ECE2;" title="خاک استخوانی"></span>
-              <span class="wabi-swatch" style="background:#D6BDA8;" title="ماسه‌ای شامپاینی"></span>
-              <span class="wabi-swatch" style="background:#B89B82;" title="خاک رس خام"></span>
-              <span class="wabi-swatch" style="background:#6E4B3A;" title="قهوه‌ای گردویی"></span>
-              <span class="wabi-swatch" style="background:#631D27;" title="برگاندی کوره"></span>
-              <span class="wabi-swatch" style="background:#38261E;" title="اسپرسو سوخته"></span>
-            </div>
-          </header>
-
-          <div class="wabi-grid">
-            ${wabiStudyItems
-              .map(
-                (item) => `
-              <a href="#piece/${item.piece.id}" class="wabi-tile" title="${escapeHTML(item.piece.titleFa)}">
-                <img
-                  src="${escapeHTML(item.img.src)}"
-                  alt="${escapeHTML(item.piece.glazeLabelFa || item.piece.titleFa)}"
-                  class="wabi-tile__img"
-                  style="object-position:${item.crop};"
-                  loading="lazy"
-                />
-                <div class="wabi-tile__overlay">
-                  <span class="wabi-tile__sku">${escapeHTML(item.piece.sku)}</span>
-                  <span class="wabi-tile__glaze">${escapeHTML(item.piece.glazeLabelFa || item.piece.titleFa)}</span>
-                </div>
-              </a>
-            `
-              )
-              .join('')}
-          </div>
-
-          <p class="wabi-study__footnote">
-            «زیبایی در نقصِ صادقانه‌ی دست و رفتار غیرقابل پیش‌بینی آتش است.»
-          </p>
-        </div>
-      </section>
-
-      <!-- SECTION 5: Atelier Statement & 3-Frame Vertical Wheel Triptych -->
-      <section class="atelier-section">
-        <div class="container">
-          <div class="atelier-grid">
-            <div class="atelier-media">
-              <div class="atelier-triptych">
-                <div class="atelier-triptych__frame">
-                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — تمرکز دست بر چرخ" style="object-position:center 22%;" loading="lazy" />
-                </div>
-                <div class="atelier-triptych__frame">
-                  <img src="${escapeHTML(atelier.image)}" alt="آتلیه فردا — فرم‌دهی خاک خام" style="object-position:center 60%; transform:scale(1.18);" loading="lazy" />
-                </div>
-                <div class="atelier-triptych__frame">
-                  <img src="assets/images/col-earth-ochre.jpg" alt="آتلیه فردا — پخت و بافت نهایی" style="object-position:center 55%;" loading="lazy" />
-                </div>
-              </div>
-              <div class="atelier-media__caption">
-                <span>آتلیه فردا — تهران</span>
-                <span class="en" style="letter-spacing:0.16em;">FARDA ATELIER</span>
-              </div>
-            </div>
-
-            <div class="atelier-copy">
-              <span class="section-head__en" style="margin-bottom:0;">${escapeHTML(atelier.eyebrowEn)}</span>
-              <h2 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.35rem); font-weight:700; line-height:1.3;">
-                ${escapeHTML(atelier.titleFa)}
-              </h2>
-              <blockquote class="atelier-quote">${escapeHTML(atelier.quoteFa)}</blockquote>
-              ${atelier.paragraphsFa.map((p) => `<p class="atelier-text">${escapeHTML(p)}</p>`).join('')}
-              <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:6px;">
-                <a href="#story" class="btn btn--primary">خواندن بیانیه‌ی کامل آتلیه</a>
-                <a href="#archive" class="link-line">مرور آرشیو اشیاء</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6: Object Typology — Seamless Architectural Grid -->
-      <section class="section section--bordered">
-        <div class="container">
-          <div class="section-head section-head--ruled">
-            <div>
-              <span class="section-head__en">TYPOLOGY — OBJECT FORMS</span>
-              <h2 class="section-head__title" style="margin-bottom:0;">گونه‌شناسی فرم‌ها</h2>
-            </div>
-            <a href="#archive" class="link-line">مرور تمام اشیاء بر اساس گونه</a>
-          </div>
-
-          <div class="category-grid">
-            ${DATA.categories
-              .map(
-                (cat) => `
-              <a href="#archive?category=${cat.id}" class="category-tile">
-                <div class="category-tile__media">
-                  <img src="${escapeHTML(cat.cover)}" alt="${escapeHTML(cat.titleFa)}" loading="lazy" />
-                </div>
-                <div class="category-tile__info">
-                  <span class="category-tile__en">${escapeHTML(cat.titleEn)}</span>
-                  <span class="category-tile__fa">${escapeHTML(cat.titleFa)}</span>
-                  <span class="category-tile__note">${escapeHTML(cat.countNote)}</span>
-                </div>
-              </a>
-            `
-              )
-              .join('')}
-          </div>
+        <div class="container" style="padding-block:44px; text-align:center;">
+          <a href="#archive" class="btn btn--outline">مشاهده همه آثار آتلیه فردا ←</a>
         </div>
       </section>
     `;
