@@ -522,26 +522,20 @@
       .join('');
 
     return `
-      <!-- OPENING COVER: Dismissible Burgundy & Pottery Veil Curtain -->
+      <!-- OPENING COVER: Pixel-Synced Burgundy Veil Dissolve -->
       <section class="opening-cover ${state.coverDismissed ? 'is-dismissed' : ''}" id="openingCover" aria-label="جلد آتلیه فردا">
         <div class="opening-cover__meta">
           <span class="opening-cover__meta-item en-display">TEHRAN</span>
           <span class="opening-cover__meta-item">۱۴۰۵</span>
         </div>
 
-        <div class="opening-cover__center">
-          <svg class="opening-cover__emblem" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
-            <line x1="25" y1="10" x2="39" y2="10"></line>
-            <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
-            <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
-          </svg>
-          <span class="opening-cover__en">FARDA ATELIER</span>
-          <span class="opening-cover__rule" aria-hidden="true"></span>
+        <div class="container opening-cover__center">
+          <span class="opening-cover__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
+          <span class="opening-cover__en">${escapeHTML(hero.titleEn)}</span>
           <span class="opening-cover__fa">آتلیه فردا</span>
         </div>
 
-        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="گشودن آتلیه فردا">
-          <span class="opening-cover__cue-text">گشودنِ آتلیه</span>
+        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="ورود به صفحه اصلی">
           <span class="opening-cover__cue-line" aria-hidden="true"></span>
         </button>
       </section>
