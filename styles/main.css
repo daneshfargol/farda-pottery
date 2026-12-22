@@ -400,39 +400,11 @@ body.is-cover-active .site-header {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 40px 24px 36px;
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(112, 34, 48, 0.44) 0%, transparent 72%),
-    linear-gradient(180deg, #2d0b12 0%, #20070c 56%, #160408 100%);
+  padding: 36px 24px 36px;
+  background-color: #3a0f17;
   color: var(--glaze-cream);
   overflow: hidden;
   isolation: isolate;
-}
-
-.opening-cover::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(223, 197, 174, 0.055) 1px, transparent 0);
-  background-size: 28px 28px;
-  opacity: 0.32;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.opening-cover__frame {
-  position: absolute;
-  inset: 22px;
-  border: 1px solid rgba(223, 197, 174, 0.2);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.opening-cover__frame::after {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(223, 197, 174, 0.08);
 }
 
 .opening-cover__meta {
@@ -4223,10 +4195,7 @@ body.is-hero-top .floating-concierge {
     pointer-events: none;
   }
   .opening-cover {
-    padding: 30px 18px 30px;
-  }
-  .opening-cover__frame {
-    inset: 14px;
+    padding: 28px 18px 30px;
   }
   .opening-cover__meta {
     padding-inline: 14px;

@@ -564,9 +564,8 @@
     });
 
     return `
-      <!-- OPENING COVER: Quiet Couture Architectural Curtain-Reveal Screen -->
+      <!-- OPENING COVER: Pure Matte Architectural Curtain-Reveal Screen -->
       <section class="opening-cover" id="openingCover" aria-label="جلد آتلیه فردا">
-        <div class="opening-cover__frame" aria-hidden="true"></div>
         <div class="opening-cover__meta">
           <span class="opening-cover__meta-item en-display">TEHRAN</span>
           <span class="opening-cover__meta-item">۱۴۰۵</span>
