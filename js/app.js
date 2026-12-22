@@ -20,6 +20,7 @@
     orders: loadJSON('farda_orders', []),
     homeChip: 'all',
     heroSlide: 0,
+    coverDismissed: false,
     archive: {
       chip: 'all',
       collection: 'all',
@@ -209,6 +210,19 @@
     }
   }
 
+  /* --- Architectural SVG Helpers --- */
+  function heartIconSVG(filled) {
+    return `<svg viewBox="0 0 24 24" width="15" height="15" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4l-1.2-1.1C5.6 14.6 2.5 11.7 2.5 8.1 2.5 5.2 4.8 3 7.6 3c1.6 0 3.2.8 4.4 2.1C13.2 3.8 14.8 3 16.4 3c2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.1 6.5-8.3 11.2L12 20.4z"></path></svg>`;
+  }
+
+  const VESSEL_EMBLEM_SVG = `
+    <svg class="atelier-emblem-mark" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
+      <line x1="25" y1="10" x2="39" y2="10"></line>
+      <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
+      <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
+    </svg>
+  `;
+
   /* --- Reusable Museum Plinth Piece Plate --- */
   function renderPieceCard(piece, options = {}) {
     const col = getCollection(piece.collectionSlug);
@@ -227,7 +241,7 @@
       `
       : `
         <button type="button" class="plaque-reserve-btn" data-cart-delta="${piece.id}:1">
-          + رزرو اثر
+          رزرو اثر
         </button>
       `;
 
@@ -245,8 +259,9 @@
         : '';
 
     return `
-      <article class="piece-card" data-piece-card="${piece.id}">
+      <article class="piece-card" data-piece-card="${piece.id}" data-reveal>
         <div class="piece-card__media">
+          ${piece.isOneOfAKind ? '<span class="piece-card__edition-stamp">تک‌نسخه</span>' : ''}
           ${
             piece.images.length > 1
               ? `
@@ -297,7 +312,7 @@
                 aria-label="افزودن به برگزیده‌ها"
                 title="برگزیدن اثر"
               >
-                ${isWished ? '♥' : '♡'}
+                ${heartIconSVG(isWished)}
               </button>
               ${actionControl}
             </div>
@@ -400,7 +415,7 @@
                 aria-label="افزودن به برگزیده‌ها"
                 title="برگزیدن اثر"
               >
-                ${isWished ? '♥' : '♡'}
+                ${heartIconSVG(isWished)}
               </button>
               ${actionControl}
               <a href="#piece/${piece.id}" class="btn btn--outline" style="padding:7px 14px; font-size:0.78rem;">شناسنامه اثر ←</a>
@@ -435,29 +450,18 @@
   /* --- 1. HOME VIEW --- */
   function renderHome() {
     const hero = DATA.brand.hero;
-    const featuredCol = getCollection(hero.featuredCollectionSlug);
-    const filteredHomePieces = filterByChip(DATA.pieces, state.homeChip).slice(0, 7);
-    const leadPiece = filteredHomePieces[0] || null;
-    const galleryPieces = filteredHomePieces.slice(1);
-
-    const chips = [
-      { id: 'all', label: 'همه' },
-      { id: 'ready', label: 'آماده تحویل' },
-      { id: 'one-of-a-kind', label: 'تک‌نسخه' },
-      { id: 'customizable', label: 'ساخت به سفارش' }
-    ];
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
         const colPieces = getPiecesByCollection(col.slug);
         const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse editorial-split--dark' : '';
         return `
-          <article class="editorial-split ${reverseClass}">
+          <article class="editorial-split ${reverseClass}" data-reveal>
             <div class="editorial-split__media">
               <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
                 <img src="${escapeHTML(col.coverImage)}" alt="فصل ${escapeHTML(col.titleFa)}" class="editorial-split__img" loading="lazy" />
               </a>
-              <span class="editorial-split__index">CHAPTER ${col.number} / 04</span>
+              <span class="editorial-split__index">فصل ${col.numberFa} / ۰۴</span>
             </div>
 
             <div class="editorial-split__content">
@@ -486,8 +490,8 @@
               </div>
 
               <div>
-                <span style="display:block; font-size:0.74rem; opacity:0.72; margin-bottom:9px;">
-                  اشیاء این فصل (${toFaDigits(colPieces.length)} اثر):
+                <span class="editorial-split__thumbs-label">
+                  اشیاء ثبت‌شده در این فصل (${toFaDigits(colPieces.length)} اثر)
                 </span>
                 <div class="editorial-split__thumbs">
                   ${colPieces
@@ -505,7 +509,7 @@
 
               <div class="editorial-split__footer">
                 <a href="#collection/${col.slug}" class="link-line">
-                  مطالعه‌ی فصل و اشیاء این مجموعه
+                  ورود به فصل و شناسنامه آثار
                 </a>
                 <div class="tag-row">
                   ${col.tags.map((t) => `<span class="tag-pill">${escapeHTML(t)}</span>`).join('')}
@@ -517,55 +521,9 @@
       })
       .join('');
 
-    const atelier = DATA.brand.atelier;
-
-    const heroSlides = [
-      {
-        src: hero.image,
-        alt: 'آتلیه فردا — فصل خاکستر و سنگ',
-        kicker: `EDITION ${featuredCol.number} — ${featuredCol.titleEn}`,
-        caption: 'سه ظرف سنگی و گلدان استوانه‌ای از پخت ۱۲۴۰ درجه',
-        focus: 'center 68%'
-      },
-      {
-        src: 'assets/images/col-ash-vessel.jpg',
-        alt: 'گلدان تندیس‌وار خاکستر — آتلیه فردا',
-        kicker: 'FP-02 — ASH MONOLITH',
-        caption: 'تندیس خاکی با پوسته‌ی خام خاکستر و اکسید آهن',
-        focus: 'center center'
-      },
-      {
-        src: 'assets/images/col-earth-basalt.jpg',
-        alt: 'فصل حافظه خاک — گلدان بازالت',
-        kicker: 'EDITION 03 — EARTH MEMORY',
-        caption: 'فرم آزاد دست‌ساز با لعاب منگنز سوخته',
-        focus: 'center center'
-      }
-    ];
-    const activeHeroSlide = heroSlides[state.heroSlide % heroSlides.length] || heroSlides[0];
-
-    const wabiStudyItems = DATA.pieces.slice(0, 9).map((p, idx) => {
-      const crops = [
-        'center 35%',
-        '48% 28%',
-        '60% 45%',
-        '40% 60%',
-        '55% 32%',
-        '50% 50%',
-        '45% 38%',
-        '52% 65%',
-        '48% 42%'
-      ];
-      return {
-        piece: p,
-        img: p.images[0],
-        crop: crops[idx % crops.length]
-      };
-    });
-
     return `
-      <!-- OPENING COVER: Pure Matte Architectural Curtain-Reveal Screen -->
-      <section class="opening-cover" id="openingCover" aria-label="جلد آتلیه فردا">
+      <!-- OPENING COVER: Dismissible Burgundy & Pottery Veil Curtain -->
+      <section class="opening-cover ${state.coverDismissed ? 'is-dismissed' : ''}" id="openingCover" aria-label="جلد آتلیه فردا">
         <div class="opening-cover__meta">
           <span class="opening-cover__meta-item en-display">TEHRAN</span>
           <span class="opening-cover__meta-item">۱۴۰۵</span>
@@ -582,70 +540,141 @@
           <span class="opening-cover__fa">آتلیه فردا</span>
         </div>
 
-        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="ورود به آتلیه فردا">
-          <span class="opening-cover__cue-text">ورود</span>
-          <span class="opening-cover__cue-line" aria-hidden="true"></span>
+        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="گشودن آتلیه فردا">
+          <span class="opening-cover__cue-text">گشودنِ آتلیه</span>
+          <span class="opening-cover__mouse" aria-hidden="true">
+            <span class="opening-cover__wheel"></span>
+          </span>
+          <span class="opening-cover__chevrons" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </section>
 
       <!-- MAIN SITE REVEAL SHEET (Glides up over the pinned cover) -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-      <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
-      <section class="hero" aria-label="معرفی آتلیه فردا">
-        <div class="hero__media">
-          <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
-          <div class="hero__scrim"></div>
-        </div>
-
-        <div class="container hero__top">
-          <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
-          <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
-          <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
-        </div>
-
-        <div class="hero__scroll-whisper" aria-hidden="true"></div>
-      </section>
-
-      <!-- MONOLITH CHAPTER INDEX BAR -->
-      <nav class="chapter-index-bar" aria-label="فهرست سریع فصل‌ها">
-        <div class="container">
-          <div class="chapter-index-bar__grid">
-            ${DATA.collections
-              .map(
-                (col) => `
-              <a href="#collection/${col.slug}" class="chapter-index-cell">
-                <div class="chapter-index-cell__left">
-                  <span class="chapter-index-cell__en">${escapeHTML(col.titleEn)}</span>
-                  <span class="chapter-index-cell__fa">${escapeHTML(col.titleFa)}</span>
-                </div>
-                <span class="chapter-index-cell__num">${col.numberFa}</span>
-              </a>
-            `
-              )
-              .join('')}
+        <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
+        <section class="hero" aria-label="معرفی آتلیه فردا">
+          <div class="hero__media">
+            <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
+            <div class="hero__scrim"></div>
           </div>
-        </div>
-      </nav>
 
-      <!-- CHAPTERS OF THE ATELIER (Collection Explanations & Direct Links to Each Collection's Works) -->
-      <section class="section" style="padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
-        <div class="container" style="padding-bottom:32px;">
-          <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
-            <div>
-              <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
-              <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
+          <div class="container hero__top">
+            <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
+            <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
+            <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
+          </div>
+
+          <div class="hero__foot-plate" aria-hidden="true">
+            <span class="hero__plate-note">پخت ۱۴۰۵ · تهران</span>
+            <div class="hero__scroll-whisper"></div>
+          </div>
+        </section>
+
+        <!-- MONOLITH CHAPTER INDEX BAR -->
+        <nav class="chapter-index-bar" aria-label="فهرست سریع فصل‌ها">
+          <div class="container">
+            <div class="chapter-index-bar__grid">
+              ${DATA.collections
+                .map(
+                  (col) => `
+                <a href="#collection/${col.slug}" class="chapter-index-cell">
+                  <div class="chapter-index-cell__left">
+                    <span class="chapter-index-cell__en">${escapeHTML(col.titleEn)}</span>
+                    <span class="chapter-index-cell__fa">${escapeHTML(col.titleFa)}</span>
+                  </div>
+                  <span class="chapter-index-cell__num">${col.numberFa}</span>
+                </a>
+              `
+                )
+                .join('')}
             </div>
-            <a href="#archive" class="btn btn--primary">مشاهده همه آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
           </div>
-        </div>
-        <div class="collections-showcase">
-          ${splitsHTML}
-        </div>
+        </nav>
 
-        <div class="container" style="padding-block:44px; text-align:center;">
-          <a href="#archive" class="btn btn--outline">مشاهده همه آثار آتلیه فردا ←</a>
-        </div>
-      </section>
+        <!-- QUIET ATELIER PRELUDE: Handcrafted Provenance Statement -->
+        <section class="atelier-prelude" aria-label="فلسفه ساخت آتلیه فردا" data-reveal>
+          <div class="container atelier-prelude__inner">
+            <span class="atelier-prelude__hairline" aria-hidden="true"></span>
+            <p class="atelier-prelude__quote">
+              هر حجم، پیش از آنکه به دست شما برسد، در سکوتِ گل سفید، گل رس و سنگ‌سر با دست شکل می‌گیرد و در آتشِ ۱۲۴۰ درجه برای همیشه یکتا می‌شود.
+            </p>
+            <div class="atelier-prelude__stamps">
+              <span>دست‌ساخته در تهران</span>
+              <span class="atelier-prelude__dot" aria-hidden="true"></span>
+              <span>شماره‌گذاری دستی در کف اثر</span>
+              <span class="atelier-prelude__dot" aria-hidden="true"></span>
+              <span>تک‌نسخه و تیراژ محدود</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAPTERS OF THE ATELIER -->
+        <section class="section" style="padding-top:0; padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
+          <div class="container" style="padding-bottom:36px;">
+            <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
+              <div>
+                <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
+                <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
+              </div>
+              <a href="#archive" class="btn btn--outline">آرشیو کامل آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
+            </div>
+          </div>
+          <div class="collections-showcase">
+            ${splitsHTML}
+          </div>
+        </section>
+
+        <!-- HANDCRAFTED COLLECTOR STANDARD BAND -->
+        <section class="craft-seal-band" aria-label="اصالت ساخت و استاندارد کلکسیونی آتلیه فردا" data-reveal>
+          <div class="container">
+            <div class="craft-seal-band__head">
+              <span class="craft-seal-band__eyebrow en-display">PROVENANCE &amp; CRAFT STANDARD</span>
+              <h2 class="craft-seal-band__title">چرا هر اثر در آتلیه فردا تکرارنشدنی است</h2>
+            </div>
+            <div class="craft-seal-band__grid">
+              <div class="craft-seal-cell">
+                <div class="craft-seal-cell__top">
+                  <span class="craft-seal-cell__num">۰۱</span>
+                  <span class="craft-seal-cell__en en-display">HAND-BUILT</span>
+                </div>
+                <h3 class="craft-seal-cell__title">شکل‌گیری بدون قالب صنعتی</h3>
+                <p class="craft-seal-cell__desc">تمامی حجم‌ها با دست روی چرخ یا به شیوهٔ فیتیله شکل می‌گیرند؛ هر انحنا و ضخامت لبه حامل امضای بی‌تکرار دست سازنده است.</p>
+              </div>
+              <div class="craft-seal-cell">
+                <div class="craft-seal-cell__top">
+                  <span class="craft-seal-cell__num">۰۲</span>
+                  <span class="craft-seal-cell__en en-display">NATIVE EARTH</span>
+                </div>
+                <h3 class="craft-seal-cell__title">گل سفید، گل رس و سنگ‌سر</h3>
+                <p class="craft-seal-cell__desc">بدنه‌های معدنی با لعاب‌های دست‌ساز خاکستر و اکسید پوشانده شده و تا دمای ۱۲۴۰ درجه در کورهٔ آتلیه به پخت و استحکام کلکسیونی می‌رسند.</p>
+              </div>
+              <div class="craft-seal-cell">
+                <div class="craft-seal-cell__top">
+                  <span class="craft-seal-cell__num">۰۳</span>
+                  <span class="craft-seal-cell__en en-display">ARCHIVE SEAL</span>
+                </div>
+                <h3 class="craft-seal-cell__title">شناسنامه و بسته‌بندی گالری</h3>
+                <p class="craft-seal-cell__desc">هر شیء با کد ثبت اختصاصی زیر پایه شماره‌گذاری شده و در جعبه‌ی محافظ چندلایه همراه با کارت شناسنامه و روایت دست‌نویس تقدیم می‌شود.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUIET ARCHIVE INVITATION -->
+        <section class="archive-invitation" aria-label="ورود به آرشیو کامل آثار" data-reveal>
+          <div class="container archive-invitation__inner">
+            ${VESSEL_EMBLEM_SVG}
+            <span class="archive-invitation__en en-display">COMPLETE ARCHIVE — EDITION 1405</span>
+            <h2 class="archive-invitation__title">مرور تمامی آثار موجود و تیراژ محدود آتلیه فردا</h2>
+            <div class="archive-invitation__actions">
+              <a href="#archive" class="btn btn--primary">ورود به آرشیو آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
+              <a href="#story" class="btn btn--outline">بیانیه و داستان آتلیه</a>
+            </div>
+          </div>
+        </section>
       </div>
     `;
   }
@@ -948,7 +977,7 @@
             list.length > 0
               ? `<div class="${gridClass}">${list.map((p) => renderPieceCard(p, { showStorySnippet: f.density === '2' })).join('')}</div>`
               : `
-                <div class="empty-box" style="border:1px solid var(--ink-primary); background:var(--bg-white);">
+                <div class="empty-box" style="border:1px solid var(--border-light); background:var(--bg-white);">
                   <h3 class="empty-box__title">شیئی با این مشخصات در آرشیو یافت نشد</h3>
                   <p class="empty-box__desc">می‌توانید پالایش‌ها را بازنشانی کنید تا همه‌ی اشیاء آرشیو دوباره نمایش داده شوند.</p>
                   <button type="button" class="btn btn--outline" id="resetFiltersBtn">بازنشانی پالایش‌ها</button>
@@ -1029,6 +1058,8 @@
                   style="object-position:${activeImg.focus || 'center center'};"
                 />
 
+                <span class="piece-gallery__zoom-hint" aria-hidden="true">نمای نزدیک</span>
+
                 ${
                   piece.images.length > 1
                     ? `
@@ -1074,9 +1105,24 @@
                   data-wish-toggle="${piece.id}"
                   aria-label="افزودن به برگزیده‌ها"
                 >
-                  ${isWished ? '♥' : '♡'}
+                  ${heartIconSVG(isWished)}
                 </button>
               </div>
+
+              <ul class="collector-pledge" aria-label="تضمین‌های کلکسیونی آتلیه فردا">
+                <li>
+                  <span class="collector-pledge__mark" aria-hidden="true"></span>
+                  <span>شماره‌گذاری و امضای دستی آتلیه در کف اثر</span>
+                </li>
+                <li>
+                  <span class="collector-pledge__mark" aria-hidden="true"></span>
+                  <span>عرضه با کارت شناسنامه و روایت اختصاصی قطعه</span>
+                </li>
+                <li>
+                  <span class="collector-pledge__mark" aria-hidden="true"></span>
+                  <span>بسته‌بندی گالری ضدضربه و ضمانت سلامت تحویل</span>
+                </li>
+              </ul>
 
               ${
                 cartEntry
@@ -1335,7 +1381,7 @@
             <span>فهرست سفارش</span>
           </nav>
 
-          <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
+          <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--border-light);">
             <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">ATELIER ORDER LIST</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.25rem); font-weight:700;">
               فهرست سفارش شما (${toFaDigits(getCartCount())} شیء)
@@ -1348,15 +1394,15 @@
                 ${itemsHTML}
               </div>
 
-              <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+              <div style="border:1px solid var(--border-light); background:var(--bg-white); padding:18px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
                 <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.86rem; font-weight:600;">
-                  <input type="checkbox" id="giftWrapToggle" ${state.giftWrap ? 'checked' : ''} style="accent-color:var(--ink-primary); width:16px; height:16px;" />
+                  <input type="checkbox" id="giftWrapToggle" ${state.giftWrap ? 'checked' : ''} style="accent-color:var(--glaze-burgundy); width:16px; height:16px;" />
                   <span>بسته‌بندی هدیه‌ی آتلیه همراه با کارت دست‌نویس روایت شیء (رایگان)</span>
                 </label>
                 <span style="font-size:0.76rem; color:var(--ink-muted);">امکان ثبت یادداشت در گام بعد</span>
               </div>
 
-              <div style="border:1px solid var(--ink-primary); background:var(--bg-white); padding:18px 20px;">
+              <div style="border:1px solid var(--border-light); background:var(--bg-white); padding:18px 20px;">
                 <label for="discountInput" class="field-label">کد اختصاصی همراهان آتلیه (برای تست: <span class="en">FARDA10</span>)</label>
                 <div class="discount-row">
                   <input
@@ -1534,7 +1580,7 @@
                     return `
                       <div style="display:flex; justify-content:space-between; gap:12px; font-size:0.84rem; align-items:center;">
                         <div style="display:flex; align-items:center; gap:10px;">
-                          <img src="${escapeHTML(p.images[0].src)}" alt="" style="width:44px; height:56px; object-fit:cover; border:1px solid var(--ink-primary);" />
+                          <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:44px; height:56px; object-fit:cover; border:1px solid var(--border-light);" />
                           <div>
                             <strong style="display:block;">${escapeHTML(p.titleFa)}</strong>
                             <span style="color:var(--ink-muted);">تعداد: ${toFaDigits(entry.qty)}</span>
@@ -1605,7 +1651,10 @@
       <div class="page-offset">
         <div class="container">
           <div class="receipt-card">
-            <span class="receipt-code">ATELIER ORDER #${escapeHTML(order.id)}</span>
+            <div class="receipt-seal">
+              ${VESSEL_EMBLEM_SVG}
+              <span class="receipt-code">ATELIER CERTIFICATE #${escapeHTML(order.id)}</span>
+            </div>
             <h1 class="fa-display" style="font-size:1.7rem; font-weight:700; margin-bottom:10px;">
               سفارش شما با موفقیت در آتلیه فردا ثبت شد
             </h1>
@@ -1691,7 +1740,7 @@
         return `
           <div style="display:grid; grid-template-columns:68px 1fr; gap:14px; padding-block:14px; border-bottom:1px solid var(--border-light); align-items:center;">
             <a href="#piece/${p.id}" data-close-overlays>
-              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--ink-primary);" />
+              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--border-light);" />
             </a>
             <div>
               <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.88rem; display:block; margin-bottom:2px;">
@@ -1742,7 +1791,7 @@
         return `
           <div style="display:grid; grid-template-columns:68px 1fr; gap:14px; padding-block:14px; border-bottom:1px solid var(--border-light); align-items:center;">
             <a href="#piece/${p.id}" data-close-overlays>
-              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--ink-primary);" />
+              <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" style="width:68px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--border-light);" />
             </a>
             <div>
               <a href="#piece/${p.id}" data-close-overlays style="font-weight:700; font-size:0.88rem; display:block;">${escapeHTML(p.titleFa)}</a>
@@ -1828,14 +1877,22 @@
     };
   }
 
+  function setCoverDismissed(dismissed) {
+    state.coverDismissed = dismissed;
+    const coverEl = document.getElementById('openingCover');
+    if (coverEl) {
+      coverEl.classList.toggle('is-dismissed', dismissed);
+    }
+    updateHeaderState();
+  }
+
   function updateHeaderState() {
     const { route } = parseHash();
-    const coverH = window.innerHeight || 720;
-    const isCoverActive = route === 'home' && window.scrollY < coverH * 0.42;
-    const isOverHero = route === 'home' && window.scrollY < coverH + 72;
+    const isCoverActive = route === 'home' && !state.coverDismissed;
+    const isOverHero = route === 'home' && window.scrollY < 72;
     document.body.classList.toggle('is-cover-active', isCoverActive);
     headerEl.classList.toggle('is-over-hero', isOverHero);
-    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < coverH + 220);
+    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
 
     document.querySelectorAll('.header-nav__link').forEach((link) => {
@@ -1981,10 +2038,7 @@
     const enterAtelierBtn = document.getElementById('enterAtelierBtn');
     if (enterAtelierBtn) {
       enterAtelierBtn.addEventListener('click', () => {
-        const revealSheet = document.getElementById('homeRevealSheet');
-        if (revealSheet) {
-          revealSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        setCoverDismissed(true);
       });
     }
 
@@ -2124,6 +2178,37 @@
         window.location.hash = `#receipt/${orderId}`;
       });
     }
+
+    initScrollReveals();
+  }
+
+  function initScrollReveals() {
+    const nodes = document.querySelectorAll('[data-reveal]');
+    if (!nodes.length) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -48px 0px', threshold: 0.06 }
+    );
+    nodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
   }
 
   /* --- Global Delegated Click Listener --- */
@@ -2378,6 +2463,76 @@
     });
 
     window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+    /* Curtain Cover Scroll Physics:
+       - 1 downward scroll/swipe dismisses the cover smoothly to the Pottery Hero.
+       - Once dismissed, scrolling back up stops cleanly at the Hero.
+       - Requires multiple strong upward scrolls at the very top (scrollY <= 2) to pull the cover back. */
+    let upPullAccum = 0;
+    let upPullCount = 0;
+    let upPullResetTimer = null;
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        const { route } = parseHash();
+        if (route !== 'home') return;
+
+        if (!state.coverDismissed) {
+          if (e.deltaY > 12) {
+            e.preventDefault();
+            setCoverDismissed(true);
+          }
+          return;
+        }
+
+        if (window.scrollY <= 2 && e.deltaY < -24) {
+          upPullAccum += Math.abs(e.deltaY);
+          upPullCount += 1;
+          clearTimeout(upPullResetTimer);
+          upPullResetTimer = setTimeout(() => {
+            upPullAccum = 0;
+            upPullCount = 0;
+          }, 950);
+
+          if (upPullCount >= 3 && upPullAccum >= 380) {
+            upPullAccum = 0;
+            upPullCount = 0;
+            setCoverDismissed(false);
+          }
+        } else if (e.deltaY > 0 || window.scrollY > 4) {
+          upPullAccum = 0;
+          upPullCount = 0;
+        }
+      },
+      { passive: false }
+    );
+
+    let touchStartY = 0;
+    window.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          touchStartY = e.touches[0].clientY;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      'touchend',
+      (e) => {
+        const { route } = parseHash();
+        if (route !== 'home' || !e.changedTouches || !e.changedTouches[0]) return;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        if (!state.coverDismissed && dy > 36) {
+          setCoverDismissed(true);
+        } else if (state.coverDismissed && window.scrollY <= 2 && dy < -150) {
+          setCoverDismissed(false);
+        }
+      },
+      { passive: true }
+    );
+
     window.addEventListener('hashchange', () => {
       closeAllOverlays();
       renderCurrentRoute(false);

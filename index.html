@@ -6,10 +6,38 @@
   <title>Farda Atelier | آتلیه فردا — اشیاء سرامیکی و حجم‌های معاصر</title>
   <meta
     name="description"
-    content="آتلیه فردا (Farda Atelier) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
+    content="آتلیه فردا (Farda Atelier) — اشیاء سرامیکی دست‌ساخته در تهران از گل سفید، گل رس و سنگ‌سر با پخت ۱۲۴۰ درجه، تیراژ محدود و شناسنامه‌ی کلکسیونی."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261222o" />
-  <link rel="stylesheet" href="styles/main.css?v=20261222o" />
+  <meta name="theme-color" content="#3A0F17" />
+  <link rel="canonical" href="https://daneshfargol.github.io/farda-pottery/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Farda Atelier | آتلیه فردا — اشیاء سرامیکی دست‌ساخته" />
+  <meta property="og:description" content="حجم‌های خاموشِ دست‌ساخته از گل سفید، گل رس و سنگ‌سر؛ شماره‌گذاری‌شده در تهران با شناسنامه و بسته‌بندی گالری." />
+  <meta property="og:url" content="https://daneshfargol.github.io/farda-pottery/" />
+  <meta property="og:image" content="https://daneshfargol.github.io/farda-pottery/assets/images/hero-monolith.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ArtGallery",
+      "name": "آتلیه فردا | Farda Atelier",
+      "url": "https://daneshfargol.github.io/farda-pottery/",
+      "image": "https://daneshfargol.github.io/farda-pottery/assets/images/hero-monolith.jpg",
+      "description": "آتلیه سرامیک معاصر در تهران؛ خلق اشیاء و حجم‌های دست‌ساخته از گل سفید، گل رس و سنگ‌سر در تیراژ محدود و تک‌نسخه.",
+      "email": "atelier@farda.ir",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خیابان فرشته، کوچه سرو، پلاک ۱۴",
+        "addressLocality": "تهران",
+        "addressCountry": "IR"
+      },
+      "sameAs": ["https://instagram.com/farda.atelier"]
+    }
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css?v=20261222n" />
+  <link rel="stylesheet" href="styles/main.css?v=20261222n" />
 </head>
 <body>
   <!-- ====================================================================
@@ -114,10 +142,17 @@
         </div>
 
         <div class="footer-brand-seal">
-          <div class="footer-brand-box">
-            <span class="brand-box__fa">آتلیه فردا</span>
-            <span class="brand-box__sep"></span>
-            <span class="brand-box__en">FARDA ATELIER</span>
+          <div class="footer-seal-head">
+            <svg class="footer-seal-emblem" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
+              <line x1="25" y1="10" x2="39" y2="10"></line>
+              <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
+              <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
+            </svg>
+            <div class="footer-brand-box">
+              <span class="brand-box__fa">آتلیه فردا</span>
+              <span class="brand-box__sep"></span>
+              <span class="brand-box__en">FARDA ATELIER</span>
+            </div>
           </div>
           <p style="font-size:0.83rem; color:var(--ink-on-dark-muted); line-height:1.85;">
             تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴<br />
@@ -204,9 +239,12 @@
 
   <!-- Quick Order Drawer (Left in RTL) -->
   <aside class="drawer drawer--left" id="cartDrawer" aria-label="فهرست سفارش">
-    <div class="drawer__head">
-      <span class="drawer__title">فهرست سفارش شما</span>
-      <button type="button" class="close-btn" data-close-overlays aria-label="بستن فهرست سفارش">×</button>
+    <div class="drawer__head drawer__head--maison">
+      <div class="drawer__head-meta">
+        <span class="drawer__eyebrow en-display">PRIVATE ACQUISITION</span>
+        <span class="drawer__title">فهرست سفارش شما</span>
+      </div>
+      <button type="button" class="index-drawer__close" data-close-overlays aria-label="بستن فهرست سفارش">×</button>
     </div>
     <div class="drawer__body" id="cartDrawerBody"></div>
     <div class="drawer__foot" id="cartDrawerFoot"></div>
@@ -214,9 +252,12 @@
 
   <!-- Saved Works Drawer (Left in RTL) -->
   <aside class="drawer drawer--left" id="wishlistDrawer" aria-label="برگزیده‌های شما">
-    <div class="drawer__head">
-      <span class="drawer__title">اشیاء برگزیده</span>
-      <button type="button" class="close-btn" data-close-overlays aria-label="بستن برگزیده‌ها">×</button>
+    <div class="drawer__head drawer__head--maison">
+      <div class="drawer__head-meta">
+        <span class="drawer__eyebrow en-display">CURATED SELECTION</span>
+        <span class="drawer__title">اشیاء برگزیده</span>
+      </div>
+      <button type="button" class="index-drawer__close" data-close-overlays aria-label="بستن برگزیده‌ها">×</button>
     </div>
     <div class="drawer__body" id="wishlistDrawerBody"></div>
   </aside>
@@ -245,7 +286,7 @@
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="نمایش تمام‌صفحه اثر">
     <button type="button" class="lightbox__close" id="lightboxClose" aria-label="بستن تصویر">×</button>
-    <img src="" alt="" class="lightbox__img" id="lightboxImg" />
+    <img src="" alt="نمای تمام‌صفحه اثر دست‌ساخته آتلیه فردا" class="lightbox__img" id="lightboxImg" />
   </div>
 
   <!-- Info Protocol Modal -->
@@ -288,10 +329,10 @@
     </a>
     <a href="#archive" class="mobile-dock__item" data-dock-nav="archive">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
-        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
-        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
-        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="3.5" y="3.5" width="7" height="7"></rect>
+        <rect x="13.5" y="3.5" width="7" height="7"></rect>
+        <rect x="3.5" y="13.5" width="7" height="7"></rect>
+        <rect x="13.5" y="13.5" width="7" height="7"></rect>
       </svg>
       <span>آثار</span>
     </a>
@@ -320,7 +361,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261222o"></script>
-  <script src="js/app.js?v=20261222o"></script>
+  <script src="data/catalog.js?v=20261222n"></script>
+  <script src="js/app.js?v=20261222n"></script>
 </body>
 </html>
