@@ -4061,41 +4061,6 @@ body.is-hero-top .floating-concierge {
     height: 16px;
     stroke-width: 1.25;
   }
-  .mobile-dock__item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 9px 4px 8px;
-    color: rgba(244, 236, 226, 0.62);
-    font-size: 0.66rem;
-    font-weight: 500;
-    border-left: 1px solid rgba(244, 236, 226, 0.08);
-    transition: color 160ms ease, background-color 160ms ease;
-  }
-  .mobile-dock__item:last-child {
-    border-left: none;
-  }
-  .mobile-dock__item.is-active {
-    background-color: rgba(99, 29, 39, 0.42);
-    color: var(--glaze-cream);
-    font-weight: 700;
-  }
-  .mobile-dock__item.is-active::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
-    height: 2px;
-    background-color: var(--glaze-champagne);
-  }
-  .mobile-dock__item svg {
-    width: 17px;
-    height: 17px;
-    stroke-width: 1.4;
-  }
   .mobile-dock__icon-wrap {
     position: relative;
     display: inline-flex;
