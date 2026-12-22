@@ -593,9 +593,9 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-latin-display);
-  font-size: 0.94rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
   font-weight: 600;
   color: var(--glaze-champagne);
 }

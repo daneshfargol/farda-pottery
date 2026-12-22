@@ -581,7 +581,7 @@
                   <span class="chapter-index-cell__en">${escapeHTML(col.titleEn)}</span>
                   <span class="chapter-index-cell__fa">${escapeHTML(col.titleFa)}</span>
                 </div>
-                <span class="chapter-index-cell__num">${col.number}</span>
+                <span class="chapter-index-cell__num">${col.numberFa}</span>
               </a>
             `
               )
