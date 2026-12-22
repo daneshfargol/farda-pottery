@@ -1572,32 +1572,6 @@ body.is-cover-active .site-header {
   border: none;
 }
 
-.editorial-split__media::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 64px;
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(to right, #f2ece3 0%, rgba(242, 236, 227, 0) 100%);
-}
-
-.editorial-split:nth-child(3) .editorial-split__media::after {
-  background: linear-gradient(to right, #eae0d4 0%, rgba(234, 224, 212, 0) 100%);
-}
-
-.editorial-split--reverse .editorial-split__media::after {
-  left: auto;
-  right: 0;
-  background: linear-gradient(to left, #30221c 0%, rgba(48, 34, 28, 0) 100%);
-}
-
-.editorial-split--dark:nth-child(4) .editorial-split__media::after {
-  background: linear-gradient(to left, #46151d 0%, rgba(70, 21, 29, 0) 100%);
-}
-
 .editorial-split__index {
   display: none;
 }
