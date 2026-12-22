@@ -564,6 +564,35 @@
     });
 
     return `
+      <!-- OPENING COVER: Minimal Architectural Curtain-Reveal Screen -->
+      <section class="opening-cover" id="openingCover" aria-label="جلد آتلیه فردا">
+        <div class="opening-cover__frame" aria-hidden="true"></div>
+        <div class="opening-cover__meta">
+          <span class="opening-cover__meta-item en-display">TEHRAN</span>
+          <span class="opening-cover__meta-item">۱۴۰۵</span>
+        </div>
+
+        <div class="opening-cover__center">
+          <svg class="opening-cover__emblem" viewBox="0 0 64 78" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M24 10h16"></path>
+            <path d="M26 10c0 7-3 11-7 16-6 7.5-9 15-9 23.5C10 61.5 19.5 68 32 68s22-6.5 22-18.5c0-8.5-3-16-9-23.5-4-5-7-9-7-16"></path>
+            <line x1="16" y1="48" x2="48" y2="48" opacity="0.45"></line>
+            <circle cx="32" cy="34" r="2.2" fill="currentColor" stroke="none" opacity="0.7"></circle>
+          </svg>
+          <span class="opening-cover__en">FARDA ATELIER</span>
+          <span class="opening-cover__rule" aria-hidden="true"></span>
+          <span class="opening-cover__fa">آتلیه فردا</span>
+          <p class="opening-cover__sub">اشیاء سرامیکی · گل سفید، گل رس و سنگ‌سر</p>
+        </div>
+
+        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="ورود به آتلیه فردا">
+          <span class="opening-cover__cue-text">ورود به آتلیه</span>
+          <span class="opening-cover__cue-line" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- MAIN SITE REVEAL SHEET (Glides up over the pinned cover) -->
+      <div class="home-reveal-sheet" id="homeRevealSheet">
       <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
       <section class="hero" aria-label="معرفی آتلیه فردا">
         <div class="hero__media">
@@ -620,6 +649,7 @@
           <a href="#archive" class="btn btn--outline">مشاهده همه آثار آتلیه فردا ←</a>
         </div>
       </section>
+      </div>
     `;
   }
 
@@ -1803,9 +1833,12 @@
 
   function updateHeaderState() {
     const { route } = parseHash();
-    const isOverHero = route === 'home' && window.scrollY < 72;
+    const coverH = window.innerHeight || 720;
+    const isCoverActive = route === 'home' && window.scrollY < coverH * 0.42;
+    const isOverHero = route === 'home' && window.scrollY < coverH + 72;
+    document.body.classList.toggle('is-cover-active', isCoverActive);
     headerEl.classList.toggle('is-over-hero', isOverHero);
-    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
+    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < coverH + 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
 
     document.querySelectorAll('.header-nav__link').forEach((link) => {
@@ -1948,6 +1981,16 @@
      EVENT BINDING
      ======================================================================== */
   function bindViewEvents() {
+    const enterAtelierBtn = document.getElementById('enterAtelierBtn');
+    if (enterAtelierBtn) {
+      enterAtelierBtn.addEventListener('click', () => {
+        const revealSheet = document.getElementById('homeRevealSheet');
+        if (revealSheet) {
+          revealSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
     const bindSelect = (id, key) => {
       const el = document.getElementById(id);
       if (el) {

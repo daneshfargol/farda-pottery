@@ -200,7 +200,15 @@ ol {
   color: var(--ink-primary);
   transition: background-color var(--t-base) var(--ease-gallery),
     color var(--t-base) var(--ease-gallery),
-    border-color var(--t-base) var(--ease-gallery);
+    border-color var(--t-base) var(--ease-gallery),
+    opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.is-cover-active .site-header {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .site-header.is-over-hero {
@@ -376,6 +384,171 @@ ol {
 
 .page-offset {
   padding-top: calc(var(--header-height) + 26px);
+}
+
+/* ==========================================================================
+   OPENING COVER — Minimal Architectural Curtain-Reveal Screen
+   ========================================================================== */
+.opening-cover {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  min-height: 560px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 24px 34px;
+  background: radial-gradient(circle at 50% 42%, #4e1620 0%, #340e15 58%, #22080d 100%);
+  color: var(--glaze-cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.opening-cover__frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(214, 189, 168, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.opening-cover__meta {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 18px;
+}
+
+.opening-cover__meta-item {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: rgba(214, 189, 168, 0.56);
+  font-weight: 500;
+}
+
+.opening-cover__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  animation: coverRevealIn 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes coverRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.opening-cover__emblem {
+  width: 54px;
+  height: 66px;
+  color: var(--glaze-champagne);
+  stroke-width: 1.05;
+  margin-bottom: 6px;
+  opacity: 0.92;
+}
+
+.opening-cover__en {
+  font-family: var(--font-en);
+  font-size: clamp(1.65rem, 5.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--glaze-cream);
+  line-height: 1.1;
+  direction: ltr;
+  padding-left: 0.28em;
+}
+
+.opening-cover__rule {
+  width: 34px;
+  height: 1px;
+  background-color: rgba(214, 189, 168, 0.52);
+  margin-block: 2px;
+}
+
+.opening-cover__fa {
+  font-family: var(--font-fa-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 600;
+  color: var(--glaze-champagne);
+  letter-spacing: 0.04em;
+}
+
+.opening-cover__sub {
+  font-size: 0.76rem;
+  color: rgba(244, 236, 226, 0.54);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.opening-cover__cue {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: rgba(214, 189, 168, 0.76);
+  padding: 6px 14px;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.opening-cover__cue:hover {
+  color: var(--glaze-cream);
+}
+
+.opening-cover__cue-text {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.opening-cover__cue-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(214, 189, 168, 0.85) 0%, rgba(214, 189, 168, 0) 100%);
+  animation: coverLinePulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes coverLinePulse {
+  0% {
+    transform: scaleY(0.35);
+    transform-origin: top;
+    opacity: 0.25;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleY(0.35);
+    transform-origin: bottom;
+    opacity: 0.25;
+  }
+}
+
+.home-reveal-sheet {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-canvas);
+  box-shadow: 0 -28px 64px rgba(14, 4, 6, 0.55);
 }
 
 /* ==========================================================================
@@ -4021,6 +4194,37 @@ body.is-hero-top .floating-concierge {
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-top: 1px solid rgba(214, 189, 168, 0.18);
+    transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body.is-cover-active .mobile-dock {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+  .opening-cover {
+    padding: 26px 18px 28px;
+  }
+  .opening-cover__frame {
+    inset: 14px;
+  }
+  .opening-cover__meta {
+    padding-inline: 10px;
+  }
+  .opening-cover__emblem {
+    width: 46px;
+    height: 56px;
+  }
+  .opening-cover__en {
+    font-size: 1.55rem;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+  }
+  .opening-cover__fa {
+    font-size: 1.02rem;
+  }
+  .opening-cover__sub {
+    font-size: 0.7rem;
   }
   .mobile-dock__item {
     position: relative;
