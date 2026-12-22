@@ -430,11 +430,9 @@
     const galleryPieces = filteredHomePieces.slice(1);
 
     const chips = [
-      { id: 'all', label: 'همه اشیاء' },
+      { id: 'all', label: 'همه' },
       { id: 'ready', label: 'آماده تحویل' },
       { id: 'one-of-a-kind', label: 'تک‌نسخه' },
-      { id: 'limited', label: 'تیراژ محدود' },
-      { id: 'handmade', label: 'دست‌ساخته' },
       { id: 'customizable', label: 'ساخت به سفارش' }
     ];
 
@@ -606,23 +604,19 @@
           <div class="atelier-index-wrap">
             <div class="chip-bar" role="tablist" aria-label="پالایش اشیاء">
               ${chips
-                .map((c) => {
-                  const count = filterByChip(DATA.pieces, c.id).length;
-                  return `
+                .map(
+                  (c) => `
                 <button
                   type="button"
                   class="chip ${state.homeChip === c.id ? 'is-active' : ''}"
                   data-home-chip="${c.id}"
                 >
-                  <span class="chip__dot" aria-hidden="true"></span>
-                  <span>${escapeHTML(c.label)}</span>
-                  <span class="chip__count">${toFaDigits(count)}</span>
+                  ${escapeHTML(c.label)}
                 </button>
-              `;
-                })
+              `
+                )
                 .join('')}
             </div>
-            <span class="atelier-index-note">پخت ۱۴۰۵ · کوره ۱۲۴۰°C</span>
           </div>
 
           <div class="exhibition-showcase">
@@ -975,11 +969,9 @@
     }
 
     const chips = [
-      { id: 'all', label: 'همه اشیاء' },
+      { id: 'all', label: 'همه' },
       { id: 'ready', label: 'آماده تحویل' },
       { id: 'one-of-a-kind', label: 'تک‌نسخه' },
-      { id: 'limited', label: 'تیراژ محدود' },
-      { id: 'handmade', label: 'دست‌ساخته' },
       { id: 'customizable', label: 'ساخت به سفارش' }
     ];
 
