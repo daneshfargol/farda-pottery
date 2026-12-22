@@ -523,6 +523,15 @@ ol {
   color: var(--glaze-cream);
 }
 
+.hero__scroll-whisper {
+  position: relative;
+  z-index: 3;
+  width: 1px;
+  height: 30px;
+  margin-inline: auto;
+  background: linear-gradient(to bottom, rgba(214, 189, 168, 0.55), transparent);
+}
+
 /* Deep Velvety Burgundy Chapter Index Bar right under Hero */
 .chapter-index-bar {
   background-color: var(--glaze-burgundy-dark);
@@ -3635,41 +3644,45 @@ body.is-hero-top .floating-concierge {
     font-size: 0.64rem;
     letter-spacing: 0.14em;
   }
-  /* Full-Bleed Razor-Sharp Hero */
+  /* Full-Bleed Razor-Sharp Hero with Smooth Scroll-Whisper Bridge */
   .hero {
     margin-top: 0;
     margin-inline: 0;
     width: 100%;
-    min-height: 64vh;
-    max-height: 500px;
+    min-height: 62vh;
+    max-height: 488px;
     border-radius: 0;
-    padding-top: calc(var(--header-height) + 18px);
-    padding-bottom: 24px;
+    padding-top: calc(var(--header-height) + 20px);
+    padding-bottom: 10px;
     box-shadow: none;
   }
+  .hero__scroll-whisper {
+    height: 22px;
+  }
   .hero__eyebrow {
-    font-size: 0.62rem;
-    letter-spacing: 0.24em;
+    font-size: 0.6rem;
+    letter-spacing: 0.26em;
     margin-bottom: 8px;
   }
   .hero__title-en {
     white-space: normal;
-    letter-spacing: 0.18em;
-    font-size: 1.85rem;
+    letter-spacing: 0.2em;
+    font-size: 1.82rem;
     margin-bottom: 8px;
   }
   .hero__title-fa {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    opacity: 0.92;
   }
   .hero__bottom {
     flex-direction: column;
     align-items: flex-start;
   }
-  /* Razor-Sharp 2x2 Burgundy Chapter Grid Above the Fold */
+  /* Seamless Velvet-Burgundy 2x2 Chapter Grid Above the Fold */
   .chapter-index-bar {
-    background-color: var(--glaze-burgundy-dark);
-    border-top: 1px solid rgba(214, 189, 168, 0.22);
-    border-bottom: 2px solid var(--glaze-clay);
+    background: linear-gradient(180deg, #43121a 0%, #370e15 100%);
+    border-top: none;
+    border-bottom: 1px solid rgba(214, 189, 168, 0.35);
     padding-top: 0;
   }
   .chapter-index-bar__grid {
@@ -3679,12 +3692,18 @@ body.is-hero-top .floating-concierge {
   .chapter-index-cell {
     background-color: transparent;
     border-radius: 0;
-    padding: 13px 14px;
+    padding: 15px 16px;
     gap: 8px;
+    align-items: flex-start;
     border: none;
-    border-left: 1px solid rgba(244, 236, 226, 0.14);
-    border-bottom: 1px solid rgba(244, 236, 226, 0.14);
+    border-left: 1px solid rgba(244, 236, 226, 0.1);
+    border-bottom: 1px solid rgba(244, 236, 226, 0.1);
     box-shadow: none;
+    transition: background-color 180ms ease, transform 140ms ease;
+  }
+  .chapter-index-cell:active {
+    transform: scale(0.985);
+    background-color: rgba(244, 236, 226, 0.06);
   }
   .chapter-index-cell:nth-child(2n) {
     border-left: none;
@@ -3696,19 +3715,20 @@ body.is-hero-top .floating-concierge {
     background-color: var(--glaze-burgundy);
   }
   .chapter-index-cell__en {
-    font-size: 0.56rem;
-    letter-spacing: 0.14em;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
   }
   .chapter-index-cell__fa {
-    font-size: 0.84rem;
+    font-size: 0.85rem;
   }
   .chapter-index-cell__num {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     gap: 5px;
+    padding-top: 1px;
   }
   .chapter-index-cell__num::after {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
   }
   .section-head {
     margin-bottom: 18px;
@@ -3763,10 +3783,10 @@ body.is-hero-top .floating-concierge {
     gap: 28px;
   }
   .exhibition-lead {
-    border-radius: 0;
-    border: 1px solid rgba(110, 75, 58, 0.18);
+    border-radius: 2px;
+    border: 1px solid rgba(110, 75, 58, 0.15);
     border-top: 2px solid var(--glaze-burgundy);
-    box-shadow: none;
+    box-shadow: 0 12px 32px rgba(35, 26, 22, 0.05);
   }
   .exhibition-lead__media {
     aspect-ratio: 4 / 3;
@@ -3807,11 +3827,15 @@ body.is-hero-top .floating-concierge {
     padding: 0;
     border: none;
     box-shadow: none;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .piece-card:active {
+    transform: scale(0.985);
   }
   .piece-card__media {
     aspect-ratio: 4 / 5;
-    border-radius: 0;
-    border: 1px solid rgba(43, 32, 26, 0.12);
+    border-radius: 2px;
+    border: 1px solid rgba(43, 32, 26, 0.1);
   }
   .piece-card__body {
     padding: 10px 2px 2px;
