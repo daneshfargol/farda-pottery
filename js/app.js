@@ -542,13 +542,7 @@
 
         <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="گشودن آتلیه فردا">
           <span class="opening-cover__cue-text">گشودنِ آتلیه</span>
-          <span class="opening-cover__mouse" aria-hidden="true">
-            <span class="opening-cover__wheel"></span>
-          </span>
-          <span class="opening-cover__chevrons" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
+          <span class="opening-cover__cue-line" aria-hidden="true"></span>
         </button>
       </section>
 

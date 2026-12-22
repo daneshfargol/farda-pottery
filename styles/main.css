@@ -582,75 +582,45 @@ body.is-cover-active {
 
 .opening-cover__cue-text {
   font-family: var(--font-editorial);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  color: #ebd5c1;
+  letter-spacing: 0.08em;
+  color: #f4e6d8;
 }
 
-.opening-cover__mouse {
-  width: 24px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(235, 213, 193, 0.72);
-  display: flex;
-  justify-content: center;
-  padding-top: 7px;
+.opening-cover__cue-line {
+  position: relative;
+  width: 1.5px;
+  height: 56px;
+  background-color: rgba(235, 213, 193, 0.26);
+  overflow: hidden;
 }
 
-.opening-cover__wheel {
-  width: 3.5px;
-  height: 7px;
-  border-radius: 999px;
-  background-color: #f7efe6;
-  animation: scrollWheelDrop 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.opening-cover__cue-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(247, 239, 230, 0) 0%, #f7efe6 70%, #ffffff 100%);
+  animation: coverLineGlide 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-.opening-cover__chevrons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  margin-top: -2px;
-}
-
-.opening-cover__chevrons span {
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid rgba(235, 213, 193, 0.85);
-  border-bottom: 1.5px solid rgba(235, 213, 193, 0.85);
-  transform: rotate(45deg);
-  margin-top: -2px;
-  animation: scrollChevronFade 1.7s ease-in-out infinite;
-}
-
-.opening-cover__chevrons span:nth-child(2) {
-  animation-delay: 0.24s;
-}
-
-@keyframes scrollWheelDrop {
+@keyframes coverLineGlide {
   0% {
-    transform: translateY(0);
-    opacity: 0.95;
-  }
-  65% {
-    transform: translateY(13px);
-    opacity: 0.2;
-  }
-  100% {
-    transform: translateY(0);
+    top: -60%;
     opacity: 0;
   }
-}
-
-@keyframes scrollChevronFade {
-  0%, 100% {
-    opacity: 0.25;
-    transform: rotate(45deg) translate(-2px, -2px);
-  }
-  50% {
+  20% {
     opacity: 1;
-    transform: rotate(45deg) translate(2px, 2px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
   }
 }
 
