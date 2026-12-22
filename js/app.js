@@ -564,7 +564,7 @@
     });
 
     return `
-      <!-- OPENING COVER: Minimal Architectural Curtain-Reveal Screen -->
+      <!-- OPENING COVER: Quiet Couture Architectural Curtain-Reveal Screen -->
       <section class="opening-cover" id="openingCover" aria-label="جلد آتلیه فردا">
         <div class="opening-cover__frame" aria-hidden="true"></div>
         <div class="opening-cover__meta">
@@ -573,20 +573,18 @@
         </div>
 
         <div class="opening-cover__center">
-          <svg class="opening-cover__emblem" viewBox="0 0 64 78" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M24 10h16"></path>
-            <path d="M26 10c0 7-3 11-7 16-6 7.5-9 15-9 23.5C10 61.5 19.5 68 32 68s22-6.5 22-18.5c0-8.5-3-16-9-23.5-4-5-7-9-7-16"></path>
-            <line x1="16" y1="48" x2="48" y2="48" opacity="0.45"></line>
-            <circle cx="32" cy="34" r="2.2" fill="currentColor" stroke="none" opacity="0.7"></circle>
+          <svg class="opening-cover__emblem" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
+            <line x1="25" y1="10" x2="39" y2="10"></line>
+            <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
+            <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
           </svg>
           <span class="opening-cover__en">FARDA ATELIER</span>
           <span class="opening-cover__rule" aria-hidden="true"></span>
           <span class="opening-cover__fa">آتلیه فردا</span>
-          <p class="opening-cover__sub">اشیاء سرامیکی · گل سفید، گل رس و سنگ‌سر</p>
         </div>
 
         <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="ورود به آتلیه فردا">
-          <span class="opening-cover__cue-text">ورود به آتلیه</span>
+          <span class="opening-cover__cue-text">ورود</span>
           <span class="opening-cover__cue-line" aria-hidden="true"></span>
         </button>
       </section>
