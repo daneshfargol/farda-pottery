@@ -363,7 +363,7 @@
           <div class="exhibition-lead__specs">
             <div>
               <span class="exhibition-spec__label">بدنه خاک</span>
-              <span class="exhibition-spec__val">${escapeHTML(piece.clayFa || 'استون‌ور شاموت‌دار')}</span>
+              <span class="exhibition-spec__val">${escapeHTML(piece.clayFa || 'گل سفید، گل رس و سنگ‌سر')}</span>
             </div>
             <div>
               <span class="exhibition-spec__label">پوسته لعاب</span>
@@ -682,7 +682,7 @@
             <span class="wabi-study__en">WABI-SABI · GLAZE & SURFACE STUDY</span>
             <h2 class="wabi-study__title">تأمل بر پوسته، لبه و ردّ آتش</h2>
             <p class="wabi-study__sub">
-              نگاهی نزدیک به بافت خاک‌های شاموت‌دار، لبه‌های دست‌ساز و کیمیای لعاب‌های معدنی در دمای ۱۲۴۰ درجه.
+              نگاهی نزدیک به بافت گل سفید، گل رس و سنگ‌سر، لبه‌های دست‌ساز و لعاب‌های پخته‌شده در دمای ۱۲۴۰ درجه.
             </p>
             <div class="wabi-swatches" aria-label="پالت رنگ آتلیه فردا">
               <span class="wabi-swatch" style="background:#F4ECE2;" title="خاک استخوانی"></span>
@@ -2072,9 +2072,9 @@
       `
     },
     care: {
-      title: 'آیین نگهداری از استون‌ور دست‌ساخته',
+      title: 'آیین نگهداری از سرامیک‌های دست‌ساخته',
       body: `
-        <p>اشیاء استون‌ور آتلیه فردا در دمای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و در برابر رطوبت و کاربری روزمره دوام بالایی دارند.</p>
+        <p>اشیاء گل سفید، گل رس و سنگ‌سر در آتلیه فردا در دمای ۱۲۲۰ تا ۱۲۴۰ درجه پخته شده‌اند و در برابر رطوبت و کاربری روزمره دوام بالایی دارند.</p>
         <p style="margin-top:12px;">• برای حفظ لطافت مات و بافت معدنی لعاب، شست‌وشوی دستی با آب ولرم و اسفنج نرم توصیه می‌شود.</p>
         <p style="margin-top:6px;">• از انتقال ناگهانی ظرف از سرمای یخچال به حرارت مستقیم (شوک حرارتی) پرهیز نمایید.</p>
       `
