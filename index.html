@@ -8,8 +8,8 @@
     name="description"
     content="آتلیه فردا (Farda Atelier) — پورتفولیو، آرشیو اشیاء سرامیکی دست‌ساخته، فصل‌های روایی و سفارش مستقیم."
   />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261222d" />
-  <link rel="stylesheet" href="styles/main.css?v=20261222d" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261222e" />
+  <link rel="stylesheet" href="styles/main.css?v=20261222e" />
 </head>
 <body>
   <!-- ====================================================================
@@ -278,11 +278,49 @@
     </button>
   </div>
 
+  <!-- Mobile App Bottom Floating Dock (Visible <= 640px) -->
+  <nav class="mobile-dock no-print" aria-label="ناوبری سریع موبایل">
+    <a href="#home" class="mobile-dock__item is-active" data-dock-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+      </svg>
+      <span>خانه</span>
+    </a>
+    <a href="#archive" class="mobile-dock__item" data-dock-nav="archive">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span>آثار</span>
+    </a>
+    <button type="button" class="mobile-dock__item" id="mobileDockWishBtn" aria-label="برگزیده‌ها">
+      <span class="mobile-dock__icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M12 20.4l-1.2-1.1C5.6 14.6 2.5 11.7 2.5 8.1 2.5 5.2 4.8 3 7.6 3c1.6 0 3.2.8 4.4 2.1C13.2 3.8 14.8 3 16.4 3c2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.1 6.5-8.3 11.2L12 20.4z"></path>
+        </svg>
+        <span class="mobile-dock__badge is-hidden" id="mobileWishBadge">۰</span>
+      </span>
+      <span>برگزیده</span>
+    </button>
+    <button type="button" class="mobile-dock__item" id="mobileDockCartBtn" aria-label="فهرست سفارش">
+      <span class="mobile-dock__icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span class="mobile-dock__badge is-hidden" id="mobileCartBadge">۰</span>
+      </span>
+      <span>سفارش</span>
+    </button>
+  </nav>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261222d"></script>
-  <script src="js/app.js?v=20261222d"></script>
+  <script src="data/catalog.js?v=20261222e"></script>
+  <script src="js/app.js?v=20261222e"></script>
 </body>
 </html>
