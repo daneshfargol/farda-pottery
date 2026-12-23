@@ -284,7 +284,6 @@ body.is-cover-active .site-header {
 }
 
 .site-header.is-over-hero .brand-box {
-  border-color: rgba(104, 29, 41, 0.34);
   color: var(--glaze-burgundy);
 }
 
@@ -321,39 +320,132 @@ body.is-cover-active .site-header {
   gap: 9px;
 }
 
-/* Sharp Framed Atelier Wordmark */
+/* Bespoke Borderless Sculptural Atelier Signature */
 .brand-box {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 6px 20px 5px;
-  border: 1px solid rgba(104, 29, 41, 0.34);
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border: none;
   color: var(--glaze-burgundy);
   background-color: transparent;
-  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease, color var(--t-fast) ease;
+  transition: color var(--t-base) var(--ease-gallery), transform 180ms var(--ease-gallery);
 }
 
 .brand-box:hover,
 .site-header.is-over-hero .brand-box:hover {
-  background-color: var(--glaze-burgundy);
-  border-color: var(--glaze-burgundy);
-  color: #ffffff;
+  background-color: transparent;
+  color: var(--glaze-burgundy-dark);
 }
 
-.brand-box__wordmark {
-  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
+.brand-box:active {
+  transform: scale(0.975);
+}
+
+.brand-box__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1;
+}
+
+.brand-box__prefix {
+  font-family: var(--font-editorial);
   font-weight: 400;
-  font-size: clamp(1.12rem, 1.5vw, 1.36rem);
-  letter-spacing: 0.14em;
-  line-height: 1.05;
-  direction: ltr;
-  white-space: nowrap;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 0.96rem;
+  color: rgba(104, 29, 41, 0.72);
+  letter-spacing: 0.01em;
+  transition: color var(--t-base) var(--ease-gallery);
 }
 
-.brand-box__wordmark--footer {
-  font-size: 1.08rem;
+.brand-box:hover .brand-box__prefix {
+  color: var(--glaze-burgundy);
+}
+
+.brand-box__vessel {
+  width: 15px;
+  height: 19px;
+  stroke-width: 3.1;
+  color: var(--glaze-burgundy);
+  opacity: 0.85;
+  flex-shrink: 0;
+  transform: translateY(-1px);
+  transition: transform 360ms var(--ease-gallery), opacity 300ms ease;
+}
+
+.brand-box:hover .brand-box__vessel {
+  transform: translateY(-2.5px);
+  opacity: 1;
+}
+
+.brand-box__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.24rem;
+  color: currentColor;
+  letter-spacing: -0.01em;
+}
+
+.brand-box__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1;
+}
+
+.brand-box__line {
+  width: 16px;
+  height: 1px;
+  background-color: rgba(104, 29, 41, 0.28);
+  transition: width 420ms var(--ease-gallery), background-color 320ms ease;
+}
+
+.brand-box:hover .brand-box__line {
+  width: 28px;
+  background-color: rgba(104, 29, 41, 0.56);
+}
+
+.brand-box__latin {
+  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
+  font-weight: 500;
+  font-size: 0.55rem;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: rgba(104, 29, 41, 0.58);
+  direction: ltr;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 320ms ease;
+}
+
+.brand-box:hover .brand-box__latin {
+  color: var(--glaze-burgundy);
+}
+
+.brand-box--footer {
+  align-items: flex-start;
+  padding: 0;
+  gap: 6px;
+}
+
+.brand-box--footer .brand-box__prefix {
+  font-size: 1.04rem;
+}
+
+.brand-box--footer .brand-box__vessel {
+  width: 17px;
+  height: 21px;
+}
+
+.brand-box--footer .brand-box__name {
+  font-size: 1.34rem;
+}
+
+.brand-box--footer .brand-box__sub {
+  align-self: stretch;
+  justify-content: center;
 }
 
 .brand-box__fa {
@@ -3338,7 +3430,8 @@ body.is-cover-active {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.2fr 0.9fr 0.9fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 44px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--border-footer);
@@ -4380,14 +4473,31 @@ body.is-hero-top .floating-concierge {
   }
   .site-header.is-over-hero .brand-box,
   .site-header .brand-box {
-    border-color: rgba(104, 29, 41, 0.34);
+    border: none;
     color: var(--glaze-burgundy);
-    border-radius: 0;
-    padding: 4px 12px;
+    padding: 2px 4px;
+    gap: 2px;
   }
-  .brand-box__wordmark {
-    font-size: 1.02rem;
-    letter-spacing: 0.12em;
+  .brand-box__lockup {
+    gap: 7px;
+  }
+  .brand-box__prefix {
+    font-size: 0.84rem;
+  }
+  .brand-box__vessel {
+    width: 13px;
+    height: 16px;
+  }
+  .brand-box__name {
+    font-size: 1.08rem;
+  }
+  .brand-box__line {
+    width: 11px;
+  }
+  .brand-box__latin {
+    font-size: 0.48rem;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
   }
   .icon-action__text {
     display: none;

@@ -2381,15 +2381,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('newsletterEmail');
-      if (email.value.trim()) {
-        showToast('نشانی شما در گاه‌نامه‌ی گشایش کوره ثبت شد.');
-        email.value = '';
-      }
-    });
-
     const popover = document.getElementById('conciergePopover');
     document.getElementById('conciergeToggle').addEventListener('click', () => {
       popover.classList.toggle('is-open');
