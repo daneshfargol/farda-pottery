@@ -6,8 +6,8 @@
 
 window.FARDA_DATA = {
   brand: {
-    nameEn: 'farda atelier',
-    atelierEn: 'farda atelier',
+    nameEn: 'Farda Atelier',
+    atelierEn: 'Farda Atelier',
     nameFa: 'آتلیه فردا',
     subtitleFa: 'آتلیه سرامیک و اشیاء حجمی معاصر',
     cityFa: 'تهران، ایران',
@@ -18,8 +18,8 @@ window.FARDA_DATA = {
     manifestoFa:
       'خاک، حافظه‌ی فشرده‌ی زمین است. در آتلیه فردا، هر شیء در تقاطع سکوت دست و داغِ ۱۲۴۰ درجه‌ی کوره شکل می‌گیرد؛ نه برای پُر کردن فضا، که برای ساختن مکثی ماندگار در آن.',
     hero: {
-      eyebrowEn: 'tehran — ceramic objects',
-      titleEn: 'farda atelier',
+      eyebrowEn: 'Tehran — Ceramic Objects',
+      titleEn: 'Farda Atelier',
       titleFa: 'حجم‌های خاموش؛ مابین خاک، سایه و آتش',
       leadFa:
         'اشیاء دست‌ساخته‌ای در مرز میان کارکرد و تندیس؛ هر قطعه با ردّ انگشت، دمای کوره و شناسنامه‌ی یگانه‌ی خود متولد می‌شود.',
@@ -28,7 +28,7 @@ window.FARDA_DATA = {
     },
     atelier: {
       image: 'assets/images/atelier-hands.jpg',
-      eyebrowEn: 'atelier statement — farda',
+      eyebrowEn: 'Atelier Statement — Farda',
       titleFa: 'آتلیه فردا؛ زیستن در مکثِ ماده',
       quoteFa:
         '«زیبایی در تقارن سردِ ماشین نیست؛ در همان لرزش بی‌تکرار دست بر لبه‌ی ظرف و داغِ خاموش آتش بر پوسته‌ی لعاب است.»',
@@ -37,19 +37,19 @@ window.FARDA_DATA = {
         'هر مجموعه همچون یک فصل مستقل است؛ حاصل ماه‌ها پژوهش بر کیمیای لعاب‌های معدنی، خاکستر و اخرا و ثبت دقیق رفتار آتش در کوره. هیچ دو قطعه‌ای عینِ هم نیستند، چرا که کوره همواره آخرین امضا را پای شیء می‌گذارد.'
       ],
       steps: [
-        { num: '۰۱', titleEn: 'clay architecture', titleFa: 'کالبد خاک', descFa: 'گزینش و ورز گل سفید، گل رس و سنگ‌سر با بافت اصیل و جرم متراکم' },
-        { num: '۰۲', titleEn: 'tactile forming', titleFa: 'مکثِ دست', descFa: 'چرخ‌کاری و تراش آهسته با حفظ ردّ انگشتان، انحناهای آزاد و لبه‌های زنده' },
-        { num: '۰۳', titleEn: 'mineral alchemy', titleFa: 'کیمیای لعاب', descFa: 'آزمون لعاب‌های مات، نیمه‌مات و پوشش‌های معدنی ایمن خوراکی' },
-        { num: '۰۴', titleEn: '1240°c firing', titleFa: 'امضای آتش', descFa: 'پخت دو مرحله‌ای در دمای بالا برای ماندگاری، نفوذناپذیری و بافت بی‌تکرار' }
+        { num: '۰۱', titleEn: 'Clay Architecture', titleFa: 'کالبد خاک', descFa: 'گزینش و ورز گل سفید، گل رس و سنگ‌سر با بافت اصیل و جرم متراکم' },
+        { num: '۰۲', titleEn: 'Tactile Forming', titleFa: 'مکثِ دست', descFa: 'چرخ‌کاری و تراش آهسته با حفظ ردّ انگشتان، انحناهای آزاد و لبه‌های زنده' },
+        { num: '۰۳', titleEn: 'Mineral Alchemy', titleFa: 'کیمیای لعاب', descFa: 'آزمون لعاب‌های مات، نیمه‌مات و پوشش‌های معدنی ایمن خوراکی' },
+        { num: '۰۴', titleEn: '1240°C Firing', titleFa: 'امضای آتش', descFa: 'پخت دو مرحله‌ای در دمای بالا برای ماندگاری، نفوذناپذیری و بافت بی‌تکرار' }
       ]
     }
   },
 
   categories: [
-    { id: 'vases', titleFa: 'گلدان‌ها و حجم‌ها', titleEn: 'vessels & monoliths', cover: 'assets/images/col-earth-basalt.jpg', countNote: 'تندیس‌وار و تک‌نسخه' },
-    { id: 'bowls', titleFa: 'کاسه‌ها و پایه‌دارها', titleEn: 'footed & bowls', cover: 'assets/images/col-ash-pedestal.jpg', countNote: 'توازن جرم و فضا' },
-    { id: 'mugs', titleFa: 'آیین نوشیدن', titleEn: 'tea & coffee ritual', cover: 'assets/images/col-morning-mugs.jpg', countNote: 'مناسبتِ مکث روزمره' },
-    { id: 'tableware', titleFa: 'سفره و سرو', titleEn: 'table architecture', cover: 'assets/images/col-table-platter.jpg', countNote: 'لعاب معدنی خوراکی' }
+    { id: 'vases', titleFa: 'گلدان‌ها و حجم‌ها', titleEn: 'Vessels & Monoliths', cover: 'assets/images/col-earth-basalt.jpg', countNote: 'تندیس‌وار و تک‌نسخه' },
+    { id: 'bowls', titleFa: 'کاسه‌ها و پایه‌دارها', titleEn: 'Footed & Bowls', cover: 'assets/images/col-ash-pedestal.jpg', countNote: 'توازن جرم و فضا' },
+    { id: 'mugs', titleFa: 'آیین نوشیدن', titleEn: 'Tea & Coffee Ritual', cover: 'assets/images/col-morning-mugs.jpg', countNote: 'مناسبتِ مکث روزمره' },
+    { id: 'tableware', titleFa: 'سفره و سرو', titleEn: 'Table Architecture', cover: 'assets/images/col-table-platter.jpg', countNote: 'لعاب معدنی خوراکی' }
   ],
 
   shippingMethods: [
@@ -87,7 +87,7 @@ window.FARDA_DATA = {
       number: '01',
       numberFa: '۰۱',
       titleFa: 'خاکستر و سنگ',
-      titleEn: 'ash & monolith',
+      titleEn: 'Ash & Monolith',
       subtitleFa: 'فرم‌های معماری و پایه‌دار با بافت سنگ‌آهک و خاکستر کوره',
       storyFa:
         'تأملی بر سکوت صخره‌های خاکستری در گرگ‌ومیش سپیده‌دم و ته‌نشینیِ خاکستر در کوره. این فصل بر تقابلِ جرم و تعلیق استوار است؛ کاسه‌ها و حجم‌هایی که بر پایه‌های استوانه‌ای قاطع ایستاده‌اند تا همچون مجسمه‌های معماری در فضا تنفس کنند.',
@@ -109,7 +109,7 @@ window.FARDA_DATA = {
       number: '02',
       numberFa: '۰۲',
       titleFa: 'سحرِ خاکی',
-      titleEn: 'still morning',
+      titleEn: 'Still Morning',
       subtitleFa: 'ماگ‌ها، فنجان‌ها و اشیاء آیین چای و قهوه‌ی بامداد',
       storyFa:
         'برای سکوت پنج‌دقیقه‌ای پیش از هیاهوی شهر؛ لحظه‌ای که گرمای نوشیدنی از پسِ لعاب شیریِ نیمه‌مات به کف دست می‌نشیند. لبه‌های برهنه‌ی این فصل، رنگ برشته‌ی خاک خام را عریان نگه داشته‌اند تا تماس لب با اصالت گل گسسته نشود.',
@@ -131,7 +131,7 @@ window.FARDA_DATA = {
       number: '03',
       numberFa: '۰۳',
       titleFa: 'حافظه خاک',
-      titleEn: 'earth memory',
+      titleEn: 'Earth Memory',
       subtitleFa: 'گلدان‌های حجمی، اکسیدهای سوخته و پیوندِ خاک و گیاه',
       storyFa:
         '«خاک، حافظه‌ی فشرده‌ی زمین است.» در این فصل، فرم‌ها از هندسه‌ی منضبط فاصله می‌گیرند و با شکل‌دهی آزاد با دست (Hand-built) جان می‌یابند. همنشینی اکسیدهای قهوه‌ای سوخته، اخرای خام و گل استخوانی، هر گلدان را به حضوری تندیس‌وار بدل می‌کند.',
@@ -153,7 +153,7 @@ window.FARDA_DATA = {
       number: '04',
       numberFa: '۰۴',
       titleFa: 'سفره خاموش',
-      titleEn: 'quiet table',
+      titleEn: 'Quiet Table',
       subtitleFa: 'کاسه‌های تودرتو، دیس‌های ارگانیک و معماری میز معاصر',
       storyFa:
         'اشیایی برای کُند کردنِ زمان بر سر میز و شریک شدن خوراک در فضایی پیراسته. خطوط آرام، عمق‌های سنجیده و طیف رنگ‌های ماسه‌ای، برشته و ذغالی، پس‌زمینه‌ای خاموش برای رنگ طبیعی خوراک و میوه می‌سازند.',
@@ -179,7 +179,7 @@ window.FARDA_DATA = {
       sku: 'FP-01',
       collectionSlug: 'ash-and-monolith',
       titleFa: 'کاسه پایه‌دار مونولیت',
-      titleEn: 'monolith footed bowl',
+      titleEn: 'Monolith Footed Bowl',
       category: 'bowls',
       categoryLabelFa: 'کاسه‌ها و پایه‌دارها',
       price: 5400000,
@@ -213,7 +213,7 @@ window.FARDA_DATA = {
       sku: 'FP-02',
       collectionSlug: 'ash-and-monolith',
       titleFa: 'گلدان تندیس‌وار خاکستر',
-      titleEn: 'ash monolith vessel',
+      titleEn: 'Ash Monolith Vessel',
       category: 'vases',
       categoryLabelFa: 'گلدان‌ها و حجم‌ها',
       price: 6800000,
@@ -247,7 +247,7 @@ window.FARDA_DATA = {
       sku: 'FP-03',
       collectionSlug: 'ash-and-monolith',
       titleFa: 'سه‌گانه‌ی معماری مونولیت',
-      titleEn: 'monolith architectural trio',
+      titleEn: 'Monolith Architectural Trio',
       category: 'bowls',
       categoryLabelFa: 'کاسه‌ها و پایه‌دارها',
       price: 14900000,
@@ -283,7 +283,7 @@ window.FARDA_DATA = {
       sku: 'FP-04',
       collectionSlug: 'still-morning',
       titleFa: 'جفت ماگ دست‌ساخته‌ی سحر',
-      titleEn: 'still morning mug pair',
+      titleEn: 'Still Morning Mug Pair',
       category: 'mugs',
       categoryLabelFa: 'آیین نوشیدن',
       price: 2650000,
@@ -317,7 +317,7 @@ window.FARDA_DATA = {
       sku: 'FP-05',
       collectionSlug: 'still-morning',
       titleFa: 'ست فنجان اسپرسو و نعلبکی خام',
-      titleEn: 'raw rim espresso set',
+      titleEn: 'Raw Rim Espresso Set',
       category: 'mugs',
       categoryLabelFa: 'آیین نوشیدن',
       price: 2950000,
@@ -351,7 +351,7 @@ window.FARDA_DATA = {
       sku: 'FP-06',
       collectionSlug: 'still-morning',
       titleFa: 'قوری و پیاله‌ی آیین چای',
-      titleEn: 'ritual stoneware teapot',
+      titleEn: 'Ritual Stoneware Teapot',
       category: 'mugs',
       categoryLabelFa: 'آیین نوشیدن',
       price: 5900000,
@@ -387,7 +387,7 @@ window.FARDA_DATA = {
       sku: 'FP-07',
       collectionSlug: 'earth-memory',
       titleFa: 'حجم و گلدان سنگ و بازالت',
-      titleEn: 'basalt & stone sculptural vessel',
+      titleEn: 'Basalt & Stone Sculptural Vessel',
       category: 'vases',
       categoryLabelFa: 'گلدان‌ها و حجم‌ها',
       price: 8200000,
@@ -421,7 +421,7 @@ window.FARDA_DATA = {
       sku: 'FP-08',
       collectionSlug: 'earth-memory',
       titleFa: 'آمفورای دوگوشه‌ی گلِ اخرا',
-      titleEn: 'ochre amphora vase',
+      titleEn: 'Ochre Amphora Vase',
       category: 'vases',
       categoryLabelFa: 'گلدان‌ها و حجم‌ها',
       price: 6100000,
@@ -455,7 +455,7 @@ window.FARDA_DATA = {
       sku: 'FP-09',
       collectionSlug: 'earth-memory',
       titleFa: 'گلدان پینچِ ارگانیک شاخه',
-      titleEn: 'organic pinched branch vase',
+      titleEn: 'Organic Pinched Branch Vase',
       category: 'vases',
       categoryLabelFa: 'گلدان‌ها و حجم‌ها',
       price: 4750000,
@@ -491,7 +491,7 @@ window.FARDA_DATA = {
       sku: 'FP-10',
       collectionSlug: 'quiet-table',
       titleFa: 'سه‌گانه‌ی کاسه‌های تودرتوِ خاک',
-      titleEn: 'nested earth bowls (set of 3)',
+      titleEn: 'Nested Earth Bowls (Set of 3)',
       category: 'bowls',
       categoryLabelFa: 'کاسه‌ها و پایه‌دارها',
       price: 4900000,
@@ -525,7 +525,7 @@ window.FARDA_DATA = {
       sku: 'FP-11',
       collectionSlug: 'quiet-table',
       titleFa: 'دیس بیضی ارگانیک ماسه‌ای',
-      titleEn: 'organic sand oval platter',
+      titleEn: 'Organic Sand Oval Platter',
       category: 'tableware',
       categoryLabelFa: 'سفره و سرو',
       price: 3850000,
@@ -559,7 +559,7 @@ window.FARDA_DATA = {
       sku: 'FP-12',
       collectionSlug: 'quiet-table',
       titleFa: 'دوگانه‌ی سرو ذغالی مات',
-      titleEn: 'charcoal matte serving duo',
+      titleEn: 'Charcoal Matte Serving Duo',
       category: 'tableware',
       categoryLabelFa: 'سفره و سرو',
       price: 4300000,
