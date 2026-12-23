@@ -446,39 +446,21 @@
   /* --- 1. HOME VIEW --- */
   const HERO_IDENTITY_SLIDES = [
     {
-      id: 'earth',
+      id: 'craft',
       theme: 'light',
-      ink: 'dark',
+      ink: 'light',
       headerDark: false,
+      image: 'assets/images/atelier-hands.jpg',
+      alt: 'دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا',
+      focus: 'center 46%',
       kicker: 'آتلیه فردا · تهران',
       title: 'خاکِ بی‌قالب',
       ctaLabel: 'داستان آتلیه',
       href: '#story'
-    },
-    {
-      id: 'kiln',
-      theme: 'dark',
-      ink: 'light',
-      headerDark: true,
-      kicker: 'آتش و سکوت',
-      title: '۱۲۴۰ درجه',
-      ctaLabel: 'شناخت خاک و کوره',
-      href: '#story'
-    },
-    {
-      id: 'edition',
-      theme: 'light',
-      ink: 'dark',
-      headerDark: false,
-      kicker: 'تک‌نسخه',
-      title: 'یک‌بار برای همیشه',
-      ctaLabel: 'مرور کالکشن‌ها',
-      href: '#collections'
     }
   ];
 
   let heroBannerTimer = null;
-  let heroCanvasRAF = null;
   let activeHeroSlideIndex = 0;
 
   function renderHome() {
@@ -529,39 +511,31 @@
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Retina-Sharp Conceptual Kinetic Installation (Zero Product Photos) -->
+        <!-- HERO: Full-Bleed Atmospheric Craft Stage (Zero 2D Shapes, Zero Product Photos) -->
         <section class="hero hero--identity" id="heroBanner" aria-label="هویت آتلیه فردا">
-          <canvas class="hero__canvas" id="heroArtCanvas" aria-hidden="true"></canvas>
           <div class="hero__slides" id="heroSlides">
             ${HERO_IDENTITY_SLIDES.map(
               (slide, idx) => `
               <a
                 href="${escapeHTML(slide.href)}"
-                class="hero__slide hero__slide--ink-${slide.ink} ${idx === 0 ? 'is-active' : ''}"
+                class="hero__slide hero__slide--${slide.theme} hero__slide--ink-${slide.ink} ${idx === 0 ? 'is-active' : ''}"
                 data-slide-idx="${idx}"
                 aria-hidden="${idx === 0 ? 'false' : 'true'}"
                 aria-label="${escapeHTML(slide.title)} — ${escapeHTML(slide.ctaLabel)}"
               >
+                <img
+                  src="${escapeHTML(slide.image)}"
+                  alt="${escapeHTML(slide.alt)}"
+                  class="hero__slide-bg"
+                  style="object-position:${slide.focus};"
+                />
+                <div class="hero__slide-scrim" aria-hidden="true"></div>
                 <div class="hero__slide-caption">
                   ${slide.kicker ? `<span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>` : ''}
                   <h2 class="hero__slide-title">${escapeHTML(slide.title)}</h2>
                   <span class="hero__slide-cta">${escapeHTML(slide.ctaLabel)}</span>
                 </div>
               </a>
-            `
-            ).join('')}
-          </div>
-
-          <div class="hero__dots-pill" role="group" aria-label="اسلایدهای هویت برند">
-            ${HERO_IDENTITY_SLIDES.map(
-              (slide, idx) => `
-              <button
-                type="button"
-                class="hero__dot ${idx === 0 ? 'is-active' : ''}"
-                data-hero-dot="${idx}"
-                aria-label="اسلاید ${toFaDigits(idx + 1)} از ${toFaDigits(HERO_IDENTITY_SLIDES.length)}"
-                aria-current="${idx === 0 ? 'true' : 'false'}"
-              ></button>
             `
             ).join('')}
           </div>
@@ -1930,261 +1904,8 @@
       clearInterval(heroBannerTimer);
       heroBannerTimer = null;
     }
-    if (heroCanvasRAF) {
-      cancelAnimationFrame(heroCanvasRAF);
-      heroCanvasRAF = null;
-    }
-
-    const banner = document.getElementById('heroBanner');
-    const canvas = document.getElementById('heroArtCanvas');
-    if (!banner) return;
-
-    const slideEls = Array.from(banner.querySelectorAll('.hero__slide'));
-    const dotEls = Array.from(banner.querySelectorAll('[data-hero-dot]'));
-    if (slideEls.length === 0) return;
-
     activeHeroSlideIndex = 0;
     updateHeaderState();
-
-    // Retina-sharp Procedural Conceptual Clay & Translucent Glass Installation
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-      let pointerX = 0;
-      let pointerY = 0;
-      let smoothPX = 0;
-      let smoothPY = 0;
-      let mixSlide = 0;
-
-      const resizeCanvas = () => {
-        const rect = banner.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = Math.max(1, Math.floor(rect.width));
-        height = Math.max(1, Math.floor(rect.height));
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      banner.addEventListener('pointermove', (e) => {
-        const r = banner.getBoundingClientRect();
-        pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      });
-
-      const drawVolumetricMonolith = (cx, cy, w, h, topColor, midColor, botColor, rimColor, skewX = 0) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.transform(1, 0, skewX, 1, 0, 0);
-        const r = Math.min(w, h) * 0.08;
-        const x = -w / 2;
-        const y = -h / 2;
-
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-
-        const g = ctx.createLinearGradient(x, y, x + w, y + h);
-        g.addColorStop(0, topColor);
-        g.addColorStop(0.5, midColor);
-        g.addColorStop(1, botColor);
-        ctx.fillStyle = g;
-        ctx.fill();
-
-        // Top-edge studio light refraction
-        ctx.strokeStyle = rimColor;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        // Subtle top bevel sheen
-        ctx.beginPath();
-        ctx.moveTo(x + r, y + 1.5);
-        ctx.lineTo(x + w - r, y + 1.5);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.restore();
-      };
-
-      const renderFrame = (now) => {
-        if (!document.body.contains(canvas)) return;
-        const rect = banner.getBoundingClientRect();
-        if (rect.bottom > -40) {
-          const t = now * 0.001;
-          smoothPX += (pointerX - smoothPX) * 0.05;
-          smoothPY += (pointerY - smoothPY) * 0.05;
-          mixSlide += (activeHeroSlideIndex - mixSlide) * 0.06;
-
-          const isDarkMode = Math.round(mixSlide) === 1;
-          const isThird = Math.round(mixSlide) === 2;
-
-          // 1. Seamless Cyclorama / Kiln Backdrop
-          const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-          if (isDarkMode) {
-            bgGrad.addColorStop(0, '#1e080d');
-            bgGrad.addColorStop(0.55, '#340e16');
-            bgGrad.addColorStop(1, '#160508');
-          } else {
-            bgGrad.addColorStop(0, '#f5f3ef');
-            bgGrad.addColorStop(0.62, '#ece7df');
-            bgGrad.addColorStop(1, '#e1d9cd');
-          }
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, width, height);
-
-          // 2. Architectural Stacked Mineral & Translucent Glass Monoliths
-          const minDim = Math.min(width, height);
-          const cx = width * 0.5 + smoothPX * 14;
-          const baseY = height * (width < 640 ? 0.52 : 0.48) + smoothPY * 10;
-
-          if (isDarkMode) {
-            const glow = ctx.createRadialGradient(cx, baseY, minDim * 0.03, cx, baseY, minDim * 0.56);
-            glow.addColorStop(0, 'rgba(182, 62, 74, 0.46)');
-            glow.addColorStop(0.55, 'rgba(104, 29, 41, 0.24)');
-            glow.addColorStop(1, 'rgba(22, 5, 8, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, width, height);
-
-            const bw = minDim * 0.25;
-            const bh = minDim * 0.088;
-            drawVolumetricMonolith(cx + Math.sin(t * 0.4) * 6, baseY + bh * 1.15, bw * 1.15, bh, 'rgba(92, 24, 34, 0.92)', 'rgba(58, 14, 20, 0.96)', 'rgba(34, 8, 12, 0.98)', 'rgba(223, 197, 174, 0.26)');
-            drawVolumetricMonolith(cx - Math.cos(t * 0.35) * 7, baseY + bh * 0.1, bw * 0.96, bh, 'rgba(164, 58, 70, 0.85)', 'rgba(112, 30, 42, 0.92)', 'rgba(72, 18, 26, 0.95)', 'rgba(243, 230, 189, 0.35)');
-            drawVolumetricMonolith(cx + Math.sin(t * 0.5 + 1) * 5, baseY - bh * 0.95, bw * 0.82, bh * 0.92, 'rgba(223, 197, 174, 0.42)', 'rgba(186, 152, 126, 0.36)', 'rgba(142, 108, 86, 0.42)', 'rgba(255, 248, 236, 0.48)');
-          } else {
-            // Soft cast floor shadow
-            const shadow = ctx.createRadialGradient(cx, baseY + minDim * 0.2, minDim * 0.02, cx, baseY + minDim * 0.2, minDim * 0.38);
-            shadow.addColorStop(0, 'rgba(42, 22, 18, 0.18)');
-            shadow.addColorStop(1, 'rgba(42, 22, 18, 0)');
-            ctx.fillStyle = shadow;
-            ctx.fillRect(0, 0, width, height);
-
-            const bw = minDim * 0.27;
-            const bh = minDim * 0.092;
-            const shift = isThird ? 1 : -1;
-
-            // Bottom: Raw sandstone-clay plinth
-            drawVolumetricMonolith(
-              cx + shift * Math.sin(t * 0.38) * 6,
-              baseY + bh * 1.15,
-              bw * 1.16,
-              bh,
-              'rgba(218, 206, 190, 0.95)',
-              'rgba(198, 182, 162, 0.95)',
-              'rgba(174, 156, 134, 0.96)',
-              'rgba(110, 82, 70, 0.22)'
-            );
-            // Middle: Translucent deep burgundy mineral glass block
-            drawVolumetricMonolith(
-              cx - shift * Math.cos(t * 0.32) * 8,
-              baseY + bh * 0.1,
-              bw * 0.98,
-              bh * 0.98,
-              'rgba(138, 42, 56, 0.86)',
-              'rgba(104, 29, 41, 0.92)',
-              'rgba(72, 17, 26, 0.96)',
-              'rgba(255, 255, 255, 0.28)'
-            );
-            // Top: Frosted alabaster / white-clay block
-            drawVolumetricMonolith(
-              cx + shift * Math.sin(t * 0.45 + 1.2) * 5,
-              baseY - bh * 0.92,
-              bw * 0.78,
-              bh * 0.88,
-              'rgba(252, 249, 244, 0.88)',
-              'rgba(234, 226, 215, 0.85)',
-              'rgba(214, 202, 188, 0.9)',
-              'rgba(104, 29, 41, 0.18)'
-            );
-          }
-        }
-        heroCanvasRAF = requestAnimationFrame(renderFrame);
-      };
-
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) {
-        renderFrame(0);
-      } else {
-        heroCanvasRAF = requestAnimationFrame(renderFrame);
-      }
-    }
-
-    const goTo = (index) => {
-      activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
-      slideEls.forEach((el, i) => {
-        const active = i === activeHeroSlideIndex;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
-      dotEls.forEach((dot, i) => {
-        const active = i === activeHeroSlideIndex;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-      updateHeaderState();
-    };
-
-    const startSlideTimer = () => {
-      if (heroBannerTimer) clearInterval(heroBannerTimer);
-      heroBannerTimer = setInterval(() => {
-        goTo(activeHeroSlideIndex + 1);
-      }, 5400);
-    };
-
-    const stopSlideTimer = () => {
-      if (heroBannerTimer) {
-        clearInterval(heroBannerTimer);
-        heroBannerTimer = null;
-      }
-    };
-
-    dotEls.forEach((dot) => {
-      dot.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const target = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
-        goTo(target);
-        startSlideTimer();
-      });
-    });
-
-    banner.addEventListener('mouseenter', stopSlideTimer);
-    banner.addEventListener('mouseleave', startSlideTimer);
-
-    let touchStartX = 0;
-    banner.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
-      },
-      { passive: true }
-    );
-    banner.addEventListener(
-      'touchend',
-      (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const dx = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(dx) > 48) {
-          goTo(dx < 0 ? activeHeroSlideIndex + 1 : activeHeroSlideIndex - 1);
-          startSlideTimer();
-        }
-      },
-      { passive: true }
-    );
-
-    startSlideTimer();
   }
 
   function bindViewEvents() {
