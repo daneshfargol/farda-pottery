@@ -446,42 +446,46 @@
   /* --- 1. HOME VIEW --- */
   const HERO_IDENTITY_SLIDES = [
     {
-      image: 'assets/images/atelier-hands.jpg',
-      alt: 'دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا',
-      focus: 'center 46%',
+      id: 'reel',
       theme: 'light',
-      kicker: 'دست و چرخ',
-      title: 'خاکِ خام، در تسخیر دست',
-      subtitle: 'آتلیهٔ حجم‌های بی‌قالب در تهران · گل سفید، گل رس و سنگ‌سر',
+      kicker: '',
+      title: 'خاکِ بی‌قالب',
       ctaLabel: 'داستان آتلیه',
-      href: '#story'
+      href: '#story',
+      cuts: [
+        { image: 'assets/images/hero-reel-ash.jpg', alt: 'تندیس خاکی دست‌ساز بر پایهٔ سنگ — آتلیه فردا', focus: 'center 48%', ink: 'dark', headerDark: false },
+        { image: 'assets/images/hero-reel-ash-macro.jpg', alt: 'بافت ماکروی خاکستر و سنگ‌سر — آتلیه فردا', focus: 'center center', ink: 'light', headerDark: true },
+        { image: 'assets/images/hero-reel-basalt-macro.jpg', alt: 'تعادل سنگ خام و سرامیک سوخته — آتلیه فردا', focus: 'center 46%', ink: 'light', headerDark: false }
+      ]
     },
     {
-      image: 'assets/images/col-earth-basalt.jpg',
-      alt: 'حجم سنگی و خاک بومی در نور آتلیه فردا',
-      focus: 'center 54%',
-      theme: 'light',
-      kicker: 'آتش و کیمیا',
-      title: 'هر حجم، فقط یک‌بار زاده می‌شود',
-      subtitle: 'لعاب‌های معدنی دست‌ساز در پخت ۱۲۴۰ درجه',
-      ctaLabel: 'شناخت خاک و کوره',
-      href: '#story'
-    },
-    {
-      image: 'assets/images/hero-monolith.jpg',
-      alt: 'حجم‌های خاموش آتلیه فردا در سایه‌روشن کوره',
-      focus: 'center 62%',
+      id: 'kiln',
       theme: 'dark',
-      kicker: 'آتلیه فردا',
-      title: 'سکوتِ شکل‌گرفته در آتش',
-      subtitle: 'برای فضاهایی که اصالت را به شلوغی ترجیح می‌دهند',
+      kicker: 'آتش و سکوت',
+      title: '۱۲۴۰ درجه',
+      ctaLabel: 'شناخت خاک و کوره',
+      href: '#story',
+      cuts: [
+        { image: 'assets/images/hero-monolith.jpg', alt: 'حجم‌های خاموش آتلیه فردا در سایه‌روشن کوره', focus: 'center 60%', ink: 'light', headerDark: true }
+      ]
+    },
+    {
+      id: 'edition',
+      theme: 'light',
+      kicker: 'تهران · تک‌نسخه',
+      title: 'یک‌بار برای همیشه',
       ctaLabel: 'مرور کالکشن‌ها',
-      href: '#collections'
+      href: '#collections',
+      cuts: [
+        { image: 'assets/images/hero-reel-branch.jpg', alt: 'فرم ارگانیک دست‌ساز از گل سفید — آتلیه فردا', focus: 'center 52%', ink: 'dark', headerDark: false }
+      ]
     }
   ];
 
   let heroBannerTimer = null;
+  let heroReelCutTimer = null;
   let activeHeroSlideIndex = 0;
+  let activeHeroCutIndex = 0;
 
   function renderHome() {
     const homeCollectionsHTML = DATA.collections
@@ -531,35 +535,43 @@
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Full-Bleed Atmospheric Brand Identity Canvas (Aastin-Inspired) -->
+        <!-- HERO: Avant-Garde Zero-Scrim Living Art-Film Stage -->
         <section class="hero hero--identity" id="heroBanner" aria-label="هویت آتلیه فردا">
           <div class="hero__slides" id="heroSlides">
-            ${HERO_IDENTITY_SLIDES.map(
-              (slide, idx) => `
+            ${HERO_IDENTITY_SLIDES.map((slide, idx) => {
+              const firstCut = slide.cuts[0];
+              return `
               <a
                 href="${escapeHTML(slide.href)}"
-                class="hero__slide hero__slide--${slide.theme} ${idx === 0 ? 'is-active' : ''}"
+                class="hero__slide hero__slide--ink-${firstCut.ink} ${idx === 0 ? 'is-active' : ''}"
                 data-slide-idx="${idx}"
-                data-slide-theme="${slide.theme}"
+                data-ink="${firstCut.ink}"
                 aria-hidden="${idx === 0 ? 'false' : 'true'}"
                 aria-label="${escapeHTML(slide.title)} — ${escapeHTML(slide.ctaLabel)}"
               >
-                <img
-                  src="${escapeHTML(slide.image)}"
-                  alt="${escapeHTML(slide.alt)}"
-                  class="hero__slide-bg"
-                  style="object-position:${slide.focus};"
-                />
-                <div class="hero__slide-scrim" aria-hidden="true"></div>
+                <div class="hero__cuts">
+                  ${slide.cuts
+                    .map(
+                      (cut, cutIdx) => `
+                    <img
+                      src="${escapeHTML(cut.image)}"
+                      alt="${escapeHTML(cut.alt)}"
+                      class="hero__cut-img ${cutIdx === 0 ? 'is-cut-active' : ''}"
+                      data-cut-idx="${cutIdx}"
+                      style="object-position:${cut.focus};"
+                    />
+                  `
+                    )
+                    .join('')}
+                </div>
                 <div class="hero__slide-caption">
-                  <span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>
+                  ${slide.kicker ? `<span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>` : ''}
                   <h2 class="hero__slide-title">${escapeHTML(slide.title)}</h2>
-                  <p class="hero__slide-sub">${escapeHTML(slide.subtitle)}</p>
                   <span class="hero__slide-cta">${escapeHTML(slide.ctaLabel)}</span>
                 </div>
               </a>
-            `
-            ).join('')}
+            `;
+            }).join('')}
           </div>
 
           <div class="hero__dots-pill" role="group" aria-label="اسلایدهای هویت برند">
@@ -1787,10 +1799,12 @@
     const heroBoundary = heroEl ? Math.max(120, heroEl.offsetHeight - 84) : 520;
     const isOverHero = route === 'home' && window.scrollY < heroBoundary;
     const activeSlide = HERO_IDENTITY_SLIDES[activeHeroSlideIndex] || HERO_IDENTITY_SLIDES[0];
+    const activeCut = (activeSlide.cuts && activeSlide.cuts[activeHeroCutIndex]) || (activeSlide.cuts && activeSlide.cuts[0]);
+    const isHeaderDark = Boolean(activeCut ? activeCut.headerDark : activeSlide.theme === 'dark');
 
     document.body.classList.remove('is-cover-active');
     headerEl.classList.toggle('is-over-hero', isOverHero);
-    headerEl.classList.toggle('is-hero-dark', isOverHero && activeSlide.theme === 'dark');
+    headerEl.classList.toggle('is-hero-dark', isOverHero && isHeaderDark);
     headerEl.classList.toggle('is-scrolled', !isOverHero && window.scrollY > 12);
     document.body.classList.toggle('is-hero-top', isOverHero);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
@@ -1940,6 +1954,10 @@
       clearInterval(heroBannerTimer);
       heroBannerTimer = null;
     }
+    if (heroReelCutTimer) {
+      clearInterval(heroReelCutTimer);
+      heroReelCutTimer = null;
+    }
 
     const banner = document.getElementById('heroBanner');
     if (!banner) return;
@@ -1949,10 +1967,41 @@
     if (slideEls.length === 0) return;
 
     activeHeroSlideIndex = 0;
-    updateHeaderState();
+    activeHeroCutIndex = 0;
+
+    const applyCut = (slideIndex, cutIndex) => {
+      const slideData = HERO_IDENTITY_SLIDES[slideIndex];
+      const slideEl = slideEls[slideIndex];
+      if (!slideData || !slideEl) return;
+      const cuts = slideData.cuts || [];
+      const safeCutIdx = cutIndex % Math.max(1, cuts.length);
+      activeHeroCutIndex = safeCutIdx;
+      const cutData = cuts[safeCutIdx];
+      slideEl.querySelectorAll('.hero__cut-img').forEach((imgEl, i) => {
+        imgEl.classList.toggle('is-cut-active', i === safeCutIdx);
+      });
+      if (cutData) {
+        slideEl.classList.toggle('hero__slide--ink-dark', cutData.ink === 'dark');
+        slideEl.classList.toggle('hero__slide--ink-light', cutData.ink === 'light');
+      }
+      updateHeaderState();
+    };
+
+    const startReelCuts = () => {
+      if (heroReelCutTimer) {
+        clearInterval(heroReelCutTimer);
+        heroReelCutTimer = null;
+      }
+      const slideData = HERO_IDENTITY_SLIDES[activeHeroSlideIndex];
+      if (!slideData || !slideData.cuts || slideData.cuts.length <= 1) return;
+      heroReelCutTimer = setInterval(() => {
+        applyCut(activeHeroSlideIndex, activeHeroCutIndex + 1);
+      }, 2600);
+    };
 
     const goTo = (index) => {
       activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
+      activeHeroCutIndex = 0;
       slideEls.forEach((el, i) => {
         const active = i === activeHeroSlideIndex;
         el.classList.toggle('is-active', active);
@@ -1963,20 +2012,28 @@
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-current', active ? 'true' : 'false');
       });
-      updateHeaderState();
+      applyCut(activeHeroSlideIndex, 0);
+      startReelCuts();
     };
 
-    const startTimer = () => {
+    const startSlideTimer = () => {
       if (heroBannerTimer) clearInterval(heroBannerTimer);
-      heroBannerTimer = setInterval(() => {
+      // Give Slide 1 (3-cut living art reel) enough time to play its full sequence before advancing
+      const delay = activeHeroSlideIndex === 0 ? 8400 : 5400;
+      heroBannerTimer = setTimeout(() => {
         goTo(activeHeroSlideIndex + 1);
-      }, 5600);
+        startSlideTimer();
+      }, delay);
     };
 
-    const stopTimer = () => {
+    const stopAllTimers = () => {
       if (heroBannerTimer) {
-        clearInterval(heroBannerTimer);
+        clearTimeout(heroBannerTimer);
         heroBannerTimer = null;
+      }
+      if (heroReelCutTimer) {
+        clearInterval(heroReelCutTimer);
+        heroReelCutTimer = null;
       }
     };
 
@@ -1986,12 +2043,15 @@
         e.stopPropagation();
         const target = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
         goTo(target);
-        startTimer();
+        startSlideTimer();
       });
     });
 
-    banner.addEventListener('mouseenter', stopTimer);
-    banner.addEventListener('mouseleave', startTimer);
+    banner.addEventListener('mouseenter', stopAllTimers);
+    banner.addEventListener('mouseleave', () => {
+      startReelCuts();
+      startSlideTimer();
+    });
 
     let touchStartX = 0;
     banner.addEventListener(
@@ -2008,13 +2068,15 @@
         const dx = touchStartX - e.changedTouches[0].clientX;
         if (Math.abs(dx) > 48) {
           goTo(dx < 0 ? activeHeroSlideIndex + 1 : activeHeroSlideIndex - 1);
-          startTimer();
+          startSlideTimer();
         }
       },
       { passive: true }
     );
 
-    startTimer();
+    applyCut(0, 0);
+    startReelCuts();
+    startSlideTimer();
   }
 
   function bindViewEvents() {
