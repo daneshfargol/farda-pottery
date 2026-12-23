@@ -1,7 +1,7 @@
 /* ==========================================================================
-   FARDA ATELIER — Deep Architectural Design Tokens
-   Typeface: Abar Pro (Low / Mid / High — FaNum & Latin Family, Weights 400-900)
-   Palette: Burgundy · Earthy Sand · Roasted Walnut Espresso
+   FARDA ATELIER — Gallery White & Noble Burgundy Design Tokens
+   Typeface: Abar Pro (Low / Mid / High — FaNum & Latin) + Cormorant Garamond
+   Palette: Dominant Gallery White (#FFFFFF) · Deep Burgundy (#681D29) · Warm Walnut
    ========================================================================== */
 
 /* --- Abar Pro FaNum (Persian Copy, Prices & Persian Numerals) --- */
@@ -231,58 +231,59 @@
   --font-latin-editorial: 'AbarMid', 'AbarMidFaNum', -apple-system, sans-serif;
   --font-latin-display: 'AbarHigh', 'AbarHighFaNum', -apple-system, sans-serif;
 
-  /* Refined Earthy Sand, Warm Clay-Linen & Roasted Espresso Surfaces */
-  --bg-canvas: #F5F0E8;
-  --bg-paper: #EBE2D6;
-  --bg-white: #FAF6F0;
-  --bg-plinth: #EFE8DD;
-  --bg-studio: #E2D7C8;
-  --bg-studio-cool: #E7DFD3;
-  --bg-kiln: #1F1613;
-  --bg-kiln-elevated: #2D201B;
-  --bg-footer: #1E1112;
+  /* Dominant Gallery White & Whisper-Alabaster Surfaces */
+  --bg-canvas: #FFFFFF;
+  --bg-paper: #FAF8F7;
+  --bg-white: #FFFFFF;
+  --bg-plinth: #F7F5F3;
+  --bg-studio: #F4F1EE;
+  --bg-studio-cool: #F6F4F2;
+  --bg-kiln: #521620;
+  --bg-kiln-elevated: #681D29;
+  --bg-footer: #FAF8F7;
 
-  /* Warm Roasted Espresso Ink */
-  --ink-primary: #261B16;
-  --ink-secondary: #534036;
-  --ink-muted: #7B665A;
-  --ink-subtle: #998578;
-  --ink-on-dark: #F6EFE6;
-  --ink-on-dark-muted: rgba(246, 239, 230, 0.7);
+  /* Warm Burgundy-Charcoal Ink (High Contrast on White) */
+  --ink-primary: #24191A;
+  --ink-secondary: #584647;
+  --ink-muted: #7F6D6E;
+  --ink-subtle: #A29394;
+  --ink-on-dark: #FFFFFF;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
 
-  /* Crisp Architectural Hairline Borders (Refined Champagne & Walnut) */
-  --border-hairline: rgba(74, 52, 40, 0.14);
-  --border-light: rgba(74, 52, 40, 0.2);
-  --border-medium: rgba(74, 52, 40, 0.34);
-  --border-strong: rgba(54, 36, 28, 0.56);
-  --border-dark-subtle: rgba(223, 197, 174, 0.16);
-  --border-dark-strong: rgba(223, 197, 174, 0.38);
-  --border-footer: rgba(223, 197, 174, 0.15);
+  /* Whisper-Fine Architectural Hairline Borders */
+  --border-hairline: rgba(104, 29, 41, 0.1);
+  --border-light: rgba(104, 29, 41, 0.16);
+  --border-medium: rgba(104, 29, 41, 0.3);
+  --border-strong: rgba(75, 19, 28, 0.56);
+  --border-dark-subtle: rgba(255, 255, 255, 0.18);
+  --border-dark-strong: rgba(255, 255, 255, 0.42);
+  --border-footer: rgba(104, 29, 41, 0.14);
 
-  /* Chic Burgundy, Walnut & Champagne Clay Palette */
-  --glaze-burgundy: #5E1B25;
-  --glaze-burgundy-dark: #3A0F17;
-  --glaze-burgundy-deep: #2A0A10;
-  --glaze-burgundy-soft: #7E2E3A;
-  --glaze-walnut: #6B4938;
-  --glaze-espresso: #2D1E18;
-  --glaze-clay: #B89A80;
-  --glaze-champagne: #DFC5AE;
-  --glaze-champagne-muted: rgba(223, 197, 174, 0.68);
-  --glaze-cream: #F6EFE6;
+  /* Noble Burgundy & Subtle Warm Walnut Accent Palette */
+  --glaze-burgundy: #681D29;
+  --glaze-burgundy-dark: #4B131C;
+  --glaze-burgundy-deep: #340C13;
+  --glaze-burgundy-soft: #8B3442;
+  --glaze-burgundy-tint: rgba(104, 29, 41, 0.05);
+  --glaze-walnut: #6E5246;
+  --glaze-espresso: #3A2622;
+  --glaze-clay: #C5B2A8;
+  --glaze-champagne: #EEDFD7;
+  --glaze-champagne-muted: rgba(104, 29, 41, 0.65);
+  --glaze-cream: #FFFFFF;
 
   /* Semantic Aliases */
-  --accent-kiln: #5E1B25;
-  --accent-terracotta: #5E1B25;
-  --accent-ochre: #6B4938;
-  --accent-amber: #DFC5AE;
-  --accent-sage: #6B4938;
-  --accent-cobalt: #7E2E3A;
+  --accent-kiln: #681D29;
+  --accent-terracotta: #681D29;
+  --accent-ochre: #6E5246;
+  --accent-amber: #8B3442;
+  --accent-sage: #6E5246;
+  --accent-cobalt: #8B3442;
 
-  /* Layered Gallery Elevation Shadows */
-  --shadow-plinth: 0 1px 2px rgba(34, 18, 14, 0.04), 0 12px 32px rgba(34, 18, 14, 0.045);
-  --shadow-dossier: 0 2px 6px rgba(34, 18, 14, 0.04), 0 22px 54px rgba(34, 18, 14, 0.07);
-  --shadow-sheet: 0 -24px 64px rgba(14, 4, 6, 0.52);
+  /* Airy Gallery Elevation Shadows */
+  --shadow-plinth: 0 1px 2px rgba(52, 12, 19, 0.025), 0 10px 28px rgba(52, 12, 19, 0.038);
+  --shadow-dossier: 0 2px 6px rgba(52, 12, 19, 0.03), 0 20px 48px rgba(52, 12, 19, 0.055);
+  --shadow-sheet: none;
 
   /* Layout Metrics */
   --container-max: 1440px;

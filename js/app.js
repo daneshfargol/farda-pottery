@@ -444,31 +444,50 @@
      ======================================================================== */
 
   /* --- 1. HOME VIEW --- */
-  const HERO_FEATURED_IDS = [
-    { id: 'fp-03', image: 'assets/images/hero-monolith.jpg', pos: 'center 72%' },
-    { id: 'fp-04', image: 'assets/images/col-morning-mugs.jpg', pos: 'center 55%' },
-    { id: 'fp-07', image: 'assets/images/col-earth-basalt.jpg', pos: 'center 52%' },
-    { id: 'fp-10', image: 'assets/images/col-table-nested.jpg', pos: 'center 55%' }
+  const HERO_TRIPTYCH_SLIDES = [
+    [
+      { id: 'fp-04', image: 'assets/images/col-morning-mugs.jpg' },
+      { id: 'fp-05', image: 'assets/images/col-morning-espresso.jpg' },
+      { id: 'fp-06', image: 'assets/images/col-morning-teapot.jpg' }
+    ],
+    [
+      { id: 'fp-07', image: 'assets/images/col-earth-basalt.jpg' },
+      { id: 'fp-08', image: 'assets/images/col-earth-ochre.jpg' },
+      { id: 'fp-09', image: 'assets/images/col-earth-branch.jpg' }
+    ],
+    [
+      { id: 'fp-10', image: 'assets/images/col-table-nested.jpg' },
+      { id: 'fp-11', image: 'assets/images/col-table-platter.jpg' },
+      { id: 'fp-12', image: 'assets/images/col-table-charcoal.jpg' }
+    ],
+    [
+      { id: 'fp-02', image: 'assets/images/col-ash-vessel.jpg' },
+      { id: 'fp-01', image: 'assets/images/col-ash-pedestal.jpg' },
+      { id: 'fp-03', image: 'assets/images/atelier-hands.jpg', href: '#story', alt: 'ساخت دست‌ساز در آتلیه فردا' }
+    ]
   ];
 
   let heroCarouselTimer = null;
 
   function getHeroSlides() {
-    return HERO_FEATURED_IDS.map((item) => {
-      const piece = getPiece(item.id);
-      if (!piece) return null;
-      return {
-        piece,
-        image: item.image || (piece.images[0] ? piece.images[0].src : DATA.brand.hero.image),
-        pos: item.pos || 'center center'
-      };
-    }).filter(Boolean);
+    return HERO_TRIPTYCH_SLIDES.map((group) =>
+      group
+        .map((item) => {
+          const piece = getPiece(item.id);
+          if (!piece) return null;
+          return {
+            piece,
+            href: item.href || `#piece/${piece.id}`,
+            image: item.image || (piece.images[0] ? piece.images[0].src : DATA.brand.hero.image),
+            alt: item.alt || piece.titleFa
+          };
+        })
+        .filter(Boolean)
+    ).filter((group) => group.length > 0);
   }
 
   function renderHome() {
-    const hero = DATA.brand.hero;
     const heroSlides = getHeroSlides();
-    const firstSlide = heroSlides[0];
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
@@ -533,69 +552,53 @@
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-        <!-- HERO: Clickable Rotating Product Showcase Banner -->
+        <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
+        <!-- HERO: Pure Gallery White Triptych Showcase -->
         <section class="hero hero--carousel" id="heroCarousel" aria-label="آثار منتخب آتلیه فردا">
-          <div class="hero__slides" id="heroSlides">
-            ${heroSlides
-              .map(
-                (slide, idx) => `
-              <a
-                href="#piece/${slide.piece.id}"
-                class="hero__slide ${idx === 0 ? 'is-active' : ''}"
-                data-slide-idx="${idx}"
-                aria-label="مشاهده ${escapeHTML(slide.piece.titleFa)}"
-              >
-                <img
-                  src="${escapeHTML(slide.image)}"
-                  alt="${escapeHTML(slide.piece.titleFa)}"
-                  class="hero__img"
-                  style="object-position:${slide.pos};"
-                />
-                <div class="hero__scrim"></div>
-              </a>
-            `
-              )
-              .join('')}
-          </div>
+          <div class="container hero__container">
+            <div class="hero__stage">
+              <div class="hero__slides" id="heroSlides">
+                ${heroSlides
+                  .map(
+                    (group, idx) => `
+                  <div
+                    class="hero__slide ${idx === 0 ? 'is-active' : ''}"
+                    data-slide-idx="${idx}"
+                    aria-hidden="${idx === 0 ? 'false' : 'true'}"
+                  >
+                    ${group
+                      .map(
+                        (frame, frameIdx) => `
+                      <a
+                        href="${escapeHTML(frame.href)}"
+                        class="hero__frame hero__frame--${frameIdx + 1}"
+                        aria-label="مشاهده ${escapeHTML(frame.alt)}"
+                      >
+                        <img
+                          src="${escapeHTML(frame.image)}"
+                          alt="${escapeHTML(frame.alt)}"
+                          class="hero__img"
+                        />
+                      </a>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
 
-          <div class="container hero__top">
-            <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
-            <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
-          </div>
-
-          <button type="button" class="hero__nav hero__nav--prev" id="heroPrevBtn" aria-label="اثر قبلی">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-              <polyline points="9 6 15 12 9 18"></polyline>
-            </svg>
-          </button>
-          <button type="button" class="hero__nav hero__nav--next" id="heroNextBtn" aria-label="اثر بعدی">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-              <polyline points="15 6 9 12 15 18"></polyline>
-            </svg>
-          </button>
-
-          <div class="container hero__bottom">
-            <a href="#piece/${firstSlide.piece.id}" class="hero__caption" id="heroCaptionLink">
-              <span class="hero__caption-fa" id="heroCaptionFa">${escapeHTML(firstSlide.piece.titleFa)}</span>
-              <span class="hero__caption-en" id="heroCaptionEn">${escapeHTML(firstSlide.piece.titleEn)}</span>
-              <span class="hero__caption-cta">مشاهده اثر ←</span>
-            </a>
-
-            <div class="hero__dots" id="heroDots" role="tablist" aria-label="اسلایدهای آثار">
-              ${heroSlides
-                .map(
-                  (slide, idx) => `
-                <button
-                  type="button"
-                  class="hero__dot ${idx === 0 ? 'is-active' : ''}"
-                  data-hero-dot="${idx}"
-                  aria-label="${escapeHTML(slide.piece.titleFa)}"
-                >
-                  <span class="hero__dot-fill"></span>
-                </button>
-              `
-                )
-                .join('')}
+              <button type="button" class="hero__nav hero__nav--prev" id="heroPrevBtn" aria-label="اثر قبلی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <polyline points="9 6 15 12 9 18"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="hero__nav hero__nav--next" id="heroNextBtn" aria-label="اثر بعدی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <polyline points="15 6 9 12 15 18"></polyline>
+                </svg>
+              </button>
             </div>
           </div>
         </section>
@@ -677,10 +680,10 @@
                     <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
                     <p class="editorial-split__story" style="font-size:0.86rem; opacity:0.78;">${escapeHTML(col.storyExtendedFa[0])}</p>
                     <div class="editorial-split__footer">
-                      <a href="#collection/${col.slug}" class="btn ${isDark ? 'btn--ghost-light' : 'btn--primary'}">
+                      <a href="#collection/${col.slug}" class="btn ${isDark ? 'btn--outline' : 'btn--primary'}">
                         مشاهده‌ی ${toFaDigits(pieces.length)} شیء این فصل
                       </a>
-                      <span style="font-size:0.8rem; opacity:0.7;">${escapeHTML(col.firingTempFa)}</span>
+                      <span style="font-size:0.8rem; color:var(--ink-muted);">${escapeHTML(col.firingTempFa)}</span>
                     </div>
                   </div>
                 </article>
@@ -1776,7 +1779,7 @@
     });
 
     if (matches.length === 0) {
-      container.innerHTML = `<p style="color:rgba(214,189,168,0.72); font-size:0.82rem; padding:4px 2px;">شیئی مطابق با «${escapeHTML(query)}» یافت نشد.</p>`;
+      container.innerHTML = `<p style="color:var(--ink-muted); font-size:0.82rem; padding:4px 2px;">شیئی مطابق با «${escapeHTML(query)}» یافت نشد.</p>`;
       return;
     }
 
@@ -1814,9 +1817,9 @@
 
   function updateHeaderState() {
     const { route } = parseHash();
-    const isOverHero = route === 'home' && window.scrollY < 72;
     document.body.classList.remove('is-cover-active');
-    headerEl.classList.toggle('is-over-hero', isOverHero);
+    headerEl.classList.remove('is-over-hero');
+    headerEl.classList.toggle('is-scrolled', window.scrollY > 12);
     document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
     document.body.classList.toggle('is-piece-view', route === 'piece');
@@ -1971,35 +1974,21 @@
 
     const slides = getHeroSlides();
     const slideEls = Array.from(carousel.querySelectorAll('.hero__slide'));
-    const dotEls = Array.from(carousel.querySelectorAll('.hero__dot'));
-    const captionLink = document.getElementById('heroCaptionLink');
-    const captionFa = document.getElementById('heroCaptionFa');
-    const captionEn = document.getElementById('heroCaptionEn');
     const prevBtn = document.getElementById('heroPrevBtn');
     const nextBtn = document.getElementById('heroNextBtn');
 
     if (slides.length <= 1) return;
 
     let currentIdx = 0;
-    const INTERVAL_MS = 5500;
+    const INTERVAL_MS = 3500;
 
     function goTo(index) {
       currentIdx = (index + slides.length) % slides.length;
       slideEls.forEach((el, i) => {
-        el.classList.toggle('is-active', i === currentIdx);
+        const active = i === currentIdx;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
-      dotEls.forEach((el, i) => {
-        el.classList.remove('is-active');
-        if (i === currentIdx) {
-          void el.offsetWidth;
-          el.classList.add('is-active');
-        }
-      });
-
-      const active = slides[currentIdx];
-      if (captionLink) captionLink.setAttribute('href', `#piece/${active.piece.id}`);
-      if (captionFa) captionFa.textContent = active.piece.titleFa;
-      if (captionEn) captionEn.textContent = active.piece.titleEn;
     }
 
     function startTimer() {
@@ -2033,18 +2022,6 @@
         startTimer();
       });
     }
-
-    dotEls.forEach((dot) => {
-      dot.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const idx = parseInt(dot.getAttribute('data-hero-dot'), 10);
-        if (!isNaN(idx)) {
-          goTo(idx);
-          startTimer();
-        }
-      });
-    });
 
     carousel.addEventListener('mouseenter', stopTimer);
     carousel.addEventListener('mouseleave', startTimer);
@@ -2260,21 +2237,6 @@
 
     if (target.closest('[data-close-overlays]')) {
       closeAllOverlays();
-      return;
-    }
-
-    const heroSlideBtn = target.closest('[data-hero-slide]');
-    if (heroSlideBtn) {
-      const dir = heroSlideBtn.getAttribute('data-hero-slide');
-      state.heroSlide = (state.heroSlide + (dir === 'next' ? 1 : 2)) % 3;
-      renderCurrentRoute(true);
-      return;
-    }
-
-    const heroDotBtn = target.closest('[data-hero-dot]');
-    if (heroDotBtn) {
-      state.heroSlide = Number(heroDotBtn.getAttribute('data-hero-dot')) || 0;
-      renderCurrentRoute(true);
       return;
     }
 
