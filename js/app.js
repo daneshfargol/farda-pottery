@@ -444,30 +444,7 @@
      ======================================================================== */
 
   /* --- 1. HOME VIEW --- */
-  const HERO_BANNER_SLIDES = [
-    { id: 'fp-04', desktopImage: 'assets/images/hero-wide-mugs.jpg', mobileImage: 'assets/images/col-morning-mugs.jpg' },
-    { id: 'fp-10', desktopImage: 'assets/images/hero-wide-nested.jpg', mobileImage: 'assets/images/col-table-nested.jpg' },
-    { id: 'fp-01', desktopImage: 'assets/images/hero-wide-pedestal.jpg', mobileImage: 'assets/images/col-ash-pedestal.jpg' },
-    { id: 'fp-05', desktopImage: 'assets/images/hero-wide-espresso.jpg', mobileImage: 'assets/images/col-morning-espresso.jpg' }
-  ];
-
-  let heroCarouselTimer = null;
-
-  function getHeroSlides() {
-    return HERO_BANNER_SLIDES.map((item) => {
-      const piece = getPiece(item.id);
-      if (!piece) return null;
-      return {
-        piece,
-        desktopImage: item.desktopImage,
-        mobileImage: item.mobileImage
-      };
-    }).filter(Boolean);
-  }
-
   function renderHome() {
-    const heroSlides = getHeroSlides();
-
     const homeCollectionsHTML = DATA.collections
       .slice(0, 3)
       .map((col) => {
@@ -514,46 +491,37 @@
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-        <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Single Full-Frame Gallery White Banner -->
-        <section class="hero hero--carousel" id="heroCarousel" aria-label="آثار منتخب آتلیه فردا">
-          <div class="container hero__container">
-            <div class="hero__stage">
-              <div class="hero__slides" id="heroSlides">
-                ${heroSlides
-                  .map(
-                    (slide, idx) => `
-                  <a
-                    href="#piece/${slide.piece.id}"
-                    class="hero__slide ${idx === 0 ? 'is-active' : ''}"
-                    data-slide-idx="${idx}"
-                    aria-hidden="${idx === 0 ? 'false' : 'true'}"
-                    aria-label="مشاهده ${escapeHTML(slide.piece.titleFa)}"
-                  >
-                    <picture class="hero__picture">
-                      <source media="(max-width: 640px)" srcset="${escapeHTML(slide.mobileImage)}" />
-                      <img
-                        src="${escapeHTML(slide.desktopImage)}"
-                        alt="${escapeHTML(slide.piece.titleFa)}"
-                        class="hero__img"
-                      />
-                    </picture>
-                  </a>
-                `
-                  )
-                  .join('')}
+        <!-- HERO: Seamless Brand Identity Banner (Unified White Gallery Canvas) -->
+        <section class="hero hero--identity" aria-label="هویت آتلیه فردا">
+          <div class="container hero__identity-grid">
+            <div class="hero__identity-copy">
+              <span class="hero__identity-place">تهران · آتلیه سرامیک معاصر</span>
+              <h1 class="hero__identity-title">
+                خاک، پیش از <span>آتش</span>؛<br />
+                سکوتِ شکل‌گرفته با دست
+              </h1>
+              <p class="hero__identity-desc">
+                در آتلیه فردا هیچ دو حجمی شبیه هم نیستند. هر اثر با دست از گل سفید، گل رس و سنگ‌سر بر چرخِ سفالگری زاده می‌شود، با لعاب‌های معدنیِ دست‌ساز پوشش می‌گیرد و در دمای ۱۲۴۰ درجه برای همیشه یکتا می‌ماند.
+              </p>
+              <div class="hero__identity-actions">
+                <a href="#story" class="btn btn--primary">داستان آتلیه ←</a>
+                <a href="#collections" class="hero__identity-link">مرور کالکشن‌ها</a>
               </div>
+              <div class="hero__identity-pillars">
+                <span>۱۲۴۰°C پخت کوره</span>
+                <span>·</span>
+                <span>ساختِ بی‌قالب</span>
+                <span>·</span>
+                <span>امضا و شماره در کف اثر</span>
+              </div>
+            </div>
 
-              <button type="button" class="hero__nav hero__nav--prev" id="heroPrevBtn" aria-label="اثر قبلی">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                  <polyline points="9 6 15 12 9 18"></polyline>
-                </svg>
-              </button>
-              <button type="button" class="hero__nav hero__nav--next" id="heroNextBtn" aria-label="اثر بعدی">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                  <polyline points="15 6 9 12 15 18"></polyline>
-                </svg>
-              </button>
+            <div class="hero__identity-visual">
+              <img
+                src="assets/images/atelier-hands.jpg"
+                alt="دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا"
+                class="hero__identity-img"
+              />
             </div>
           </div>
         </section>
@@ -1910,95 +1878,7 @@
   /* ========================================================================
      EVENT BINDING
      ======================================================================== */
-  function initHeroCarousel() {
-    if (heroCarouselTimer) {
-      clearInterval(heroCarouselTimer);
-      heroCarouselTimer = null;
-    }
-
-    const carousel = document.getElementById('heroCarousel');
-    if (!carousel) return;
-
-    const slides = getHeroSlides();
-    const slideEls = Array.from(carousel.querySelectorAll('.hero__slide'));
-    const prevBtn = document.getElementById('heroPrevBtn');
-    const nextBtn = document.getElementById('heroNextBtn');
-
-    if (slides.length <= 1) return;
-
-    let currentIdx = 0;
-    const INTERVAL_MS = 3500;
-
-    function goTo(index) {
-      currentIdx = (index + slides.length) % slides.length;
-      slideEls.forEach((el, i) => {
-        const active = i === currentIdx;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
-    }
-
-    function startTimer() {
-      if (heroCarouselTimer) clearInterval(heroCarouselTimer);
-      heroCarouselTimer = setInterval(() => {
-        goTo(currentIdx + 1);
-      }, INTERVAL_MS);
-    }
-
-    function stopTimer() {
-      if (heroCarouselTimer) {
-        clearInterval(heroCarouselTimer);
-        heroCarouselTimer = null;
-      }
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        goTo(currentIdx - 1);
-        startTimer();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        goTo(currentIdx + 1);
-        startTimer();
-      });
-    }
-
-    carousel.addEventListener('mouseenter', stopTimer);
-    carousel.addEventListener('mouseleave', startTimer);
-
-    let touchStartX = 0;
-    carousel.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
-      },
-      { passive: true }
-    );
-    carousel.addEventListener(
-      'touchend',
-      (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const dx = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(dx) > 48) {
-          goTo(dx > 0 ? currentIdx + 1 : currentIdx - 1);
-          startTimer();
-        }
-      },
-      { passive: true }
-    );
-
-    startTimer();
-  }
-
   function bindViewEvents() {
-    initHeroCarousel();
 
     const bindSelect = (id, key) => {
       const el = document.getElementById(id);
