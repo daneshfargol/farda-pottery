@@ -446,17 +446,29 @@
   /* --- 1. HOME VIEW --- */
   const HERO_IDENTITY_SLIDES = [
     {
-      id: 'craft',
-      theme: 'light',
+      id: 'installation',
+      type: 'picture',
+      theme: 'dark',
       ink: 'light',
-      headerDark: false,
-      image: 'assets/images/atelier-hands.jpg',
-      alt: 'دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا',
-      focus: 'center 46%',
-      kicker: 'آتلیه فردا · تهران',
-      title: 'خاکِ بی‌قالب',
+      headerDark: true,
+      desktopImage: 'assets/images/hero-desktop.jpg',
+      mobileImage: 'assets/images/hero-mobile.jpg',
+      alt: 'چیدمان سرامیکی و حجم‌های دست‌ساخته آتلیه فردا',
       ctaLabel: 'داستان آتلیه',
       href: '#story'
+    },
+    {
+      id: 'motion',
+      type: 'video',
+      theme: 'dark',
+      ink: 'light',
+      headerDark: true,
+      videoSrc: 'assets/media/hero-motion.mp4',
+      posterDesktop: 'assets/images/hero-desktop.jpg',
+      posterMobile: 'assets/images/hero-mobile.jpg',
+      alt: 'نمای زنده از چیدمان سرامیکی آتلیه فردا',
+      ctaLabel: 'مرور کالکشن‌ها',
+      href: '#collections'
     }
   ];
 
@@ -511,31 +523,63 @@
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Full-Bleed Atmospheric Craft Stage (Zero 2D Shapes, Zero Product Photos) -->
+        <!-- HERO: Full-Bleed Curated Ceramic Installation (Responsive Photo + Motion Video) -->
         <section class="hero hero--identity" id="heroBanner" aria-label="هویت آتلیه فردا">
           <div class="hero__slides" id="heroSlides">
-            ${HERO_IDENTITY_SLIDES.map(
-              (slide, idx) => `
+            ${HERO_IDENTITY_SLIDES.map((slide, idx) => {
+              const mediaHTML =
+                slide.type === 'video'
+                  ? `
+                  <video
+                    class="hero__slide-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="${escapeHTML(window.innerWidth <= 640 ? slide.posterMobile : slide.posterDesktop)}"
+                  >
+                    <source src="${escapeHTML(slide.videoSrc)}" type="video/mp4" />
+                  </video>
+                `
+                  : `
+                  <picture class="hero__slide-picture">
+                    <source media="(max-width: 640px)" srcset="${escapeHTML(slide.mobileImage)}" />
+                    <img
+                      src="${escapeHTML(slide.desktopImage)}"
+                      alt="${escapeHTML(slide.alt)}"
+                      class="hero__slide-bg"
+                    />
+                  </picture>
+                `;
+              return `
               <a
                 href="${escapeHTML(slide.href)}"
                 class="hero__slide hero__slide--${slide.theme} hero__slide--ink-${slide.ink} ${idx === 0 ? 'is-active' : ''}"
                 data-slide-idx="${idx}"
                 aria-hidden="${idx === 0 ? 'false' : 'true'}"
-                aria-label="${escapeHTML(slide.title)} — ${escapeHTML(slide.ctaLabel)}"
+                aria-label="${escapeHTML(slide.alt)} — ${escapeHTML(slide.ctaLabel)}"
               >
-                <img
-                  src="${escapeHTML(slide.image)}"
-                  alt="${escapeHTML(slide.alt)}"
-                  class="hero__slide-bg"
-                  style="object-position:${slide.focus};"
-                />
+                ${mediaHTML}
                 <div class="hero__slide-scrim" aria-hidden="true"></div>
                 <div class="hero__slide-caption">
-                  ${slide.kicker ? `<span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>` : ''}
-                  <h2 class="hero__slide-title">${escapeHTML(slide.title)}</h2>
                   <span class="hero__slide-cta">${escapeHTML(slide.ctaLabel)}</span>
                 </div>
               </a>
+            `;
+            }).join('')}
+          </div>
+
+          <div class="hero__dots-pill" role="group" aria-label="اسلایدهای هویت برند">
+            ${HERO_IDENTITY_SLIDES.map(
+              (slide, idx) => `
+              <button
+                type="button"
+                class="hero__dot ${idx === 0 ? 'is-active' : ''}"
+                data-hero-dot="${idx}"
+                aria-label="اسلاید ${toFaDigits(idx + 1)} از ${toFaDigits(HERO_IDENTITY_SLIDES.length)}"
+                aria-current="${idx === 0 ? 'true' : 'false'}"
+              ></button>
             `
             ).join('')}
           </div>
@@ -1904,8 +1948,86 @@
       clearInterval(heroBannerTimer);
       heroBannerTimer = null;
     }
+
+    const banner = document.getElementById('heroBanner');
+    if (!banner) return;
+
+    const slideEls = Array.from(banner.querySelectorAll('.hero__slide'));
+    const dotEls = Array.from(banner.querySelectorAll('[data-hero-dot]'));
+    if (slideEls.length === 0) return;
+
     activeHeroSlideIndex = 0;
     updateHeaderState();
+
+    const goTo = (index) => {
+      activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
+      slideEls.forEach((el, i) => {
+        const active = i === activeHeroSlideIndex;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+        const vid = el.querySelector('video');
+        if (vid) {
+          if (active) vid.play().catch(() => {});
+          else vid.pause();
+        }
+      });
+      dotEls.forEach((dot, i) => {
+        const active = i === activeHeroSlideIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      updateHeaderState();
+    };
+
+    const startSlideTimer = () => {
+      if (heroBannerTimer) clearInterval(heroBannerTimer);
+      heroBannerTimer = setInterval(() => {
+        goTo(activeHeroSlideIndex + 1);
+      }, 6500);
+    };
+
+    const stopSlideTimer = () => {
+      if (heroBannerTimer) {
+        clearInterval(heroBannerTimer);
+        heroBannerTimer = null;
+      }
+    };
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const target = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
+        goTo(target);
+        startSlideTimer();
+      });
+    });
+
+    banner.addEventListener('mouseenter', stopSlideTimer);
+    banner.addEventListener('mouseleave', startSlideTimer);
+
+    let touchStartX = 0;
+    banner.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    banner.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 48) {
+          goTo(dx < 0 ? activeHeroSlideIndex + 1 : activeHeroSlideIndex - 1);
+          startSlideTimer();
+        }
+      },
+      { passive: true }
+    );
+
+    startSlideTimer();
   }
 
   function bindViewEvents() {
