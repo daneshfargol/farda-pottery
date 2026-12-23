@@ -444,6 +444,45 @@
      ======================================================================== */
 
   /* --- 1. HOME VIEW --- */
+  const HERO_IDENTITY_SLIDES = [
+    {
+      image: 'assets/images/atelier-hands.jpg',
+      alt: 'دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا',
+      focus: 'center 46%',
+      theme: 'light',
+      kicker: 'دست و چرخ',
+      title: 'خاکِ خام، در تسخیر دست',
+      subtitle: 'آتلیهٔ حجم‌های بی‌قالب در تهران · گل سفید، گل رس و سنگ‌سر',
+      ctaLabel: 'داستان آتلیه',
+      href: '#story'
+    },
+    {
+      image: 'assets/images/col-earth-basalt.jpg',
+      alt: 'حجم سنگی و خاک بومی در نور آتلیه فردا',
+      focus: 'center 54%',
+      theme: 'light',
+      kicker: 'آتش و کیمیا',
+      title: 'هر حجم، فقط یک‌بار زاده می‌شود',
+      subtitle: 'لعاب‌های معدنی دست‌ساز در پخت ۱۲۴۰ درجه',
+      ctaLabel: 'شناخت خاک و کوره',
+      href: '#story'
+    },
+    {
+      image: 'assets/images/hero-monolith.jpg',
+      alt: 'حجم‌های خاموش آتلیه فردا در سایه‌روشن کوره',
+      focus: 'center 62%',
+      theme: 'dark',
+      kicker: 'آتلیه فردا',
+      title: 'سکوتِ شکل‌گرفته در آتش',
+      subtitle: 'برای فضاهایی که اصالت را به شلوغی ترجیح می‌دهند',
+      ctaLabel: 'مرور کالکشن‌ها',
+      href: '#collections'
+    }
+  ];
+
+  let heroBannerTimer = null;
+  let activeHeroSlideIndex = 0;
+
   function renderHome() {
     const homeCollectionsHTML = DATA.collections
       .slice(0, 3)
@@ -491,28 +530,50 @@
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-        <!-- HERO: Seamless Full-Bleed White Gallery Canvas (Aastin-Style Unified Backdrop) -->
-        <section class="hero hero--identity" aria-label="هویت آتلیه فردا">
-          <img
-            src="assets/images/hero-atelier-seamless.jpg"
-            alt="آتلیه فردا — حجم‌های دست‌ساخته از گل سفید و سنگ‌سر"
-            class="hero__seamless-bg"
-          />
-          <div class="container hero__identity-wrap">
-            <div class="hero__identity-copy">
-              <span class="hero__identity-place">تهران · آتلیه سرامیک معاصر</span>
-              <h1 class="hero__identity-title">
-                خاک، پیش از <span>آتش</span>؛<br />
-                سکوتِ شکل‌گرفته با دست
-              </h1>
-              <p class="hero__identity-desc">
-                آتلیه فردا در تهران از گل سفید، گل رس و سنگ‌سر، حجم‌هایی دست‌ساخته و بی‌قالب می‌آفریند؛ پخته‌شده در آتش ۱۲۴۰ درجه، برای فضاهایی که اصالت را به هیاهو ترجیح می‌دهند.
-              </p>
-              <div class="hero__identity-actions">
-                <a href="#story" class="btn btn--primary">داستان آتلیه ←</a>
-                <a href="#collections" class="hero__identity-link">مرور کالکشن‌ها</a>
-              </div>
-            </div>
+        <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
+        <!-- HERO: Full-Bleed Atmospheric Brand Identity Canvas (Aastin-Inspired) -->
+        <section class="hero hero--identity" id="heroBanner" aria-label="هویت آتلیه فردا">
+          <div class="hero__slides" id="heroSlides">
+            ${HERO_IDENTITY_SLIDES.map(
+              (slide, idx) => `
+              <a
+                href="${escapeHTML(slide.href)}"
+                class="hero__slide hero__slide--${slide.theme} ${idx === 0 ? 'is-active' : ''}"
+                data-slide-idx="${idx}"
+                data-slide-theme="${slide.theme}"
+                aria-hidden="${idx === 0 ? 'false' : 'true'}"
+                aria-label="${escapeHTML(slide.title)} — ${escapeHTML(slide.ctaLabel)}"
+              >
+                <img
+                  src="${escapeHTML(slide.image)}"
+                  alt="${escapeHTML(slide.alt)}"
+                  class="hero__slide-bg"
+                  style="object-position:${slide.focus};"
+                />
+                <div class="hero__slide-scrim" aria-hidden="true"></div>
+                <div class="hero__slide-caption">
+                  <span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>
+                  <h2 class="hero__slide-title">${escapeHTML(slide.title)}</h2>
+                  <p class="hero__slide-sub">${escapeHTML(slide.subtitle)}</p>
+                  <span class="hero__slide-cta">${escapeHTML(slide.ctaLabel)}</span>
+                </div>
+              </a>
+            `
+            ).join('')}
+          </div>
+
+          <div class="hero__dots-pill" role="group" aria-label="اسلایدهای هویت برند">
+            ${HERO_IDENTITY_SLIDES.map(
+              (slide, idx) => `
+              <button
+                type="button"
+                class="hero__dot ${idx === 0 ? 'is-active' : ''}"
+                data-hero-dot="${idx}"
+                aria-label="اسلاید ${toFaDigits(idx + 1)} از ${toFaDigits(HERO_IDENTITY_SLIDES.length)}"
+                aria-current="${idx === 0 ? 'true' : 'false'}"
+              ></button>
+            `
+            ).join('')}
           </div>
         </section>
 
@@ -1722,10 +1783,16 @@
 
   function updateHeaderState() {
     const { route } = parseHash();
+    const heroEl = document.getElementById('heroBanner');
+    const heroBoundary = heroEl ? Math.max(120, heroEl.offsetHeight - 84) : 520;
+    const isOverHero = route === 'home' && window.scrollY < heroBoundary;
+    const activeSlide = HERO_IDENTITY_SLIDES[activeHeroSlideIndex] || HERO_IDENTITY_SLIDES[0];
+
     document.body.classList.remove('is-cover-active');
-    headerEl.classList.remove('is-over-hero');
-    headerEl.classList.toggle('is-scrolled', window.scrollY > 12);
-    document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
+    headerEl.classList.toggle('is-over-hero', isOverHero);
+    headerEl.classList.toggle('is-hero-dark', isOverHero && activeSlide.theme === 'dark');
+    headerEl.classList.toggle('is-scrolled', !isOverHero && window.scrollY > 12);
+    document.body.classList.toggle('is-hero-top', isOverHero);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
     document.body.classList.toggle('is-piece-view', route === 'piece');
 
@@ -1868,7 +1935,90 @@
   /* ========================================================================
      EVENT BINDING
      ======================================================================== */
+  function initHeroBanner() {
+    if (heroBannerTimer) {
+      clearInterval(heroBannerTimer);
+      heroBannerTimer = null;
+    }
+
+    const banner = document.getElementById('heroBanner');
+    if (!banner) return;
+
+    const slideEls = Array.from(banner.querySelectorAll('.hero__slide'));
+    const dotEls = Array.from(banner.querySelectorAll('[data-hero-dot]'));
+    if (slideEls.length === 0) return;
+
+    activeHeroSlideIndex = 0;
+    updateHeaderState();
+
+    const goTo = (index) => {
+      activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
+      slideEls.forEach((el, i) => {
+        const active = i === activeHeroSlideIndex;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dotEls.forEach((dot, i) => {
+        const active = i === activeHeroSlideIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      updateHeaderState();
+    };
+
+    const startTimer = () => {
+      if (heroBannerTimer) clearInterval(heroBannerTimer);
+      heroBannerTimer = setInterval(() => {
+        goTo(activeHeroSlideIndex + 1);
+      }, 5600);
+    };
+
+    const stopTimer = () => {
+      if (heroBannerTimer) {
+        clearInterval(heroBannerTimer);
+        heroBannerTimer = null;
+      }
+    };
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const target = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
+        goTo(target);
+        startTimer();
+      });
+    });
+
+    banner.addEventListener('mouseenter', stopTimer);
+    banner.addEventListener('mouseleave', startTimer);
+
+    let touchStartX = 0;
+    banner.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    banner.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 48) {
+          goTo(dx < 0 ? activeHeroSlideIndex + 1 : activeHeroSlideIndex - 1);
+          startTimer();
+        }
+      },
+      { passive: true }
+    );
+
+    startTimer();
+  }
+
   function bindViewEvents() {
+    initHeroBanner();
 
     const bindSelect = (id, key) => {
       const el = document.getElementById(id);

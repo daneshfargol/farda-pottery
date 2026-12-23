@@ -283,6 +283,17 @@ body.is-cover-active .site-header {
   color: var(--ink-primary);
 }
 
+.site-header.is-over-hero.is-hero-dark {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.site-header.is-over-hero.is-hero-dark .brand-box,
+.site-header.is-over-hero.is-hero-dark .brand-box__prefix,
+.site-header.is-over-hero.is-hero-dark .brand-box__vessel,
+.site-header.is-over-hero.is-hero-dark .brand-box__latin {
+  color: rgba(255, 255, 255, 0.94);
+}
+
 .site-header.is-over-hero .brand-box {
   color: var(--glaze-burgundy);
 }
@@ -724,119 +735,174 @@ body.is-cover-active {
 }
 
 /* ==========================================================================
-   HERO — Seamless Full-Bleed White Gallery Canvas (Aastin-Style Unified Backdrop)
+   HERO — Full-Bleed Atmospheric Brand Identity Canvas (Aastin-Inspired)
    ========================================================================== */
 .hero--identity {
   position: relative;
   width: 100%;
-  min-height: min(86svh, 740px);
+  height: min(90svh, 730px);
+  min-height: 540px;
   margin-top: 0;
-  padding-top: calc(var(--header-height) + 40px);
-  padding-bottom: clamp(48px, 8vh, 88px);
-  background-color: #FFFFFF;
-  color: var(--ink-primary);
-  display: flex;
-  align-items: center;
+  background-color: #f3f1ed;
+  color: #ffffff;
   overflow: hidden;
 }
 
-.hero__seamless-bg {
+.hero__slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(var(--header-height) + 28px) var(--gutter-desktop) 84px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-gallery), visibility 900ms ease;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.hero__slide-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left bottom;
   z-index: 1;
-  pointer-events: none;
-  animation: heroSlowSettle 1.6s var(--ease-gallery) forwards;
+  transform: scale(1);
+  transition: transform 6.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero__identity-wrap {
-  position: relative;
+.hero__slide.is-active .hero__slide-bg {
+  transform: scale(1.055);
+}
+
+.hero__slide-scrim {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: flex;
-  justify-content: flex-start;
+  pointer-events: none;
 }
 
-.hero__identity-copy {
+.hero__slide--light .hero__slide-scrim {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 18%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(ellipse 84% 58% at 50% 66%, rgba(28, 12, 15, 0.56) 0%, rgba(28, 12, 15, 0.24) 68%, rgba(28, 12, 15, 0.08) 100%),
+    linear-gradient(to top, rgba(24, 10, 13, 0.64) 0%, rgba(24, 10, 13, 0.18) 54%, transparent 100%);
+}
+
+.hero__slide--dark .hero__slide-scrim {
+  background:
+    linear-gradient(to bottom, rgba(16, 12, 12, 0.48) 0%, transparent 28%),
+    radial-gradient(ellipse 76% 52% at 50% 64%, rgba(20, 10, 12, 0.46) 0%, rgba(20, 10, 12, 0.15) 75%),
+    linear-gradient(to top, rgba(16, 9, 11, 0.66) 0%, transparent 56%);
+}
+
+.hero__slide-caption {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  max-width: 520px;
-  animation: identityFadeIn 900ms var(--ease-gallery) both;
-}
-
-@keyframes identityFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero__identity-place {
-  font-family: var(--font-editorial);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--glaze-burgundy);
-  opacity: 0.85;
-}
-
-.hero__identity-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.05rem, 3.6vw, 3.25rem);
-  line-height: 1.32;
-  color: var(--ink-primary);
-}
-
-.hero__identity-title span {
-  color: var(--glaze-burgundy);
-}
-
-.hero__identity-desc {
-  font-family: var(--font-editorial);
-  font-size: clamp(0.95rem, 1.18vw, 1.06rem);
-  line-height: 2.02;
-  color: var(--ink-secondary);
-  max-width: 470px;
-}
-
-.hero__identity-actions {
-  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-top: 6px;
+  text-align: center;
+  gap: 10px;
+  max-width: 720px;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: opacity 720ms var(--ease-gallery) 160ms, transform 760ms var(--ease-gallery) 160ms;
 }
 
-.hero__identity-link {
-  font-size: 0.88rem;
+.hero__slide.is-active .hero__slide-caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero__slide-kicker {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+  font-weight: 400;
+  color: #f3e6bd;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(18, 6, 9, 0.42);
+}
+
+.hero__slide-title {
+  font-family: var(--font-display);
   font-weight: 600;
-  color: var(--ink-primary);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-color: rgba(104, 29, 41, 0.35);
-  transition: color 180ms ease, text-decoration-color 180ms ease;
+  font-size: clamp(1.85rem, 3.6vw, 3.05rem);
+  line-height: 1.28;
+  color: #f6eed1;
+  text-shadow: 0 4px 24px rgba(18, 6, 9, 0.45);
 }
 
-.hero__identity-link:hover {
-  color: var(--glaze-burgundy);
-  text-decoration-color: var(--glaze-burgundy);
+.hero__slide-sub {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  color: rgba(250, 244, 232, 0.88);
+  line-height: 1.75;
+  text-shadow: 0 2px 12px rgba(18, 6, 9, 0.48);
+  margin-bottom: 4px;
 }
 
-@keyframes heroSlowSettle {
-  from {
-    transform: scale(1.035);
-  }
-  to {
-    transform: scale(1);
-  }
+.hero__slide-cta {
+  font-family: var(--font-editorial);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #f5ebd0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(245, 235, 208, 0.72);
+  transition: border-color 220ms ease, letter-spacing 280ms var(--ease-gallery);
+}
+
+.hero__slide:hover .hero__slide-cta {
+  border-bottom-color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.hero__dots-pill {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: rgba(24, 18, 17, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.42);
+  transition: transform 220ms var(--ease-gallery), background-color 220ms ease;
+}
+
+.hero__dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.hero__dot.is-active {
+  background-color: #ffffff;
+  transform: scale(1.25);
 }
 
 .hero__eyebrow {
@@ -4604,8 +4670,11 @@ body.is-hero-top .floating-concierge {
     gap: 28px 18px;
   }
   .hero--identity {
-    min-height: 640px;
-    padding-bottom: 40px;
+    height: min(82svh, 620px);
+    min-height: 480px;
+  }
+  .hero__slide {
+    padding-inline: var(--gutter-tablet);
   }
   .editorial-split,
   .editorial-split--reverse,
@@ -4673,14 +4742,23 @@ body.is-hero-top .floating-concierge {
   .section {
     padding-block: 42px;
   }
-  /* Crisp White Gallery Mobile Header */
-  .site-header,
-  .site-header.is-over-hero {
+  /* Transparent over full-bleed Hero on mobile, Crisp White after scrolling */
+  .site-header {
     background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: var(--ink-primary);
     border-bottom: 1px solid var(--border-hairline);
+  }
+  .site-header.is-over-hero {
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+    color: var(--ink-primary);
+  }
+  .site-header.is-over-hero.is-hero-dark {
+    color: rgba(255, 255, 255, 0.94);
   }
   .site-header.is-over-hero .brand-box,
   .site-header .brand-box {
@@ -4710,33 +4788,29 @@ body.is-hero-top .floating-concierge {
   .icon-action__text {
     display: none;
   }
-  /* Seamless Full-Bleed White Brand Identity Hero on Mobile */
+  /* Full-Bleed Atmospheric Brand Identity Hero on Mobile */
   .hero--identity {
-    min-height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    padding-top: calc(var(--header-height) + 18px);
-    padding-bottom: 0;
+    height: 82svh;
+    min-height: 500px;
+    max-height: 660px;
+    margin-top: 0;
   }
-  .hero__seamless-bg {
-    position: relative;
-    order: 2;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: 18% bottom;
-    margin-top: 12px;
+  .hero__slide {
+    padding: calc(var(--header-height) + 18px) var(--gutter-mobile) 74px;
   }
-  .hero__identity-copy {
-    gap: 14px;
+  .hero__slide-kicker {
+    font-size: 0.84rem;
   }
-  .hero__identity-title {
-    font-size: 1.72rem;
+  .hero__slide-title {
+    font-size: 1.56rem;
   }
-  .hero__identity-desc {
-    font-size: 0.88rem;
-    line-height: 1.92;
+  .hero__slide-sub {
+    font-size: 0.78rem;
+  }
+  .hero__dots-pill {
+    bottom: 18px;
+    gap: 12px;
+    padding: 8px 14px;
   }
   .editorial-split,
   .editorial-split--reverse {
