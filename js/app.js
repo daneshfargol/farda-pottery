@@ -603,18 +603,8 @@
           </div>
         </section>
 
-        <!-- QUIET ATELIER PRELUDE -->
-        <section class="atelier-prelude" aria-label="فلسفه ساخت آتلیه فردا" data-reveal>
-          <div class="container atelier-prelude__inner">
-            <span class="atelier-prelude__hairline" aria-hidden="true"></span>
-            <p class="atelier-prelude__quote">
-              هر حجم در سکوتِ گل سفید، گل رس و سنگ‌سر با دست شکل می‌گیرد و در آتشِ ۱۲۴۰ درجه یکتا می‌شود.
-            </p>
-          </div>
-        </section>
-
         <!-- CHAPTERS OF THE ATELIER -->
-        <section class="section" style="padding-top:0; padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
+        <section class="section" style="padding-top:56px; padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
           <div class="container" style="padding-bottom:36px;">
             <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
               <div>
