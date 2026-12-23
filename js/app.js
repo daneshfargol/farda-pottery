@@ -297,8 +297,6 @@
           </div>
 
           <a href="#piece/${piece.id}" class="piece-card__title">${escapeHTML(piece.titleFa)}</a>
-          <span class="piece-card__en">${escapeHTML(piece.titleEn)}</span>
-          ${craftLine ? `<p class="piece-card__craft">${escapeHTML(craftLine)}</p>` : ''}
 
           <div class="piece-card__footer">
             <div class="piece-card__price">${formatPrice(piece.price)}<span>تومان</span></div>
