@@ -491,9 +491,14 @@
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-        <!-- HERO: Seamless Brand Identity Banner (Unified White Gallery Canvas) -->
+        <!-- HERO: Seamless Full-Bleed White Gallery Canvas (Aastin-Style Unified Backdrop) -->
         <section class="hero hero--identity" aria-label="هویت آتلیه فردا">
-          <div class="container hero__identity-grid">
+          <img
+            src="assets/images/hero-atelier-seamless.jpg"
+            alt="آتلیه فردا — حجم‌های دست‌ساخته از گل سفید و سنگ‌سر"
+            class="hero__seamless-bg"
+          />
+          <div class="container hero__identity-wrap">
             <div class="hero__identity-copy">
               <span class="hero__identity-place">تهران · آتلیه سرامیک معاصر</span>
               <h1 class="hero__identity-title">
@@ -501,27 +506,12 @@
                 سکوتِ شکل‌گرفته با دست
               </h1>
               <p class="hero__identity-desc">
-                در آتلیه فردا هیچ دو حجمی شبیه هم نیستند. هر اثر با دست از گل سفید، گل رس و سنگ‌سر بر چرخِ سفالگری زاده می‌شود، با لعاب‌های معدنیِ دست‌ساز پوشش می‌گیرد و در دمای ۱۲۴۰ درجه برای همیشه یکتا می‌ماند.
+                آتلیه فردا در تهران از گل سفید، گل رس و سنگ‌سر، حجم‌هایی دست‌ساخته و بی‌قالب می‌آفریند؛ پخته‌شده در آتش ۱۲۴۰ درجه، برای فضاهایی که اصالت را به هیاهو ترجیح می‌دهند.
               </p>
               <div class="hero__identity-actions">
                 <a href="#story" class="btn btn--primary">داستان آتلیه ←</a>
                 <a href="#collections" class="hero__identity-link">مرور کالکشن‌ها</a>
               </div>
-              <div class="hero__identity-pillars">
-                <span>۱۲۴۰°C پخت کوره</span>
-                <span>·</span>
-                <span>ساختِ بی‌قالب</span>
-                <span>·</span>
-                <span>امضا و شماره در کف اثر</span>
-              </div>
-            </div>
-
-            <div class="hero__identity-visual">
-              <img
-                src="assets/images/atelier-hands.jpg"
-                alt="دستان سفالگر در حال شکل‌دهی گل بر چرخ — آتلیه فردا"
-                class="hero__identity-img"
-              />
             </div>
           </div>
         </section>

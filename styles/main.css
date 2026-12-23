@@ -276,9 +276,9 @@ body.is-cover-active .site-header {
 }
 
 .site-header.is-over-hero {
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom-color: transparent;
   color: var(--ink-primary);
 }
@@ -724,23 +724,39 @@ body.is-cover-active {
 }
 
 /* ==========================================================================
-   HERO — Seamless Brand Identity Banner (Unified Pure White Canvas)
+   HERO — Seamless Full-Bleed White Gallery Canvas (Aastin-Style Unified Backdrop)
    ========================================================================== */
 .hero--identity {
   position: relative;
   width: 100%;
-  margin-top: var(--header-height);
+  min-height: min(86svh, 740px);
+  margin-top: 0;
+  padding-top: calc(var(--header-height) + 40px);
+  padding-bottom: clamp(48px, 8vh, 88px);
   background-color: #FFFFFF;
   color: var(--ink-primary);
-  padding-block: clamp(28px, 5vh, 64px) clamp(36px, 6vh, 72px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
 }
 
-.hero__identity-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+.hero__seamless-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+  z-index: 1;
+  pointer-events: none;
+  animation: heroSlowSettle 1.6s var(--ease-gallery) forwards;
+}
+
+.hero__identity-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .hero__identity-copy {
@@ -748,7 +764,7 @@ body.is-cover-active {
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  max-width: 560px;
+  max-width: 520px;
   animation: identityFadeIn 900ms var(--ease-gallery) both;
 }
 
@@ -774,7 +790,7 @@ body.is-cover-active {
 .hero__identity-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-size: clamp(2.05rem, 3.6vw, 3.25rem);
   line-height: 1.32;
   color: var(--ink-primary);
 }
@@ -785,10 +801,10 @@ body.is-cover-active {
 
 .hero__identity-desc {
   font-family: var(--font-editorial);
-  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  font-size: clamp(0.95rem, 1.18vw, 1.06rem);
   line-height: 2.02;
   color: var(--ink-secondary);
-  max-width: 500px;
+  max-width: 470px;
 }
 
 .hero__identity-actions {
@@ -796,7 +812,7 @@ body.is-cover-active {
   align-items: center;
   flex-wrap: wrap;
   gap: 22px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .hero__identity-link {
@@ -814,41 +830,9 @@ body.is-cover-active {
   text-decoration-color: var(--glaze-burgundy);
 }
 
-.hero__identity-pillars {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-  margin-top: 8px;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero__identity-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-height: 68svh;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 66%, transparent 100%);
-}
-
-.hero__identity-img {
-  width: 100%;
-  max-height: 68svh;
-  object-fit: cover;
-  object-position: center 42%;
-  filter: contrast(1.02) saturate(0.95);
-  transform: scale(1.02);
-  animation: heroSlowSettle 1.5s var(--ease-gallery) forwards;
-}
-
 @keyframes heroSlowSettle {
   from {
-    transform: scale(1.05);
+    transform: scale(1.035);
   }
   to {
     transform: scale(1);
@@ -4619,16 +4603,9 @@ body.is-hero-top .floating-concierge {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 18px;
   }
-  .hero__identity-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .hero__identity-visual {
-    order: -1;
-    max-height: 46svh;
-  }
-  .hero__identity-img {
-    max-height: 46svh;
+  .hero--identity {
+    min-height: 640px;
+    padding-bottom: 40px;
   }
   .editorial-split,
   .editorial-split--reverse,
@@ -4733,32 +4710,33 @@ body.is-hero-top .floating-concierge {
   .icon-action__text {
     display: none;
   }
-  /* Seamless White Brand Identity Hero on Mobile */
+  /* Seamless Full-Bleed White Brand Identity Hero on Mobile */
   .hero--identity {
-    margin-top: var(--header-height);
-    padding-block: 10px 28px;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: calc(var(--header-height) + 18px);
+    padding-bottom: 0;
   }
-  .hero__identity-grid {
-    gap: 20px;
-  }
-  .hero__identity-visual {
-    max-height: 36svh;
-  }
-  .hero__identity-img {
-    max-height: 36svh;
+  .hero__seamless-bg {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 18% bottom;
+    margin-top: 12px;
   }
   .hero__identity-copy {
     gap: 14px;
   }
   .hero__identity-title {
-    font-size: 1.68rem;
+    font-size: 1.72rem;
   }
   .hero__identity-desc {
     font-size: 0.88rem;
     line-height: 1.92;
-  }
-  .hero__identity-pillars {
-    font-size: 0.7rem;
   }
   .editorial-split,
   .editorial-split--reverse {
