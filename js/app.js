@@ -288,7 +288,7 @@
           <div class="piece-card__meta-row">
             <div class="piece-card__catalog">
               <a href="#collection/${piece.collectionSlug}" class="piece-card__collection">
-                فصل ${escapeHTML(col ? col.titleFa : '')}
+                کالکشن ${escapeHTML(col ? col.titleFa : '')}
               </a>
             </div>
             <span class="piece-card__status-dot ${piece.availability === 'made-to-order' ? 'piece-card__status-dot--order' : ''}">
@@ -371,7 +371,7 @@
         <div class="exhibition-lead__content">
           <div>
             <div class="exhibition-lead__eyebrow">
-              <span>اثر شاخص گزیده · <strong class="en" style="letter-spacing:0.14em;">${escapeHTML(piece.sku)}</strong> · فصل ${escapeHTML(col ? col.titleFa : '')}</span>
+              <span>اثر شاخص گزیده · <strong class="en" style="letter-spacing:0.14em;">${escapeHTML(piece.sku)}</strong> · کالکشن ${escapeHTML(col ? col.titleFa : '')}</span>
               <span class="piece-card__status-dot ${piece.availability === 'made-to-order' ? 'piece-card__status-dot--order' : ''}">
                 ${escapeHTML(piece.availabilityLabelFa)}
               </span>
@@ -470,18 +470,43 @@
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
+        const colPieces = getPiecesByCollection(col.slug);
+        const orderedPieces = [...colPieces].sort((a, b) => {
+          const aMatch = a.images[0] && a.images[0].src === col.coverImage ? -1 : 0;
+          const bMatch = b.images[0] && b.images[0].src === col.coverImage ? -1 : 0;
+          return aMatch - bMatch;
+        });
         const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse editorial-split--dark' : '';
         return `
           <article class="editorial-split ${reverseClass}" data-reveal>
             <div class="editorial-split__media">
-              <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
-                <img src="${escapeHTML(col.coverImage)}" alt="فصل ${escapeHTML(col.titleFa)}" class="editorial-split__img" loading="lazy" />
-              </a>
+              <div class="collection-album">
+                ${orderedPieces
+                  .slice(0, 3)
+                  .map(
+                    (p, stackIdx) => `
+                  <a
+                    href="#piece/${p.id}"
+                    class="collection-album__card"
+                    data-stack="${stackIdx}"
+                    title="${escapeHTML(p.titleFa)}"
+                    aria-label="مشاهده ${escapeHTML(p.titleFa)}"
+                  >
+                    <img
+                      src="${escapeHTML(p.images[0] ? p.images[0].src : col.coverImage)}"
+                      alt="${escapeHTML(p.titleFa)}"
+                      loading="lazy"
+                    />
+                  </a>
+                `
+                  )
+                  .join('')}
+              </div>
             </div>
 
             <a href="#collection/${col.slug}" class="editorial-split__content" style="text-decoration:none; color:inherit;">
               <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
-              <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
+              <h3 class="editorial-split__fa">کالکشن «${escapeHTML(col.titleFa)}»</h3>
               <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
             </a>
           </article>
@@ -536,12 +561,12 @@
           </div>
         </section>
 
-        <!-- CHAPTERS OF THE ATELIER -->
-        <section class="section" style="padding-top:56px; padding-bottom:0;" aria-label="فصل‌های آتلیه فردا">
+        <!-- COLLECTIONS OF THE ATELIER -->
+        <section class="section" style="padding-top:56px; padding-bottom:0;" aria-label="کالکشن‌های آتلیه فردا">
           <div class="container" style="padding-bottom:36px;">
             <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
               <div>
-                <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
+                <h2 class="section-head__title" style="margin-bottom:0;">کالکشن‌های آتلیه</h2>
               </div>
               <a href="#archive" class="btn btn--outline">همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
             </div>
@@ -574,13 +599,13 @@
           <nav class="breadcrumb" aria-label="مسیر صفحه">
             <a href="#home">صفحه نخست</a>
             <span>/</span>
-            <span>فصل‌ها و مجموعه‌ها</span>
+            <span>کالکشن‌ها و مجموعه‌ها</span>
           </nav>
 
           <header class="archive-header">
-            <h1 class="archive-header__title">فصل‌ها و مجموعه‌های آتلیه فردا</h1>
+            <h1 class="archive-header__title">کالکشن‌ها و مجموعه‌های آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
-              مجموعه‌ها به‌صورت فصلی و در تیراژ محدود متولد می‌شوند. وارد هر فصل شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
+              مجموعه‌ها به‌صورت دوره‌ای و در تیراژ محدود متولد می‌شوند. وارد هر کالکشن شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
             </p>
           </header>
         </div>
@@ -599,12 +624,12 @@
                   </div>
                   <div class="editorial-split__content">
                     <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
-                    <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
+                    <h3 class="editorial-split__fa">کالکشن «${escapeHTML(col.titleFa)}»</h3>
                     <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
                     <p class="editorial-split__story" style="font-size:0.86rem; opacity:0.78;">${escapeHTML(col.storyExtendedFa[0])}</p>
                     <div class="editorial-split__footer">
                       <a href="#collection/${col.slug}" class="btn ${isDark ? 'btn--outline' : 'btn--primary'}">
-                        مشاهده‌ی ${toFaDigits(pieces.length)} شیء این فصل
+                        مشاهده‌ی ${toFaDigits(pieces.length)} شیء این کالکشن
                       </a>
                       <span style="font-size:0.8rem; color:var(--ink-muted);">${escapeHTML(col.firingTempFa)}</span>
                     </div>
@@ -631,7 +656,7 @@
           <nav class="breadcrumb" aria-label="مسیر صفحه">
             <a href="#home">صفحه نخست</a>
             <span>/</span>
-            <a href="#collections">فصل‌ها و مجموعه‌ها</a>
+            <a href="#collections">کالکشن‌ها و مجموعه‌ها</a>
             <span>/</span>
             <span>${escapeHTML(col.titleFa)}</span>
           </nav>
@@ -644,7 +669,7 @@
             <div class="collection-hero__story-wrap">
               <h1 class="editorial-split__en" style="margin-bottom:-6px;">${escapeHTML(col.titleEn)}</h1>
               <h2 class="fa-display" style="font-size:clamp(1.55rem, 2.7vw, 2.15rem); font-weight:700;">
-                فصل «${escapeHTML(col.titleFa)}»
+                کالکشن «${escapeHTML(col.titleFa)}»
               </h2>
               <p style="font-family:var(--font-editorial); font-size:0.98rem; color:var(--ink-primary); line-height:1.9;">
                 ${escapeHTML(col.storyFa)}
@@ -678,7 +703,7 @@
             <div class="section-head section-head--ruled">
               <div>
                 <h2 class="fa-display" style="font-size:1.6rem; font-weight:700;">
-                  اشیاء فصل «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
+                  اشیاء کالکشن «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
                 </h2>
               </div>
             </div>
@@ -690,9 +715,9 @@
 
           <section style="border-top:1px solid var(--ink-primary); padding-block:38px 76px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
             <div>
-              <strong class="fa-display" style="font-size:1.3rem;">فصل بعدی: «${escapeHTML(nextCol.titleFa)}»</strong>
+              <strong class="fa-display" style="font-size:1.3rem;">کالکشن بعدی: «${escapeHTML(nextCol.titleFa)}»</strong>
             </div>
-            <a href="#collection/${nextCol.slug}" class="btn btn--outline">ورود به فصل بعدی ←</a>
+            <a href="#collection/${nextCol.slug}" class="btn btn--outline">ورود به کالکشن بعدی ←</a>
           </section>
         </div>
       </div>
@@ -742,7 +767,7 @@
           <header class="archive-header">
             <h1 class="archive-header__title">آرشیو اشیاء آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
-              پالایش بر اساس فصل، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
+              پالایش بر اساس کالکشن، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
             </p>
           </header>
 
@@ -767,12 +792,12 @@
 
           <div class="archive-controls">
             <div class="filter-selects">
-              <select class="select-box" id="filterCollection" aria-label="پالایش فصل">
-                <option value="all" ${f.collection === 'all' ? 'selected' : ''}>همه فصل‌ها</option>
+              <select class="select-box" id="filterCollection" aria-label="پالایش کالکشن">
+                <option value="all" ${f.collection === 'all' ? 'selected' : ''}>همه کالکشن‌ها</option>
                 ${DATA.collections
                   .map(
                     (c) =>
-                      `<option value="${c.slug}" ${f.collection === c.slug ? 'selected' : ''}>فصل ${escapeHTML(c.titleFa)}</option>`
+                      `<option value="${c.slug}" ${f.collection === c.slug ? 'selected' : ''}>کالکشن ${escapeHTML(c.titleFa)}</option>`
                   )
                   .join('')}
               </select>
@@ -886,7 +911,7 @@
           <nav class="breadcrumb" aria-label="مسیر صفحه">
             <a href="#home">صفحه نخست</a>
             <span>/</span>
-            <a href="#collection/${col.slug}">فصل ${escapeHTML(col.titleFa)}</a>
+            <a href="#collection/${col.slug}">کالکشن ${escapeHTML(col.titleFa)}</a>
             <span>/</span>
             <span>${escapeHTML(piece.titleFa)}</span>
           </nav>
@@ -954,7 +979,7 @@
               </div>
 
               <a href="#collection/${col.slug}" class="piece-info__col-link">
-                از فصل «${escapeHTML(col.titleFa)}» (${escapeHTML(col.titleEn)}) ←
+                از کالکشن «${escapeHTML(col.titleFa)}» (${escapeHTML(col.titleEn)}) ←
               </a>
 
               <div class="piece-info__price-row">
@@ -1067,9 +1092,9 @@
             <section class="section section--tight section--bordered">
               <div class="section-head section-head--ruled">
                 <div>
-                  <h2 class="fa-display" style="font-size:1.5rem; font-weight:700;">دیگر اشیاء فصل «${escapeHTML(col.titleFa)}»</h2>
+                  <h2 class="fa-display" style="font-size:1.5rem; font-weight:700;">دیگر اشیاء کالکشن «${escapeHTML(col.titleFa)}»</h2>
                 </div>
-                <a href="#collection/${col.slug}" class="link-line">مطالعه‌ی کامل فصل</a>
+                <a href="#collection/${col.slug}" class="link-line">مطالعه‌ی کامل کالکشن</a>
               </div>
               <div class="pieces-grid pieces-grid--3col">
                 ${related.map((p) => renderPieceCard(p)).join('')}
@@ -1119,7 +1144,7 @@
                 نام «فردا» برای ما ایستگاهی است میان امروز و آنچه در سکوت کوره دگرگون می‌شود؛ جایی که خاک خامِ نرم، پس از بیست‌وچهار ساعت آتش، به حجمی ماندگار بدل می‌گردد. هر قطعه با شماره‌ی ثبت و شناسنامه‌ی آتلیه روانه‌ی خانه‌ی شما می‌شود.
               </p>
               <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
-                <a href="#collections" class="btn btn--primary">مرور فصل‌های آتلیه</a>
+                <a href="#collections" class="btn btn--primary">مرور کالکشن‌های آتلیه</a>
                 <a href="#archive" class="btn btn--outline">آرشیو کامل اشیاء</a>
               </div>
             </div>
@@ -1193,11 +1218,11 @@
             <div class="cart-box empty-box" style="max-width:760px; margin-inline:auto;">
               <h1 class="empty-box__title">فهرست سفارش شما در حال حاضر خالی است.</h1>
               <p class="empty-box__desc">
-                فصل‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
+                کالکشن‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
               </p>
               <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
                 <a href="#archive" class="btn btn--primary">ورود به آرشیو اشیاء</a>
-                <a href="#collections" class="btn btn--outline">مطالعه‌ی فصل‌ها</a>
+                <a href="#collections" class="btn btn--outline">مطالعه‌ی کالکشن‌ها</a>
               </div>
             </div>
           </div>
@@ -1218,7 +1243,7 @@
             <div>
               <a href="#piece/${piece.id}" class="cart-item__title">${escapeHTML(piece.titleFa)}</a>
               <div class="cart-item__meta">
-                کد ${escapeHTML(piece.sku)} &nbsp;·&nbsp; فصل ${escapeHTML(col ? col.titleFa : '')} &nbsp;·&nbsp; ${escapeHTML(piece.availabilityLabelFa)}
+                کد ${escapeHTML(piece.sku)} &nbsp;·&nbsp; کالکشن ${escapeHTML(col ? col.titleFa : '')} &nbsp;·&nbsp; ${escapeHTML(piece.availabilityLabelFa)}
               </div>
               <div class="cart-item__controls">
                 <div class="mini-stepper">
@@ -1713,7 +1738,7 @@
       <a href="#piece/${p.id}" class="search-result-row" data-close-overlays>
         <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" class="search-result-row__thumb" loading="lazy" />
         <div>
-          <span class="search-result-row__meta">فصل ${escapeHTML(col ? col.titleFa : '')}</span>
+          <span class="search-result-row__meta">کالکشن ${escapeHTML(col ? col.titleFa : '')}</span>
           <strong class="search-result-row__title">${escapeHTML(p.titleFa)}</strong>
         </div>
         <span class="search-result-row__price">${formatPrice(p.price)}<span>تومان</span></span>
@@ -2272,7 +2297,7 @@
           .map(
             (c) => `
           <a href="#collection/${c.slug}" class="index-submenu__link" data-close-overlays>
-            <span>${escapeHTML(c.numberFa)} · فصل ${escapeHTML(c.titleFa)}</span>
+            <span>${escapeHTML(c.numberFa)} · کالکشن ${escapeHTML(c.titleFa)}</span>
             <span class="index-submenu__num">${toFaDigits(getPiecesByCollection(c.slug).length)} اثر</span>
           </a>
         `
