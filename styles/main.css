@@ -4776,6 +4776,9 @@ body.is-hero-top .floating-concierge {
     padding: 2px 4px;
     gap: 2px;
   }
+  .site-header.is-over-hero.is-hero-dark .brand-box {
+    color: rgba(255, 255, 255, 0.94);
+  }
   .brand-box__lockup {
     gap: 7px;
   }
@@ -4794,7 +4797,8 @@ body.is-hero-top .floating-concierge {
     letter-spacing: 0.34em;
     padding-left: 0.34em;
   }
-  .icon-action__text {
+  .icon-action__text,
+  .header-zone--end .icon-action {
     display: none;
   }
   /* Full-Bleed Atmospheric Brand Identity Hero on Mobile */
