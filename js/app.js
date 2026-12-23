@@ -510,24 +510,7 @@
       .join('');
 
     return `
-      <!-- OPENING COVER: Pixel-Synced Burgundy Veil Dissolve -->
-      <section class="opening-cover ${state.coverDismissed ? 'is-dismissed' : ''}" id="openingCover" aria-label="جلد آتلیه فردا">
-        <div class="opening-cover__meta">
-          <span class="opening-cover__meta-item en-display">Tehran</span>
-          <span class="opening-cover__meta-item">۱۴۰۵</span>
-        </div>
-
-        <div class="container opening-cover__center">
-          <span class="opening-cover__en">${escapeHTML(hero.titleEn)}</span>
-          <span class="opening-cover__fa">آتلیه فردا</span>
-        </div>
-
-        <button type="button" class="opening-cover__cue" id="enterAtelierBtn" aria-label="ورود به صفحه اصلی">
-          <span class="opening-cover__cue-line" aria-hidden="true"></span>
-        </button>
-      </section>
-
-      <!-- MAIN SITE REVEAL SHEET (Glides up over the pinned cover) -->
+      <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
         <section class="hero" aria-label="معرفی آتلیه فردا">
@@ -1773,20 +1756,10 @@
     };
   }
 
-  function setCoverDismissed(dismissed) {
-    state.coverDismissed = dismissed;
-    const coverEl = document.getElementById('openingCover');
-    if (coverEl) {
-      coverEl.classList.toggle('is-dismissed', dismissed);
-    }
-    updateHeaderState();
-  }
-
   function updateHeaderState() {
     const { route } = parseHash();
-    const isCoverActive = route === 'home' && !state.coverDismissed;
     const isOverHero = route === 'home' && window.scrollY < 72;
-    document.body.classList.toggle('is-cover-active', isCoverActive);
+    document.body.classList.remove('is-cover-active');
     headerEl.classList.toggle('is-over-hero', isOverHero);
     document.body.classList.toggle('is-hero-top', route === 'home' && window.scrollY < 220);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
@@ -2360,75 +2333,6 @@
     });
 
     window.addEventListener('scroll', updateHeaderState, { passive: true });
-
-    /* Curtain Cover Scroll Physics:
-       - 1 downward scroll/swipe dismisses the cover smoothly to the Pottery Hero.
-       - Once dismissed, scrolling back up stops cleanly at the Hero.
-       - Requires multiple strong upward scrolls at the very top (scrollY <= 2) to pull the cover back. */
-    let upPullAccum = 0;
-    let upPullCount = 0;
-    let upPullResetTimer = null;
-
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        const { route } = parseHash();
-        if (route !== 'home') return;
-
-        if (!state.coverDismissed) {
-          if (e.deltaY > 12) {
-            e.preventDefault();
-            setCoverDismissed(true);
-          }
-          return;
-        }
-
-        if (window.scrollY <= 2 && e.deltaY < -24) {
-          upPullAccum += Math.abs(e.deltaY);
-          upPullCount += 1;
-          clearTimeout(upPullResetTimer);
-          upPullResetTimer = setTimeout(() => {
-            upPullAccum = 0;
-            upPullCount = 0;
-          }, 950);
-
-          if (upPullCount >= 3 && upPullAccum >= 380) {
-            upPullAccum = 0;
-            upPullCount = 0;
-            setCoverDismissed(false);
-          }
-        } else if (e.deltaY > 0 || window.scrollY > 4) {
-          upPullAccum = 0;
-          upPullCount = 0;
-        }
-      },
-      { passive: false }
-    );
-
-    let touchStartY = 0;
-    window.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches && e.touches[0]) {
-          touchStartY = e.touches[0].clientY;
-        }
-      },
-      { passive: true }
-    );
-    window.addEventListener(
-      'touchend',
-      (e) => {
-        const { route } = parseHash();
-        if (route !== 'home' || !e.changedTouches || !e.changedTouches[0]) return;
-        const dy = touchStartY - e.changedTouches[0].clientY;
-        if (!state.coverDismissed && dy > 36) {
-          setCoverDismissed(true);
-        } else if (state.coverDismissed && window.scrollY <= 2 && dy < -150) {
-          setCoverDismissed(false);
-        }
-      },
-      { passive: true }
-    );
 
     window.addEventListener('hashchange', () => {
       closeAllOverlays();
