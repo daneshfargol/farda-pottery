@@ -461,7 +461,6 @@
               <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
                 <img src="${escapeHTML(col.coverImage)}" alt="فصل ${escapeHTML(col.titleFa)}" class="editorial-split__img" loading="lazy" />
               </a>
-              <span class="editorial-split__index">فصل ${col.numberFa} / ۰۴</span>
             </div>
 
             <div class="editorial-split__content">
@@ -511,9 +510,6 @@
                 <a href="#collection/${col.slug}" class="link-line">
                   ورود به فصل و شناسنامه آثار
                 </a>
-                <div class="tag-row">
-                  ${col.tags.map((t) => `<span class="tag-pill">${escapeHTML(t)}</span>`).join('')}
-                </div>
               </div>
             </div>
           </article>
@@ -530,7 +526,6 @@
         </div>
 
         <div class="container opening-cover__center">
-          <span class="opening-cover__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
           <span class="opening-cover__en">${escapeHTML(hero.titleEn)}</span>
           <span class="opening-cover__fa">آتلیه فردا</span>
         </div>
@@ -550,13 +545,11 @@
           </div>
 
           <div class="container hero__top">
-            <span class="hero__eyebrow">${escapeHTML(hero.eyebrowEn)}</span>
             <h1 class="hero__title-en">${escapeHTML(hero.titleEn)}</h1>
             <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
           </div>
 
           <div class="hero__foot-plate" aria-hidden="true">
-            <span class="hero__plate-note">پخت ۱۴۰۵ · تهران</span>
             <div class="hero__scroll-whisper"></div>
           </div>
         </section>
@@ -698,7 +691,6 @@
                     <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
                       <img src="${escapeHTML(col.coverImage)}" alt="${escapeHTML(col.titleFa)}" class="editorial-split__img" />
                     </a>
-                    <span class="editorial-split__index">Chapter ${col.number}</span>
                   </div>
                   <div class="editorial-split__content">
                     <div class="editorial-split__kicker">
