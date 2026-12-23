@@ -491,7 +491,6 @@
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
-        const colPieces = getPiecesByCollection(col.slug);
         const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse editorial-split--dark' : '';
         return `
           <article class="editorial-split ${reverseClass}" data-reveal>
@@ -501,49 +500,11 @@
               </a>
             </div>
 
-            <div class="editorial-split__content">
+            <a href="#collection/${col.slug}" class="editorial-split__content" style="text-decoration:none; color:inherit;">
               <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
               <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
               <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
-
-              <div class="editorial-split__specs">
-                <div>
-                  <span class="spec-mini__label">کالبد خاک</span>
-                  <span class="spec-mini__val">${escapeHTML(col.clayFa)}</span>
-                </div>
-                <div>
-                  <span class="spec-mini__label">پوسته‌ی لعاب</span>
-                  <span class="spec-mini__val">${escapeHTML(col.glazeFa)}</span>
-                </div>
-                <div>
-                  <span class="spec-mini__label">دمای کوره</span>
-                  <span class="spec-mini__val">${escapeHTML(col.firingTempFa)}</span>
-                </div>
-              </div>
-
-              <div>
-                <span class="editorial-split__thumbs-label">
-                  اشیاء ثبت‌شده در این فصل (${toFaDigits(colPieces.length)} اثر)
-                </span>
-                <div class="editorial-split__thumbs">
-                  ${colPieces
-                    .map(
-                      (p) => `
-                    <a href="#piece/${p.id}" class="mini-piece-thumb" title="${escapeHTML(p.titleFa)}">
-                      <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" loading="lazy" />
-                    </a>
-                  `
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <div class="editorial-split__footer">
-                <a href="#collection/${col.slug}" class="link-line">
-                  ورود به فصل و شناسنامه آثار
-                </a>
-              </div>
-            </div>
+            </a>
           </article>
         `;
       })
