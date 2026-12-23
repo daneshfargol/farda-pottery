@@ -446,9 +446,9 @@
   /* --- 1. HOME VIEW --- */
   const HERO_BANNER_SLIDES = [
     { id: 'fp-04', desktopImage: 'assets/images/hero-wide-mugs.jpg', mobileImage: 'assets/images/col-morning-mugs.jpg' },
-    { id: 'fp-07', desktopImage: 'assets/images/hero-wide-basalt.jpg', mobileImage: 'assets/images/col-earth-basalt.jpg' },
     { id: 'fp-10', desktopImage: 'assets/images/hero-wide-nested.jpg', mobileImage: 'assets/images/col-table-nested.jpg' },
-    { id: 'fp-01', desktopImage: 'assets/images/hero-wide-pedestal.jpg', mobileImage: 'assets/images/col-ash-pedestal.jpg' }
+    { id: 'fp-01', desktopImage: 'assets/images/hero-wide-pedestal.jpg', mobileImage: 'assets/images/col-ash-pedestal.jpg' },
+    { id: 'fp-05', desktopImage: 'assets/images/hero-wide-espresso.jpg', mobileImage: 'assets/images/col-morning-espresso.jpg' }
   ];
 
   let heroCarouselTimer = null;

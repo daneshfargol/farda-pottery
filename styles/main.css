@@ -724,7 +724,7 @@ body.is-cover-active {
 }
 
 /* ==========================================================================
-   HERO — Pure Gallery White Triptych Showcase (Zero-Crop 3:4 Frames)
+   HERO — Single-Image Gallery White Banner (16:9 Desktop / 3:4 Mobile)
    ========================================================================== */
 .hero {
   position: relative;
@@ -732,7 +732,7 @@ body.is-cover-active {
   margin-top: var(--header-height);
   background-color: #FFFFFF;
   color: var(--ink-primary);
-  padding-block: clamp(16px, 2.6vh, 32px);
+  padding-block: clamp(14px, 2.2vh, 26px);
   overflow: hidden;
 }
 
@@ -743,21 +743,24 @@ body.is-cover-active {
 
 .hero__stage {
   position: relative;
-  width: min(100%, calc((100svh - var(--header-height) - 64px) * 2.28));
+  width: min(100%, calc((100svh - var(--header-height) - 56px) * 1.777));
+  aspect-ratio: 16 / 9;
   margin-inline: auto;
+  overflow: hidden;
+  background-color: var(--bg-studio);
+  border: 1px solid rgba(104, 29, 41, 0.08);
 }
 
 .hero__slides {
   position: relative;
   width: 100%;
-  display: grid;
+  height: 100%;
 }
 
 .hero__slide {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
+  position: absolute;
+  inset: 0;
+  display: block;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -769,15 +772,13 @@ body.is-cover-active {
   visibility: visible;
   pointer-events: auto;
   z-index: 2;
+  cursor: pointer;
 }
 
-.hero__frame {
+.hero__picture {
   display: block;
-  position: relative;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background-color: var(--bg-studio);
-  border: 1px solid rgba(104, 29, 41, 0.08);
+  width: 100%;
+  height: 100%;
 }
 
 .hero__img {
@@ -785,11 +786,11 @@ body.is-cover-active {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition: transform 820ms var(--ease-gallery);
+  transition: transform 3600ms var(--ease-gallery);
 }
 
-.hero__frame:hover .hero__img {
-  transform: scale(1.028);
+.hero__slide:hover .hero__img {
+  transform: scale(1.018);
 }
 
 .hero__nav {
@@ -4455,13 +4456,8 @@ body.is-hero-top .floating-concierge {
     gap: 28px 18px;
   }
   .hero__stage {
-    width: min(100%, calc((100svh - var(--header-height) - 56px) * 1.52));
-  }
-  .hero__slide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hero__frame--3 {
-    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
   }
   .editorial-split,
   .editorial-split--reverse,
@@ -4566,7 +4562,7 @@ body.is-hero-top .floating-concierge {
   .icon-action__text {
     display: none;
   }
-  /* Pure White Single 3:4 Hero Frame on Mobile */
+  /* Pure White Single 3:4 Hero Banner on Mobile */
   .hero {
     margin-top: var(--header-height);
     margin-inline: 0;
@@ -4580,17 +4576,8 @@ body.is-hero-top .floating-concierge {
   .hero__stage {
     width: 100%;
     max-width: 440px;
-  }
-  .hero__slide {
-    grid-template-columns: 1fr;
-  }
-  .hero__frame--2,
-  .hero__frame--3 {
-    display: none;
-  }
-  .hero__frame--1 {
     aspect-ratio: 3 / 4;
-    max-height: 68svh;
+    max-height: 70svh;
   }
   .editorial-split,
   .editorial-split--reverse {
