@@ -408,8 +408,8 @@ body.is-cover-active .site-header {
 }
 
 .brand-box__latin {
-  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
-  font-weight: 500;
+  font-family: var(--font-latin-display);
+  font-weight: 400;
   font-size: 0.55rem;
   letter-spacing: 0.42em;
   padding-left: 0.42em;
@@ -659,8 +659,8 @@ body.is-cover-active {
 }
 
 .opening-cover__en {
-  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
-  font-weight: 300;
+  font-family: var(--font-latin-display);
+  font-weight: 400;
   font-size: clamp(2.1rem, 3.6vw, 3.4rem);
   letter-spacing: 0.14em;
   line-height: 1.12;
@@ -854,8 +854,8 @@ body.is-cover-active {
 }
 
 .hero__title-en {
-  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
-  font-weight: 300;
+  font-family: var(--font-latin-display);
+  font-weight: 400;
   font-size: clamp(2.1rem, 3.6vw, 3.4rem);
   letter-spacing: 0.14em;
   line-height: 1.12;

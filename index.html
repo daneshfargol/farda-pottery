@@ -36,11 +36,8 @@
       "sameAs": ["https://instagram.com/farda.atelier"]
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/tokens.css?v=20261223g" />
-  <link rel="stylesheet" href="styles/main.css?v=20261223g" />
+  <link rel="stylesheet" href="styles/tokens.css?v=20261223i" />
+  <link rel="stylesheet" href="styles/main.css?v=20261223i" />
 </head>
 <body>
   <!-- ====================================================================
@@ -66,10 +63,23 @@
         </button>
       </div>
 
-      <!-- Center Zone: Framed Studio Mark -->
+      <!-- Center Zone: Bespoke Borderless Atelier Signature -->
       <div class="header-center">
-        <a href="#home" class="brand-box" aria-label="صفحه نخست Farda Atelier — آتلیه فردا">
-          <span class="brand-box__wordmark">Farda Atelier</span>
+        <a href="#home" class="brand-box" aria-label="صفحه نخست آتلیه فردا — Farda Atelier">
+          <span class="brand-box__lockup">
+            <span class="brand-box__prefix">آتلیه</span>
+            <svg class="brand-box__vessel" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
+              <line x1="25" y1="10" x2="39" y2="10"></line>
+              <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
+              <line x1="21" y1="50" x2="43" y2="50" opacity="0.48"></line>
+            </svg>
+            <span class="brand-box__name">فردا</span>
+          </span>
+          <span class="brand-box__sub" aria-hidden="true">
+            <span class="brand-box__line"></span>
+            <span class="brand-box__latin">FARDA</span>
+            <span class="brand-box__line"></span>
+          </span>
         </a>
       </div>
 
@@ -127,16 +137,22 @@
         </div>
 
         <div class="footer-brand-seal">
-          <div class="footer-seal-head">
-            <svg class="footer-seal-emblem" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
-              <line x1="25" y1="10" x2="39" y2="10"></line>
-              <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
-              <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
-            </svg>
-            <div class="footer-brand-box">
-              <span class="brand-box__wordmark brand-box__wordmark--footer">Farda Atelier</span>
-            </div>
-          </div>
+          <a href="#home" class="brand-box brand-box--footer" aria-label="صفحه نخست آتلیه فردا">
+            <span class="brand-box__lockup">
+              <span class="brand-box__prefix">آتلیه</span>
+              <svg class="brand-box__vessel" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
+                <line x1="25" y1="10" x2="39" y2="10"></line>
+                <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
+                <line x1="21" y1="50" x2="43" y2="50" opacity="0.48"></line>
+              </svg>
+              <span class="brand-box__name">فردا</span>
+            </span>
+            <span class="brand-box__sub" aria-hidden="true">
+              <span class="brand-box__line"></span>
+              <span class="brand-box__latin">FARDA ATELIER</span>
+              <span class="brand-box__line"></span>
+            </span>
+          </a>
           <p style="font-size:0.83rem; color:var(--ink-secondary); line-height:1.85;">
             تهران، خیابان فرشته، کوچه سرو، پلاک ۱۴<br />
             ملاقات و بازدید از آرشیو آتلیه با وقت قبلی
@@ -342,7 +358,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="data/catalog.js?v=20261223g"></script>
-  <script src="js/app.js?v=20261223g"></script>
+  <script src="data/catalog.js?v=20261223i"></script>
+  <script src="js/app.js?v=20261223i"></script>
 </body>
 </html>

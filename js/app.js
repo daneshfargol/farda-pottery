@@ -444,46 +444,25 @@
      ======================================================================== */
 
   /* --- 1. HOME VIEW --- */
-  const HERO_TRIPTYCH_SLIDES = [
-    [
-      { id: 'fp-04', image: 'assets/images/col-morning-mugs.jpg' },
-      { id: 'fp-05', image: 'assets/images/col-morning-espresso.jpg' },
-      { id: 'fp-06', image: 'assets/images/col-morning-teapot.jpg' }
-    ],
-    [
-      { id: 'fp-07', image: 'assets/images/col-earth-basalt.jpg' },
-      { id: 'fp-08', image: 'assets/images/col-earth-ochre.jpg' },
-      { id: 'fp-09', image: 'assets/images/col-earth-branch.jpg' }
-    ],
-    [
-      { id: 'fp-10', image: 'assets/images/col-table-nested.jpg' },
-      { id: 'fp-11', image: 'assets/images/col-table-platter.jpg' },
-      { id: 'fp-12', image: 'assets/images/col-table-charcoal.jpg' }
-    ],
-    [
-      { id: 'fp-02', image: 'assets/images/col-ash-vessel.jpg' },
-      { id: 'fp-01', image: 'assets/images/col-ash-pedestal.jpg' },
-      { id: 'fp-03', image: 'assets/images/atelier-hands.jpg', href: '#story', alt: 'ساخت دست‌ساز در آتلیه فردا' }
-    ]
+  const HERO_BANNER_SLIDES = [
+    { id: 'fp-04', desktopImage: 'assets/images/hero-wide-mugs.jpg', mobileImage: 'assets/images/col-morning-mugs.jpg' },
+    { id: 'fp-07', desktopImage: 'assets/images/hero-wide-basalt.jpg', mobileImage: 'assets/images/col-earth-basalt.jpg' },
+    { id: 'fp-10', desktopImage: 'assets/images/hero-wide-nested.jpg', mobileImage: 'assets/images/col-table-nested.jpg' },
+    { id: 'fp-01', desktopImage: 'assets/images/hero-wide-pedestal.jpg', mobileImage: 'assets/images/col-ash-pedestal.jpg' }
   ];
 
   let heroCarouselTimer = null;
 
   function getHeroSlides() {
-    return HERO_TRIPTYCH_SLIDES.map((group) =>
-      group
-        .map((item) => {
-          const piece = getPiece(item.id);
-          if (!piece) return null;
-          return {
-            piece,
-            href: item.href || `#piece/${piece.id}`,
-            image: item.image || (piece.images[0] ? piece.images[0].src : DATA.brand.hero.image),
-            alt: item.alt || piece.titleFa
-          };
-        })
-        .filter(Boolean)
-    ).filter((group) => group.length > 0);
+    return HERO_BANNER_SLIDES.map((item) => {
+      const piece = getPiece(item.id);
+      if (!piece) return null;
+      return {
+        piece,
+        desktopImage: item.desktopImage,
+        mobileImage: item.mobileImage
+      };
+    }).filter(Boolean);
   }
 
   function renderHome() {
@@ -514,37 +493,30 @@
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Pure Gallery White Triptych Showcase -->
+        <!-- HERO: Single Full-Frame Gallery White Banner -->
         <section class="hero hero--carousel" id="heroCarousel" aria-label="آثار منتخب آتلیه فردا">
           <div class="container hero__container">
             <div class="hero__stage">
               <div class="hero__slides" id="heroSlides">
                 ${heroSlides
                   .map(
-                    (group, idx) => `
-                  <div
+                    (slide, idx) => `
+                  <a
+                    href="#piece/${slide.piece.id}"
                     class="hero__slide ${idx === 0 ? 'is-active' : ''}"
                     data-slide-idx="${idx}"
                     aria-hidden="${idx === 0 ? 'false' : 'true'}"
+                    aria-label="مشاهده ${escapeHTML(slide.piece.titleFa)}"
                   >
-                    ${group
-                      .map(
-                        (frame, frameIdx) => `
-                      <a
-                        href="${escapeHTML(frame.href)}"
-                        class="hero__frame hero__frame--${frameIdx + 1}"
-                        aria-label="مشاهده ${escapeHTML(frame.alt)}"
-                      >
-                        <img
-                          src="${escapeHTML(frame.image)}"
-                          alt="${escapeHTML(frame.alt)}"
-                          class="hero__img"
-                        />
-                      </a>
-                    `
-                      )
-                      .join('')}
-                  </div>
+                    <picture class="hero__picture">
+                      <source media="(max-width: 640px)" srcset="${escapeHTML(slide.mobileImage)}" />
+                      <img
+                        src="${escapeHTML(slide.desktopImage)}"
+                        alt="${escapeHTML(slide.piece.titleFa)}"
+                        class="hero__img"
+                      />
+                    </picture>
+                  </a>
                 `
                   )
                   .join('')}
