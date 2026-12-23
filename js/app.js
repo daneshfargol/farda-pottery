@@ -446,46 +446,40 @@
   /* --- 1. HOME VIEW --- */
   const HERO_IDENTITY_SLIDES = [
     {
-      id: 'reel',
+      id: 'earth',
       theme: 'light',
-      kicker: '',
+      ink: 'dark',
+      headerDark: false,
+      kicker: 'آتلیه فردا · تهران',
       title: 'خاکِ بی‌قالب',
       ctaLabel: 'داستان آتلیه',
-      href: '#story',
-      cuts: [
-        { image: 'assets/images/hero-reel-ash.jpg', alt: 'تندیس خاکی دست‌ساز بر پایهٔ سنگ — آتلیه فردا', focus: 'center 48%', ink: 'dark', headerDark: false },
-        { image: 'assets/images/hero-reel-ash-macro.jpg', alt: 'بافت ماکروی خاکستر و سنگ‌سر — آتلیه فردا', focus: 'center center', ink: 'light', headerDark: true },
-        { image: 'assets/images/hero-reel-basalt-macro.jpg', alt: 'تعادل سنگ خام و سرامیک سوخته — آتلیه فردا', focus: 'center 46%', ink: 'light', headerDark: false }
-      ]
+      href: '#story'
     },
     {
       id: 'kiln',
       theme: 'dark',
+      ink: 'light',
+      headerDark: true,
       kicker: 'آتش و سکوت',
       title: '۱۲۴۰ درجه',
       ctaLabel: 'شناخت خاک و کوره',
-      href: '#story',
-      cuts: [
-        { image: 'assets/images/hero-monolith.jpg', alt: 'حجم‌های خاموش آتلیه فردا در سایه‌روشن کوره', focus: 'center 60%', ink: 'light', headerDark: true }
-      ]
+      href: '#story'
     },
     {
       id: 'edition',
       theme: 'light',
-      kicker: 'تهران · تک‌نسخه',
+      ink: 'dark',
+      headerDark: false,
+      kicker: 'تک‌نسخه',
       title: 'یک‌بار برای همیشه',
       ctaLabel: 'مرور کالکشن‌ها',
-      href: '#collections',
-      cuts: [
-        { image: 'assets/images/hero-reel-branch.jpg', alt: 'فرم ارگانیک دست‌ساز از گل سفید — آتلیه فردا', focus: 'center 52%', ink: 'dark', headerDark: false }
-      ]
+      href: '#collections'
     }
   ];
 
   let heroBannerTimer = null;
-  let heroReelCutTimer = null;
+  let heroCanvasRAF = null;
   let activeHeroSlideIndex = 0;
-  let activeHeroCutIndex = 0;
 
   function renderHome() {
     const homeCollectionsHTML = DATA.collections
@@ -535,43 +529,27 @@
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
         <h1 class="sr-only">Farda Atelier — آتلیه فردا، اشیاء سرامیکی و حجم‌های معاصر</h1>
-        <!-- HERO: Avant-Garde Zero-Scrim Living Art-Film Stage -->
+        <!-- HERO: Retina-Sharp Conceptual Kinetic Installation (Zero Product Photos) -->
         <section class="hero hero--identity" id="heroBanner" aria-label="هویت آتلیه فردا">
+          <canvas class="hero__canvas" id="heroArtCanvas" aria-hidden="true"></canvas>
           <div class="hero__slides" id="heroSlides">
-            ${HERO_IDENTITY_SLIDES.map((slide, idx) => {
-              const firstCut = slide.cuts[0];
-              return `
+            ${HERO_IDENTITY_SLIDES.map(
+              (slide, idx) => `
               <a
                 href="${escapeHTML(slide.href)}"
-                class="hero__slide hero__slide--ink-${firstCut.ink} ${idx === 0 ? 'is-active' : ''}"
+                class="hero__slide hero__slide--ink-${slide.ink} ${idx === 0 ? 'is-active' : ''}"
                 data-slide-idx="${idx}"
-                data-ink="${firstCut.ink}"
                 aria-hidden="${idx === 0 ? 'false' : 'true'}"
                 aria-label="${escapeHTML(slide.title)} — ${escapeHTML(slide.ctaLabel)}"
               >
-                <div class="hero__cuts">
-                  ${slide.cuts
-                    .map(
-                      (cut, cutIdx) => `
-                    <img
-                      src="${escapeHTML(cut.image)}"
-                      alt="${escapeHTML(cut.alt)}"
-                      class="hero__cut-img ${cutIdx === 0 ? 'is-cut-active' : ''}"
-                      data-cut-idx="${cutIdx}"
-                      style="object-position:${cut.focus};"
-                    />
-                  `
-                    )
-                    .join('')}
-                </div>
                 <div class="hero__slide-caption">
                   ${slide.kicker ? `<span class="hero__slide-kicker">${escapeHTML(slide.kicker)}</span>` : ''}
                   <h2 class="hero__slide-title">${escapeHTML(slide.title)}</h2>
                   <span class="hero__slide-cta">${escapeHTML(slide.ctaLabel)}</span>
                 </div>
               </a>
-            `;
-            }).join('')}
+            `
+            ).join('')}
           </div>
 
           <div class="hero__dots-pill" role="group" aria-label="اسلایدهای هویت برند">
@@ -1799,12 +1777,10 @@
     const heroBoundary = heroEl ? Math.max(120, heroEl.offsetHeight - 84) : 520;
     const isOverHero = route === 'home' && window.scrollY < heroBoundary;
     const activeSlide = HERO_IDENTITY_SLIDES[activeHeroSlideIndex] || HERO_IDENTITY_SLIDES[0];
-    const activeCut = (activeSlide.cuts && activeSlide.cuts[activeHeroCutIndex]) || (activeSlide.cuts && activeSlide.cuts[0]);
-    const isHeaderDark = Boolean(activeCut ? activeCut.headerDark : activeSlide.theme === 'dark');
 
     document.body.classList.remove('is-cover-active');
     headerEl.classList.toggle('is-over-hero', isOverHero);
-    headerEl.classList.toggle('is-hero-dark', isOverHero && isHeaderDark);
+    headerEl.classList.toggle('is-hero-dark', isOverHero && Boolean(activeSlide.headerDark));
     headerEl.classList.toggle('is-scrolled', !isOverHero && window.scrollY > 12);
     document.body.classList.toggle('is-hero-top', isOverHero);
     document.body.classList.toggle('is-checkout-flow', route === 'cart' || route === 'checkout');
@@ -1954,12 +1930,13 @@
       clearInterval(heroBannerTimer);
       heroBannerTimer = null;
     }
-    if (heroReelCutTimer) {
-      clearInterval(heroReelCutTimer);
-      heroReelCutTimer = null;
+    if (heroCanvasRAF) {
+      cancelAnimationFrame(heroCanvasRAF);
+      heroCanvasRAF = null;
     }
 
     const banner = document.getElementById('heroBanner');
+    const canvas = document.getElementById('heroArtCanvas');
     if (!banner) return;
 
     const slideEls = Array.from(banner.querySelectorAll('.hero__slide'));
@@ -1967,41 +1944,172 @@
     if (slideEls.length === 0) return;
 
     activeHeroSlideIndex = 0;
-    activeHeroCutIndex = 0;
+    updateHeaderState();
 
-    const applyCut = (slideIndex, cutIndex) => {
-      const slideData = HERO_IDENTITY_SLIDES[slideIndex];
-      const slideEl = slideEls[slideIndex];
-      if (!slideData || !slideEl) return;
-      const cuts = slideData.cuts || [];
-      const safeCutIdx = cutIndex % Math.max(1, cuts.length);
-      activeHeroCutIndex = safeCutIdx;
-      const cutData = cuts[safeCutIdx];
-      slideEl.querySelectorAll('.hero__cut-img').forEach((imgEl, i) => {
-        imgEl.classList.toggle('is-cut-active', i === safeCutIdx);
+    // Retina-sharp Procedural Conceptual Clay & Translucent Glass Installation
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let pointerX = 0;
+      let pointerY = 0;
+      let smoothPX = 0;
+      let smoothPY = 0;
+      let mixSlide = 0;
+
+      const resizeCanvas = () => {
+        const rect = banner.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      banner.addEventListener('pointermove', (e) => {
+        const r = banner.getBoundingClientRect();
+        pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
       });
-      if (cutData) {
-        slideEl.classList.toggle('hero__slide--ink-dark', cutData.ink === 'dark');
-        slideEl.classList.toggle('hero__slide--ink-light', cutData.ink === 'light');
-      }
-      updateHeaderState();
-    };
 
-    const startReelCuts = () => {
-      if (heroReelCutTimer) {
-        clearInterval(heroReelCutTimer);
-        heroReelCutTimer = null;
+      const drawOrganicStratum = (cx, cy, rx, ry, rot, time, phase, fill, stroke, alpha) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        const steps = 44;
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const wobble =
+            1 +
+            0.045 * Math.sin(a * 3 + time * 0.55 + phase) +
+            0.028 * Math.cos(a * 5 - time * 0.35 + phase * 1.4);
+          const x = Math.cos(a) * rx * wobble;
+          const y = Math.sin(a) * ry * wobble;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      const renderFrame = (now) => {
+        if (!document.body.contains(canvas)) return;
+        const rect = banner.getBoundingClientRect();
+        if (rect.bottom > -40) {
+          const t = now * 0.001;
+          smoothPX += (pointerX - smoothPX) * 0.05;
+          smoothPY += (pointerY - smoothPY) * 0.05;
+          mixSlide += (activeHeroSlideIndex - mixSlide) * 0.06;
+
+          const isDarkMode = Math.round(mixSlide) === 1;
+          // 1. Studio Ground / Kiln Atmosphere
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+          if (isDarkMode) {
+            bgGrad.addColorStop(0, '#22090e');
+            bgGrad.addColorStop(0.55, '#340e16');
+            bgGrad.addColorStop(1, '#1a060a');
+          } else {
+            bgGrad.addColorStop(0, '#f4f2ee');
+            bgGrad.addColorStop(0.65, '#ece7df');
+            bgGrad.addColorStop(1, '#e4ddd2');
+          }
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // 2. Sculptural Kinetic Mineral & Translucent Burgundy Strata
+          const minDim = Math.min(width, height);
+          const cx = width * 0.5 + smoothPX * 16;
+          const cy = height * 0.45 + smoothPY * 12;
+
+          if (isDarkMode) {
+            // Kiln Ember & Obsidian Relief
+            const glow = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.58);
+            glow.addColorStop(0, 'rgba(176, 62, 74, 0.48)');
+            glow.addColorStop(0.55, 'rgba(104, 29, 41, 0.25)');
+            glow.addColorStop(1, 'rgba(26, 6, 10, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, width, height);
+
+            drawOrganicStratum(cx - minDim * 0.08, cy + minDim * 0.04, minDim * 0.3, minDim * 0.24, 0.22 + t * 0.04, t, 0.5, 'rgba(223, 197, 174, 0.12)', 'rgba(223, 197, 174, 0.22)', 0.9);
+            drawOrganicStratum(cx + minDim * 0.06, cy - minDim * 0.04, minDim * 0.22, minDim * 0.28, -0.35 - t * 0.03, t, 2.1, 'rgba(128, 36, 50, 0.42)', 'rgba(243, 230, 189, 0.24)', 0.95);
+            drawOrganicStratum(cx, cy, minDim * 0.14, minDim * 0.18, t * 0.06, t, 4.0, 'rgba(243, 230, 189, 0.18)', 'rgba(243, 230, 189, 0.42)', 0.85);
+          } else {
+            // Daylight Alabaster + Translucent Burgundy Resin/Clay Monoliths
+            const isThird = Math.round(mixSlide) === 2;
+            const shadow = ctx.createRadialGradient(cx, cy + minDim * 0.22, minDim * 0.02, cx, cy + minDim * 0.22, minDim * 0.45);
+            shadow.addColorStop(0, 'rgba(58, 34, 28, 0.16)');
+            shadow.addColorStop(1, 'rgba(58, 34, 28, 0)');
+            ctx.fillStyle = shadow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Raw earth clay slab
+            drawOrganicStratum(
+              cx + (isThird ? minDim * 0.08 : -minDim * 0.07),
+              cy + minDim * 0.03,
+              minDim * 0.28,
+              minDim * 0.22,
+              -0.18 + Math.sin(t * 0.3) * 0.06,
+              t,
+              1.1,
+              'rgba(196, 178, 158, 0.52)',
+              'rgba(110, 82, 70, 0.18)',
+              0.92
+            );
+            // Deep burgundy mineral glass monolith
+            drawOrganicStratum(
+              cx + (isThird ? -minDim * 0.06 : minDim * 0.05),
+              cy - minDim * 0.03,
+              minDim * 0.2,
+              minDim * 0.26,
+              0.28 + Math.cos(t * 0.25) * 0.08,
+              t,
+              3.2,
+              'rgba(104, 29, 41, 0.82)',
+              'rgba(255, 255, 255, 0.28)',
+              0.88
+            );
+            // Soft alabaster glaze highlight
+            drawOrganicStratum(
+              cx - smoothPX * 10,
+              cy - minDim * 0.08,
+              minDim * 0.13,
+              minDim * 0.15,
+              -0.4 + t * 0.03,
+              t,
+              5.4,
+              'rgba(250, 246, 240, 0.65)',
+              'rgba(104, 29, 41, 0.18)',
+              0.9
+            );
+          }
+        }
+        heroCanvasRAF = requestAnimationFrame(renderFrame);
+      };
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        renderFrame(0);
+      } else {
+        heroCanvasRAF = requestAnimationFrame(renderFrame);
       }
-      const slideData = HERO_IDENTITY_SLIDES[activeHeroSlideIndex];
-      if (!slideData || !slideData.cuts || slideData.cuts.length <= 1) return;
-      heroReelCutTimer = setInterval(() => {
-        applyCut(activeHeroSlideIndex, activeHeroCutIndex + 1);
-      }, 2600);
-    };
+    }
 
     const goTo = (index) => {
       activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
-      activeHeroCutIndex = 0;
       slideEls.forEach((el, i) => {
         const active = i === activeHeroSlideIndex;
         el.classList.toggle('is-active', active);
@@ -2012,28 +2120,20 @@
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-current', active ? 'true' : 'false');
       });
-      applyCut(activeHeroSlideIndex, 0);
-      startReelCuts();
+      updateHeaderState();
     };
 
     const startSlideTimer = () => {
       if (heroBannerTimer) clearInterval(heroBannerTimer);
-      // Give Slide 1 (3-cut living art reel) enough time to play its full sequence before advancing
-      const delay = activeHeroSlideIndex === 0 ? 8400 : 5400;
-      heroBannerTimer = setTimeout(() => {
+      heroBannerTimer = setInterval(() => {
         goTo(activeHeroSlideIndex + 1);
-        startSlideTimer();
-      }, delay);
+      }, 5400);
     };
 
-    const stopAllTimers = () => {
+    const stopSlideTimer = () => {
       if (heroBannerTimer) {
-        clearTimeout(heroBannerTimer);
+        clearInterval(heroBannerTimer);
         heroBannerTimer = null;
-      }
-      if (heroReelCutTimer) {
-        clearInterval(heroReelCutTimer);
-        heroReelCutTimer = null;
       }
     };
 
@@ -2047,11 +2147,8 @@
       });
     });
 
-    banner.addEventListener('mouseenter', stopAllTimers);
-    banner.addEventListener('mouseleave', () => {
-      startReelCuts();
-      startSlideTimer();
-    });
+    banner.addEventListener('mouseenter', stopSlideTimer);
+    banner.addEventListener('mouseleave', startSlideTimer);
 
     let touchStartX = 0;
     banner.addEventListener(
@@ -2074,8 +2171,6 @@
       { passive: true }
     );
 
-    applyCut(0, 0);
-    startReelCuts();
     startSlideTimer();
   }
 

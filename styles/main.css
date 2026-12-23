@@ -748,10 +748,21 @@ body.is-cover-active {
   overflow: hidden;
 }
 
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
 .hero__slides {
   position: relative;
   width: 100%;
   height: 100%;
+  z-index: 2;
 }
 
 .hero__slide {
@@ -817,21 +828,21 @@ body.is-cover-active {
   opacity: 1;
 }
 
-/* Zero-Scrim Adaptive Editorial Ink (Burgundy on Daylight Cyclorama / Warm Cream on Macro & Kiln) */
+/* Zero-Scrim Adaptive Editorial Ink (Warm Cream on Sculpture/Kiln) */
 .hero__slide--ink-dark .hero__slide-kicker {
-  color: rgba(75, 19, 28, 0.78);
-  text-shadow: 0 1px 18px rgba(235, 234, 231, 0.92);
+  color: rgba(246, 239, 230, 0.88);
+  text-shadow: 0 2px 16px rgba(42, 10, 16, 0.45);
 }
 
 .hero__slide--ink-dark .hero__slide-title {
-  color: #4b131c;
-  text-shadow: 0 2px 26px rgba(235, 234, 231, 0.92), 0 0 8px rgba(235, 234, 231, 0.72);
+  color: #faf4ec;
+  text-shadow: 0 4px 24px rgba(42, 10, 16, 0.42);
 }
 
 .hero__slide--ink-dark .hero__slide-cta {
-  color: #4b131c;
-  border-bottom-color: rgba(75, 19, 28, 0.55);
-  text-shadow: 0 1px 14px rgba(235, 234, 231, 0.95);
+  color: #faf4ec;
+  border-bottom-color: rgba(250, 244, 236, 0.72);
+  text-shadow: 0 2px 12px rgba(42, 10, 16, 0.45);
 }
 
 .hero__slide--ink-light .hero__slide-kicker {
