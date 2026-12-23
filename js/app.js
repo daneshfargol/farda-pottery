@@ -287,8 +287,6 @@
         <div class="piece-card__body">
           <div class="piece-card__meta-row">
             <div class="piece-card__catalog">
-              <span class="piece-card__sku">${escapeHTML(piece.sku)}</span>
-              <span>·</span>
               <a href="#collection/${piece.collectionSlug}" class="piece-card__collection">
                 فصل ${escapeHTML(col ? col.titleFa : '')}
               </a>
@@ -464,11 +462,6 @@
             </div>
 
             <div class="editorial-split__content">
-              <div class="editorial-split__kicker">
-                <span>Chapter ${col.number}</span>
-                <span class="editorial-split__kicker-line"></span>
-                <span>${escapeHTML(col.yearFa)}</span>
-              </div>
               <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
               <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
               <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
@@ -498,7 +491,6 @@
                       (p) => `
                     <a href="#piece/${p.id}" class="mini-piece-thumb" title="${escapeHTML(p.titleFa)}">
                       <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" loading="lazy" />
-                      <span>${escapeHTML(p.sku)}</span>
                     </a>
                   `
                     )
@@ -627,11 +619,6 @@
                     </a>
                   </div>
                   <div class="editorial-split__content">
-                    <div class="editorial-split__kicker">
-                      <span>Chapter ${col.number}</span>
-                      <span class="editorial-split__kicker-line"></span>
-                      <span>${escapeHTML(col.editionNoteFa)}</span>
-                    </div>
                     <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
                     <h3 class="editorial-split__fa">فصل «${escapeHTML(col.titleFa)}»</h3>
                     <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
@@ -676,11 +663,6 @@
             </div>
 
             <div class="collection-hero__story-wrap">
-              <div class="editorial-split__kicker">
-                <span>Chapter ${col.number} / 04</span>
-                <span class="editorial-split__kicker-line"></span>
-                <span>${escapeHTML(col.yearFa)}</span>
-              </div>
               <h1 class="editorial-split__en" style="margin-bottom:-6px;">${escapeHTML(col.titleEn)}</h1>
               <h2 class="fa-display" style="font-size:clamp(1.55rem, 2.7vw, 2.15rem); font-weight:700;">
                 فصل «${escapeHTML(col.titleFa)}»
@@ -1766,7 +1748,7 @@
       <a href="#piece/${p.id}" class="search-result-row" data-close-overlays>
         <img src="${escapeHTML(p.images[0].src)}" alt="${escapeHTML(p.titleFa)}" class="search-result-row__thumb" loading="lazy" />
         <div>
-          <span class="search-result-row__meta">${escapeHTML(p.sku)} · فصل ${escapeHTML(col ? col.titleFa : '')}</span>
+          <span class="search-result-row__meta">فصل ${escapeHTML(col ? col.titleFa : '')}</span>
           <strong class="search-result-row__title">${escapeHTML(p.titleFa)}</strong>
         </div>
         <span class="search-result-row__price">${formatPrice(p.price)}<span>تومان</span></span>
