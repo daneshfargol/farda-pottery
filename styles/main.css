@@ -828,21 +828,21 @@ body.is-cover-active {
   opacity: 1;
 }
 
-/* Zero-Scrim Adaptive Editorial Ink (Warm Cream on Sculpture/Kiln) */
+/* Zero-Scrim Adaptive Editorial Ink (Deep Burgundy on Light Canvas / Warm Cream on Dark Kiln) */
 .hero__slide--ink-dark .hero__slide-kicker {
-  color: rgba(246, 239, 230, 0.88);
-  text-shadow: 0 2px 16px rgba(42, 10, 16, 0.45);
+  color: rgba(75, 19, 28, 0.78);
+  text-shadow: 0 1px 16px rgba(244, 242, 238, 0.9);
 }
 
 .hero__slide--ink-dark .hero__slide-title {
-  color: #faf4ec;
-  text-shadow: 0 4px 24px rgba(42, 10, 16, 0.42);
+  color: #4b131c;
+  text-shadow: 0 2px 22px rgba(244, 242, 238, 0.92);
 }
 
 .hero__slide--ink-dark .hero__slide-cta {
-  color: #faf4ec;
-  border-bottom-color: rgba(250, 244, 236, 0.72);
-  text-shadow: 0 2px 12px rgba(42, 10, 16, 0.45);
+  color: #4b131c;
+  border-bottom-color: rgba(75, 19, 28, 0.52);
+  text-shadow: 0 1px 12px rgba(244, 242, 238, 0.9);
 }
 
 .hero__slide--ink-light .hero__slide-kicker {

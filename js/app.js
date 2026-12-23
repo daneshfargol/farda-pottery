@@ -1977,32 +1977,45 @@
         pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
       });
 
-      const drawOrganicStratum = (cx, cy, rx, ry, rot, time, phase, fill, stroke, alpha) => {
+      const drawVolumetricMonolith = (cx, cy, w, h, topColor, midColor, botColor, rimColor, skewX = 0) => {
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(rot);
-        ctx.globalAlpha = alpha;
+        ctx.transform(1, 0, skewX, 1, 0, 0);
+        const r = Math.min(w, h) * 0.08;
+        const x = -w / 2;
+        const y = -h / 2;
+
         ctx.beginPath();
-        const steps = 44;
-        for (let i = 0; i <= steps; i++) {
-          const a = (i / steps) * Math.PI * 2;
-          const wobble =
-            1 +
-            0.045 * Math.sin(a * 3 + time * 0.55 + phase) +
-            0.028 * Math.cos(a * 5 - time * 0.35 + phase * 1.4);
-          const x = Math.cos(a) * rx * wobble;
-          const y = Math.sin(a) * ry * wobble;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
         ctx.closePath();
-        ctx.fillStyle = fill;
+
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, topColor);
+        g.addColorStop(0.5, midColor);
+        g.addColorStop(1, botColor);
+        ctx.fillStyle = g;
         ctx.fill();
-        if (stroke) {
-          ctx.strokeStyle = stroke;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
+
+        // Top-edge studio light refraction
+        ctx.strokeStyle = rimColor;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Subtle top bevel sheen
+        ctx.beginPath();
+        ctx.moveTo(x + r, y + 1.5);
+        ctx.lineTo(x + w - r, y + 1.5);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
         ctx.restore();
       };
 
@@ -2016,84 +2029,84 @@
           mixSlide += (activeHeroSlideIndex - mixSlide) * 0.06;
 
           const isDarkMode = Math.round(mixSlide) === 1;
-          // 1. Studio Ground / Kiln Atmosphere
+          const isThird = Math.round(mixSlide) === 2;
+
+          // 1. Seamless Cyclorama / Kiln Backdrop
           const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
           if (isDarkMode) {
-            bgGrad.addColorStop(0, '#22090e');
+            bgGrad.addColorStop(0, '#1e080d');
             bgGrad.addColorStop(0.55, '#340e16');
-            bgGrad.addColorStop(1, '#1a060a');
+            bgGrad.addColorStop(1, '#160508');
           } else {
-            bgGrad.addColorStop(0, '#f4f2ee');
-            bgGrad.addColorStop(0.65, '#ece7df');
-            bgGrad.addColorStop(1, '#e4ddd2');
+            bgGrad.addColorStop(0, '#f5f3ef');
+            bgGrad.addColorStop(0.62, '#ece7df');
+            bgGrad.addColorStop(1, '#e1d9cd');
           }
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, width, height);
 
-          // 2. Sculptural Kinetic Mineral & Translucent Burgundy Strata
+          // 2. Architectural Stacked Mineral & Translucent Glass Monoliths
           const minDim = Math.min(width, height);
-          const cx = width * 0.5 + smoothPX * 16;
-          const cy = height * 0.45 + smoothPY * 12;
+          const cx = width * 0.5 + smoothPX * 14;
+          const baseY = height * (width < 640 ? 0.52 : 0.48) + smoothPY * 10;
 
           if (isDarkMode) {
-            // Kiln Ember & Obsidian Relief
-            const glow = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.58);
-            glow.addColorStop(0, 'rgba(176, 62, 74, 0.48)');
-            glow.addColorStop(0.55, 'rgba(104, 29, 41, 0.25)');
-            glow.addColorStop(1, 'rgba(26, 6, 10, 0)');
+            const glow = ctx.createRadialGradient(cx, baseY, minDim * 0.03, cx, baseY, minDim * 0.56);
+            glow.addColorStop(0, 'rgba(182, 62, 74, 0.46)');
+            glow.addColorStop(0.55, 'rgba(104, 29, 41, 0.24)');
+            glow.addColorStop(1, 'rgba(22, 5, 8, 0)');
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, width, height);
 
-            drawOrganicStratum(cx - minDim * 0.08, cy + minDim * 0.04, minDim * 0.3, minDim * 0.24, 0.22 + t * 0.04, t, 0.5, 'rgba(223, 197, 174, 0.12)', 'rgba(223, 197, 174, 0.22)', 0.9);
-            drawOrganicStratum(cx + minDim * 0.06, cy - minDim * 0.04, minDim * 0.22, minDim * 0.28, -0.35 - t * 0.03, t, 2.1, 'rgba(128, 36, 50, 0.42)', 'rgba(243, 230, 189, 0.24)', 0.95);
-            drawOrganicStratum(cx, cy, minDim * 0.14, minDim * 0.18, t * 0.06, t, 4.0, 'rgba(243, 230, 189, 0.18)', 'rgba(243, 230, 189, 0.42)', 0.85);
+            const bw = minDim * 0.25;
+            const bh = minDim * 0.088;
+            drawVolumetricMonolith(cx + Math.sin(t * 0.4) * 6, baseY + bh * 1.15, bw * 1.15, bh, 'rgba(92, 24, 34, 0.92)', 'rgba(58, 14, 20, 0.96)', 'rgba(34, 8, 12, 0.98)', 'rgba(223, 197, 174, 0.26)');
+            drawVolumetricMonolith(cx - Math.cos(t * 0.35) * 7, baseY + bh * 0.1, bw * 0.96, bh, 'rgba(164, 58, 70, 0.85)', 'rgba(112, 30, 42, 0.92)', 'rgba(72, 18, 26, 0.95)', 'rgba(243, 230, 189, 0.35)');
+            drawVolumetricMonolith(cx + Math.sin(t * 0.5 + 1) * 5, baseY - bh * 0.95, bw * 0.82, bh * 0.92, 'rgba(223, 197, 174, 0.42)', 'rgba(186, 152, 126, 0.36)', 'rgba(142, 108, 86, 0.42)', 'rgba(255, 248, 236, 0.48)');
           } else {
-            // Daylight Alabaster + Translucent Burgundy Resin/Clay Monoliths
-            const isThird = Math.round(mixSlide) === 2;
-            const shadow = ctx.createRadialGradient(cx, cy + minDim * 0.22, minDim * 0.02, cx, cy + minDim * 0.22, minDim * 0.45);
-            shadow.addColorStop(0, 'rgba(58, 34, 28, 0.16)');
-            shadow.addColorStop(1, 'rgba(58, 34, 28, 0)');
+            // Soft cast floor shadow
+            const shadow = ctx.createRadialGradient(cx, baseY + minDim * 0.2, minDim * 0.02, cx, baseY + minDim * 0.2, minDim * 0.38);
+            shadow.addColorStop(0, 'rgba(42, 22, 18, 0.18)');
+            shadow.addColorStop(1, 'rgba(42, 22, 18, 0)');
             ctx.fillStyle = shadow;
             ctx.fillRect(0, 0, width, height);
 
-            // Raw earth clay slab
-            drawOrganicStratum(
-              cx + (isThird ? minDim * 0.08 : -minDim * 0.07),
-              cy + minDim * 0.03,
-              minDim * 0.28,
-              minDim * 0.22,
-              -0.18 + Math.sin(t * 0.3) * 0.06,
-              t,
-              1.1,
-              'rgba(196, 178, 158, 0.52)',
-              'rgba(110, 82, 70, 0.18)',
-              0.92
+            const bw = minDim * 0.27;
+            const bh = minDim * 0.092;
+            const shift = isThird ? 1 : -1;
+
+            // Bottom: Raw sandstone-clay plinth
+            drawVolumetricMonolith(
+              cx + shift * Math.sin(t * 0.38) * 6,
+              baseY + bh * 1.15,
+              bw * 1.16,
+              bh,
+              'rgba(218, 206, 190, 0.95)',
+              'rgba(198, 182, 162, 0.95)',
+              'rgba(174, 156, 134, 0.96)',
+              'rgba(110, 82, 70, 0.22)'
             );
-            // Deep burgundy mineral glass monolith
-            drawOrganicStratum(
-              cx + (isThird ? -minDim * 0.06 : minDim * 0.05),
-              cy - minDim * 0.03,
-              minDim * 0.2,
-              minDim * 0.26,
-              0.28 + Math.cos(t * 0.25) * 0.08,
-              t,
-              3.2,
-              'rgba(104, 29, 41, 0.82)',
-              'rgba(255, 255, 255, 0.28)',
-              0.88
+            // Middle: Translucent deep burgundy mineral glass block
+            drawVolumetricMonolith(
+              cx - shift * Math.cos(t * 0.32) * 8,
+              baseY + bh * 0.1,
+              bw * 0.98,
+              bh * 0.98,
+              'rgba(138, 42, 56, 0.86)',
+              'rgba(104, 29, 41, 0.92)',
+              'rgba(72, 17, 26, 0.96)',
+              'rgba(255, 255, 255, 0.28)'
             );
-            // Soft alabaster glaze highlight
-            drawOrganicStratum(
-              cx - smoothPX * 10,
-              cy - minDim * 0.08,
-              minDim * 0.13,
-              minDim * 0.15,
-              -0.4 + t * 0.03,
-              t,
-              5.4,
-              'rgba(250, 246, 240, 0.65)',
-              'rgba(104, 29, 41, 0.18)',
-              0.9
+            // Top: Frosted alabaster / white-clay block
+            drawVolumetricMonolith(
+              cx + shift * Math.sin(t * 0.45 + 1.2) * 5,
+              baseY - bh * 0.92,
+              bw * 0.78,
+              bh * 0.88,
+              'rgba(252, 249, 244, 0.88)',
+              'rgba(234, 226, 215, 0.85)',
+              'rgba(214, 202, 188, 0.9)',
+              'rgba(104, 29, 41, 0.18)'
             );
           }
         }
