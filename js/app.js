@@ -554,41 +554,13 @@
           </div>
         </section>
 
-        <!-- MONOLITH CHAPTER INDEX BAR -->
-        <nav class="chapter-index-bar" aria-label="فهرست سریع فصل‌ها">
-          <div class="container">
-            <div class="chapter-index-bar__grid">
-              ${DATA.collections
-                .map(
-                  (col) => `
-                <a href="#collection/${col.slug}" class="chapter-index-cell">
-                  <div class="chapter-index-cell__left">
-                    <span class="chapter-index-cell__en">${escapeHTML(col.titleEn)}</span>
-                    <span class="chapter-index-cell__fa">${escapeHTML(col.titleFa)}</span>
-                  </div>
-                  <span class="chapter-index-cell__num">${col.numberFa}</span>
-                </a>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        </nav>
-
-        <!-- QUIET ATELIER PRELUDE: Handcrafted Provenance Statement -->
+        <!-- QUIET ATELIER PRELUDE -->
         <section class="atelier-prelude" aria-label="فلسفه ساخت آتلیه فردا" data-reveal>
           <div class="container atelier-prelude__inner">
             <span class="atelier-prelude__hairline" aria-hidden="true"></span>
             <p class="atelier-prelude__quote">
-              هر حجم، پیش از آنکه به دست شما برسد، در سکوتِ گل سفید، گل رس و سنگ‌سر با دست شکل می‌گیرد و در آتشِ ۱۲۴۰ درجه برای همیشه یکتا می‌شود.
+              هر حجم در سکوتِ گل سفید، گل رس و سنگ‌سر با دست شکل می‌گیرد و در آتشِ ۱۲۴۰ درجه یکتا می‌شود.
             </p>
-            <div class="atelier-prelude__stamps">
-              <span>دست‌ساخته در تهران</span>
-              <span class="atelier-prelude__dot" aria-hidden="true"></span>
-              <span>شماره‌گذاری دستی در کف اثر</span>
-              <span class="atelier-prelude__dot" aria-hidden="true"></span>
-              <span>تک‌نسخه و تیراژ محدود</span>
-            </div>
           </div>
         </section>
 
@@ -597,10 +569,9 @@
           <div class="container" style="padding-bottom:36px;">
             <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
               <div>
-                <span class="section-head__en">The Chapters — Collection by Collection</span>
                 <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
               </div>
-              <a href="#archive" class="btn btn--outline">آرشیو کامل آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
+              <a href="#archive" class="btn btn--outline">همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
             </div>
           </div>
           <div class="collections-showcase">
@@ -608,51 +579,14 @@
           </div>
         </section>
 
-        <!-- HANDCRAFTED COLLECTOR STANDARD BAND -->
-        <section class="craft-seal-band" aria-label="اصالت ساخت و استاندارد کلکسیونی آتلیه فردا" data-reveal>
-          <div class="container">
-            <div class="craft-seal-band__head">
-              <span class="craft-seal-band__eyebrow en-display">Provenance &amp; Craft Standard</span>
-              <h2 class="craft-seal-band__title">چرا هر اثر در آتلیه فردا تکرارنشدنی است</h2>
-            </div>
-            <div class="craft-seal-band__grid">
-              <div class="craft-seal-cell">
-                <div class="craft-seal-cell__top">
-                  <span class="craft-seal-cell__num">۰۱</span>
-                  <span class="craft-seal-cell__en en-display">Hand-Built</span>
-                </div>
-                <h3 class="craft-seal-cell__title">شکل‌گیری بدون قالب صنعتی</h3>
-                <p class="craft-seal-cell__desc">تمامی حجم‌ها با دست روی چرخ یا به شیوهٔ فیتیله شکل می‌گیرند؛ هر انحنا و ضخامت لبه حامل امضای بی‌تکرار دست سازنده است.</p>
-              </div>
-              <div class="craft-seal-cell">
-                <div class="craft-seal-cell__top">
-                  <span class="craft-seal-cell__num">۰۲</span>
-                  <span class="craft-seal-cell__en en-display">Native Earth</span>
-                </div>
-                <h3 class="craft-seal-cell__title">گل سفید، گل رس و سنگ‌سر</h3>
-                <p class="craft-seal-cell__desc">بدنه‌های معدنی با لعاب‌های دست‌ساز خاکستر و اکسید پوشانده شده و تا دمای ۱۲۴۰ درجه در کورهٔ آتلیه به پخت و استحکام کلکسیونی می‌رسند.</p>
-              </div>
-              <div class="craft-seal-cell">
-                <div class="craft-seal-cell__top">
-                  <span class="craft-seal-cell__num">۰۳</span>
-                  <span class="craft-seal-cell__en en-display">Archive Seal</span>
-                </div>
-                <h3 class="craft-seal-cell__title">شناسنامه و بسته‌بندی گالری</h3>
-                <p class="craft-seal-cell__desc">هر شیء با کد ثبت اختصاصی زیر پایه شماره‌گذاری شده و در جعبه‌ی محافظ چندلایه همراه با کارت شناسنامه و روایت دست‌نویس تقدیم می‌شود.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <!-- QUIET ARCHIVE INVITATION -->
         <section class="archive-invitation" aria-label="ورود به آرشیو کامل آثار" data-reveal>
           <div class="container archive-invitation__inner">
             ${VESSEL_EMBLEM_SVG}
-            <span class="archive-invitation__en en-display">Complete Archive — Edition 1405</span>
-            <h2 class="archive-invitation__title">مرور تمامی آثار موجود و تیراژ محدود آتلیه فردا</h2>
+            <h2 class="archive-invitation__title">آرشیو کامل آثار آتلیه فردا</h2>
             <div class="archive-invitation__actions">
-              <a href="#archive" class="btn btn--primary">ورود به آرشیو آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
-              <a href="#story" class="btn btn--outline">بیانیه و داستان آتلیه</a>
+              <a href="#archive" class="btn btn--primary">مشاهدهٔ همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
+              <a href="#story" class="btn btn--outline">داستان فردا</a>
             </div>
           </div>
         </section>
