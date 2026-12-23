@@ -466,7 +466,7 @@
 
             <div class="editorial-split__content">
               <div class="editorial-split__kicker">
-                <span>CHAPTER ${col.number}</span>
+                <span>chapter ${col.number}</span>
                 <span class="editorial-split__kicker-line"></span>
                 <span>${escapeHTML(col.yearFa)}</span>
               </div>
@@ -525,7 +525,7 @@
       <!-- OPENING COVER: Pixel-Synced Burgundy Veil Dissolve -->
       <section class="opening-cover ${state.coverDismissed ? 'is-dismissed' : ''}" id="openingCover" aria-label="جلد آتلیه فردا">
         <div class="opening-cover__meta">
-          <span class="opening-cover__meta-item en-display">TEHRAN</span>
+          <span class="opening-cover__meta-item en-display">tehran</span>
           <span class="opening-cover__meta-item">۱۴۰۵</span>
         </div>
 
@@ -604,7 +604,7 @@
           <div class="container" style="padding-bottom:36px;">
             <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
               <div>
-                <span class="section-head__en">THE CHAPTERS — COLLECTION BY COLLECTION</span>
+                <span class="section-head__en">the chapters — collection by collection</span>
                 <h2 class="section-head__title" style="margin-bottom:0;">فصل‌های آتلیه</h2>
               </div>
               <a href="#archive" class="btn btn--outline">آرشیو کامل آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
@@ -619,14 +619,14 @@
         <section class="craft-seal-band" aria-label="اصالت ساخت و استاندارد کلکسیونی آتلیه فردا" data-reveal>
           <div class="container">
             <div class="craft-seal-band__head">
-              <span class="craft-seal-band__eyebrow en-display">PROVENANCE &amp; CRAFT STANDARD</span>
+              <span class="craft-seal-band__eyebrow en-display">provenance &amp; craft standard</span>
               <h2 class="craft-seal-band__title">چرا هر اثر در آتلیه فردا تکرارنشدنی است</h2>
             </div>
             <div class="craft-seal-band__grid">
               <div class="craft-seal-cell">
                 <div class="craft-seal-cell__top">
                   <span class="craft-seal-cell__num">۰۱</span>
-                  <span class="craft-seal-cell__en en-display">HAND-BUILT</span>
+                  <span class="craft-seal-cell__en en-display">hand-built</span>
                 </div>
                 <h3 class="craft-seal-cell__title">شکل‌گیری بدون قالب صنعتی</h3>
                 <p class="craft-seal-cell__desc">تمامی حجم‌ها با دست روی چرخ یا به شیوهٔ فیتیله شکل می‌گیرند؛ هر انحنا و ضخامت لبه حامل امضای بی‌تکرار دست سازنده است.</p>
@@ -634,7 +634,7 @@
               <div class="craft-seal-cell">
                 <div class="craft-seal-cell__top">
                   <span class="craft-seal-cell__num">۰۲</span>
-                  <span class="craft-seal-cell__en en-display">NATIVE EARTH</span>
+                  <span class="craft-seal-cell__en en-display">native earth</span>
                 </div>
                 <h3 class="craft-seal-cell__title">گل سفید، گل رس و سنگ‌سر</h3>
                 <p class="craft-seal-cell__desc">بدنه‌های معدنی با لعاب‌های دست‌ساز خاکستر و اکسید پوشانده شده و تا دمای ۱۲۴۰ درجه در کورهٔ آتلیه به پخت و استحکام کلکسیونی می‌رسند.</p>
@@ -642,7 +642,7 @@
               <div class="craft-seal-cell">
                 <div class="craft-seal-cell__top">
                   <span class="craft-seal-cell__num">۰۳</span>
-                  <span class="craft-seal-cell__en en-display">ARCHIVE SEAL</span>
+                  <span class="craft-seal-cell__en en-display">archive seal</span>
                 </div>
                 <h3 class="craft-seal-cell__title">شناسنامه و بسته‌بندی گالری</h3>
                 <p class="craft-seal-cell__desc">هر شیء با کد ثبت اختصاصی زیر پایه شماره‌گذاری شده و در جعبه‌ی محافظ چندلایه همراه با کارت شناسنامه و روایت دست‌نویس تقدیم می‌شود.</p>
@@ -655,7 +655,7 @@
         <section class="archive-invitation" aria-label="ورود به آرشیو کامل آثار" data-reveal>
           <div class="container archive-invitation__inner">
             ${VESSEL_EMBLEM_SVG}
-            <span class="archive-invitation__en en-display">COMPLETE ARCHIVE — EDITION 1405</span>
+            <span class="archive-invitation__en en-display">complete archive — edition 1405</span>
             <h2 class="archive-invitation__title">مرور تمامی آثار موجود و تیراژ محدود آتلیه فردا</h2>
             <div class="archive-invitation__actions">
               <a href="#archive" class="btn btn--primary">ورود به آرشیو آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
@@ -679,7 +679,7 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">FARDA ATELIER — CURATED CHAPTERS</span>
+            <span class="archive-header__en">farda atelier — curated chapters</span>
             <h1 class="archive-header__title">فصل‌ها و مجموعه‌های آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               مجموعه‌ها به‌صورت فصلی و در تیراژ محدود متولد می‌شوند. وارد هر فصل شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
@@ -698,11 +698,11 @@
                     <a href="#collection/${col.slug}" style="display:block; width:100%; height:100%;">
                       <img src="${escapeHTML(col.coverImage)}" alt="${escapeHTML(col.titleFa)}" class="editorial-split__img" />
                     </a>
-                    <span class="editorial-split__index">CHAPTER ${col.number}</span>
+                    <span class="editorial-split__index">chapter ${col.number}</span>
                   </div>
                   <div class="editorial-split__content">
                     <div class="editorial-split__kicker">
-                      <span>CHAPTER ${col.number}</span>
+                      <span>chapter ${col.number}</span>
                       <span class="editorial-split__kicker-line"></span>
                       <span>${escapeHTML(col.editionNoteFa)}</span>
                     </div>
@@ -751,7 +751,7 @@
 
             <div class="collection-hero__story-wrap">
               <div class="editorial-split__kicker">
-                <span>CHAPTER ${col.number} / 04</span>
+                <span>chapter ${col.number} / 04</span>
                 <span class="editorial-split__kicker-line"></span>
                 <span>${escapeHTML(col.yearFa)}</span>
               </div>
@@ -794,7 +794,7 @@
           <section style="padding-bottom:84px;">
             <div class="section-head section-head--ruled">
               <div>
-                <span class="section-head__en" style="margin-bottom:4px;">OBJECTS IN THIS CHAPTER</span>
+                <span class="section-head__en" style="margin-bottom:4px;">objects in this chapter</span>
                 <h2 class="fa-display" style="font-size:1.6rem; font-weight:700;">
                   اشیاء فصل «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
                 </h2>
@@ -809,7 +809,7 @@
 
           <section style="border-top:1px solid var(--ink-primary); padding-block:38px 76px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
             <div>
-              <span class="en-display" style="font-size:0.7rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">NEXT CHAPTER</span>
+              <span class="en-display" style="font-size:0.7rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">next chapter</span>
               <strong class="fa-display" style="font-size:1.3rem;">فصل بعدی: «${escapeHTML(nextCol.titleFa)}» — <span class="en">${escapeHTML(nextCol.titleEn)}</span></strong>
             </div>
             <a href="#collection/${nextCol.slug}" class="btn btn--outline">ورود به فصل بعدی ←</a>
@@ -860,7 +860,7 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">FARDA ATELIER — OBJECT ARCHIVE</span>
+            <span class="archive-header__en">farda atelier — object archive</span>
             <h1 class="archive-header__title">آرشیو اشیاء آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               پالایش بر اساس فصل، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
@@ -1188,7 +1188,7 @@
             <section class="section section--tight section--bordered">
               <div class="section-head section-head--ruled">
                 <div>
-                  <span class="section-head__en" style="margin-bottom:4px;">FROM THE SAME CHAPTER</span>
+                  <span class="section-head__en" style="margin-bottom:4px;">from the same chapter</span>
                   <h2 class="fa-display" style="font-size:1.5rem; font-weight:700;">دیگر اشیاء فصل «${escapeHTML(col.titleFa)}»</h2>
                 </div>
                 <a href="#collection/${col.slug}" class="link-line">مطالعه‌ی کامل فصل</a>
@@ -1218,7 +1218,7 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">ATELIER MANIFESTO — FARDA ATELIER</span>
+            <span class="archive-header__en">atelier manifesto — farda atelier</span>
             <h1 class="archive-header__title">بیانیه‌ی آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               ${escapeHTML(DATA.brand.manifestoFa)}
@@ -1285,7 +1285,7 @@
           </nav>
 
           <header class="archive-header" style="padding-block:64px 88px;">
-            <span class="archive-header__en">FARDA JOURNAL — COMING SOON</span>
+            <span class="archive-header__en">farda journal — coming soon</span>
             <h1 class="archive-header__title">مجلهٔ فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto; max-width:520px;">
               این بخش به‌زودی میزبان یادداشت‌های پژوهشی دربارهٔ خاک، کیمیای لعاب‌های معدنی، گفتگو با سفالگران و گزارش گشایش کوره‌های آتلیه خواهد بود.
@@ -1315,7 +1315,7 @@
             </nav>
 
             <div class="cart-box empty-box" style="max-width:760px; margin-inline:auto;">
-              <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted);">ORDER LIST IS EMPTY</span>
+              <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted);">order list is empty</span>
               <h1 class="empty-box__title">فهرست سفارش شما در حال حاضر خالی است.</h1>
               <p class="empty-box__desc">
                 فصل‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
@@ -1370,7 +1370,7 @@
           </nav>
 
           <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--border-light);">
-            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">ATELIER ORDER LIST</span>
+            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">atelier order list</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.25rem); font-weight:700;">
               فهرست سفارش شما (${toFaDigits(getCartCount())} شیء)
             </h1>
@@ -1496,7 +1496,7 @@
           </nav>
 
           <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
-            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">CHECKOUT & DELIVERY</span>
+            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">checkout &amp; delivery</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.2rem); font-weight:700;">تکمیل نشانی تحویل و ثبت نهایی</h1>
           </div>
 
@@ -1641,7 +1641,7 @@
           <div class="receipt-card">
             <div class="receipt-seal">
               ${VESSEL_EMBLEM_SVG}
-              <span class="receipt-code">ATELIER CERTIFICATE #${escapeHTML(order.id)}</span>
+              <span class="receipt-code">atelier certificate #${escapeHTML(order.id)}</span>
             </div>
             <h1 class="fa-display" style="font-size:1.7rem; font-weight:700; margin-bottom:10px;">
               سفارش شما با موفقیت در آتلیه فردا ثبت شد

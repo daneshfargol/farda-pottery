@@ -86,8 +86,8 @@ ol {
   font-family: var(--font-latin-display);
   direction: ltr;
   unicode-bidi: isolate;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
   text-align: inherit;
 }
 
@@ -504,9 +504,10 @@ body.is-cover-active {
 .opening-cover__meta-item {
   font-family: var(--font-display);
   font-size: clamp(0.95rem, 1.35vw, 1.18rem);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
   color: rgba(244, 236, 226, 0.88);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .opening-cover__center {
@@ -523,9 +524,10 @@ body.is-cover-active {
 
 .opening-cover__eyebrow {
   font-family: var(--font-latin);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 400;
-  letter-spacing: 0.36em;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
   color: var(--accent-amber);
   opacity: 0.88;
   margin-bottom: 10px;
@@ -535,8 +537,9 @@ body.is-cover-active {
 .opening-cover__en {
   font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
   font-weight: 300;
-  font-size: clamp(1.75rem, 3.05vw, 2.85rem);
-  letter-spacing: 0.32em;
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
   line-height: 1.12;
   color: var(--ink-on-dark);
   margin-bottom: 10px;
@@ -698,9 +701,10 @@ body.is-cover-active .home-reveal-sheet::before {
 
 .hero__eyebrow {
   font-family: var(--font-latin);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 400;
-  letter-spacing: 0.36em;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
   color: var(--accent-amber);
   opacity: 0.88;
   margin-bottom: 10px;
@@ -710,8 +714,9 @@ body.is-cover-active .home-reveal-sheet::before {
 .hero__title-en {
   font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
   font-weight: 300;
-  font-size: clamp(1.75rem, 3.05vw, 2.85rem);
-  letter-spacing: 0.32em;
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
   line-height: 1.12;
   color: var(--ink-on-dark);
   margin-bottom: 10px;
@@ -1315,10 +1320,10 @@ body.is-cover-active .home-reveal-sheet::before {
 
 .exhibition-lead__en {
   font-family: var(--font-latin);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
   color: var(--ink-muted);
-  text-transform: uppercase;
+  text-transform: lowercase;
   display: block;
   margin-bottom: 14px;
 }
@@ -1628,10 +1633,10 @@ body.is-cover-active .home-reveal-sheet::before {
 
 .piece-card__en {
   font-family: var(--font-latin);
-  font-size: 0.66rem;
-  letter-spacing: 0.17em;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   color: var(--ink-subtle);
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 .piece-card__craft {
