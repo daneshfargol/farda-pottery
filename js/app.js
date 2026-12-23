@@ -468,26 +468,26 @@
   function renderHome() {
     const heroSlides = getHeroSlides();
 
-    const splitsHTML = DATA.collections
-      .map((col, idx) => {
+    const homeCollectionsHTML = DATA.collections
+      .slice(0, 3)
+      .map((col) => {
         const colPieces = getPiecesByCollection(col.slug);
         const orderedPieces = [...colPieces].sort((a, b) => {
           const aMatch = a.images[0] && a.images[0].src === col.coverImage ? -1 : 0;
           const bMatch = b.images[0] && b.images[0].src === col.coverImage ? -1 : 0;
           return aMatch - bMatch;
         });
-        const reverseClass = idx % 2 === 1 ? 'editorial-split--reverse editorial-split--dark' : '';
         return `
-          <article class="editorial-split ${reverseClass}" data-reveal>
-            <div class="editorial-split__media">
-              <div class="collection-album">
+          <article class="home-collection-card" data-reveal>
+            <div class="home-collection-card__media">
+              <div class="home-collection-stack">
                 ${orderedPieces
                   .slice(0, 3)
                   .map(
                     (p, stackIdx) => `
                   <a
                     href="#piece/${p.id}"
-                    class="collection-album__card"
+                    class="home-collection-stack__card"
                     data-stack="${stackIdx}"
                     title="${escapeHTML(p.titleFa)}"
                     aria-label="مشاهده ${escapeHTML(p.titleFa)}"
@@ -503,11 +503,8 @@
                   .join('')}
               </div>
             </div>
-
-            <a href="#collection/${col.slug}" class="editorial-split__content" style="text-decoration:none; color:inherit;">
-              <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
-              <h3 class="editorial-split__fa">کالکشن «${escapeHTML(col.titleFa)}»</h3>
-              <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
+            <a href="#collection/${col.slug}" class="home-collection-card__title">
+              ${escapeHTML(col.titleFa)}
             </a>
           </article>
         `;
@@ -571,8 +568,10 @@
               <a href="#archive" class="btn btn--outline">همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
             </div>
           </div>
-          <div class="collections-showcase">
-            ${splitsHTML}
+          <div class="container">
+            <div class="home-collections-grid">
+              ${homeCollectionsHTML}
+            </div>
           </div>
         </section>
 
