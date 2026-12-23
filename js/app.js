@@ -216,10 +216,10 @@
   }
 
   const VESSEL_EMBLEM_SVG = `
-    <svg class="atelier-emblem-mark" viewBox="0 0 64 80" fill="none" stroke="currentColor" aria-hidden="true">
-      <line x1="25" y1="10" x2="39" y2="10"></line>
-      <path d="M27 10c0 7-3.2 12-7.5 17.5C13.5 35 10.5 42.5 10.5 51 10.5 63 20 70 32 70s21.5-7 21.5-19c0-8.5-3-16-9-23.5C40.2 22 37 17 37 10"></path>
-      <line x1="20" y1="50" x2="44" y2="50" opacity="0.38"></line>
+    <svg class="atelier-emblem-mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+      <circle cx="39.3" cy="12.3" r="7.2" fill="currentColor" stroke="none"></circle>
+      <path d="M18.9 100V66.5A20.35 20.35 0 0 1 59.6 66.5V100"></path>
+      <path d="M2.4 100V34.1H59.6C59.6 14 73 2.4 97.6 2.4V40H85.5L77.2 19V100"></path>
     </svg>
   `;
 
@@ -446,6 +446,17 @@
   /* --- 1. HOME VIEW --- */
   const HERO_IDENTITY_SLIDES = [
     {
+      id: 'motion',
+      type: 'video',
+      theme: 'dark',
+      ink: 'light',
+      headerDark: true,
+      videoSrc: 'assets/media/hero-motion.mp4',
+      alt: 'نمای زنده از لعاب‌ریزی و بافت سرامیک در آتلیه فردا',
+      ctaLabel: 'مرور کالکشن‌ها',
+      href: '#collections'
+    },
+    {
       id: 'installation',
       type: 'picture',
       theme: 'dark',
@@ -458,16 +469,27 @@
       href: '#story'
     },
     {
-      id: 'motion',
-      type: 'video',
-      theme: 'dark',
-      ink: 'light',
-      headerDark: true,
-      videoSrc: 'assets/media/hero-motion.mp4',
-      posterDesktop: 'assets/images/hero-desktop.jpg',
-      posterMobile: 'assets/images/hero-mobile.jpg',
-      alt: 'نمای زنده از چیدمان سرامیکی آتلیه فردا',
-      ctaLabel: 'مرور کالکشن‌ها',
+      id: 'sunlight-1',
+      type: 'picture',
+      theme: 'light',
+      ink: 'dark',
+      headerDark: false,
+      desktopImage: 'assets/images/hero-sunlight-1.jpg',
+      mobileImage: 'assets/images/hero-sunlight-1.jpg',
+      alt: 'ظروف سفالی و لعاب سبز زمردی در نور آتلیه فردا',
+      ctaLabel: 'آرشیو آثار',
+      href: '#archive'
+    },
+    {
+      id: 'sunlight-2',
+      type: 'picture',
+      theme: 'light',
+      ink: 'dark',
+      headerDark: false,
+      desktopImage: 'assets/images/hero-sunlight-2.jpg',
+      mobileImage: 'assets/images/hero-sunlight-2.jpg',
+      alt: 'کاسه‌های سنگ‌سر، گلدان سفید و پارچ لعاب‌دار آتلیه فردا',
+      ctaLabel: 'کالکشن‌ها',
       href: '#collections'
     }
   ];
@@ -532,14 +554,11 @@
                   ? `
                   <video
                     class="hero__slide-video"
-                    autoplay
                     muted
-                    loop
                     playsinline
-                    preload="metadata"
-                    poster="${escapeHTML(window.innerWidth <= 640 ? slide.posterMobile : slide.posterDesktop)}"
+                    preload="auto"
                   >
-                    <source src="${escapeHTML(slide.videoSrc)}" type="video/mp4" />
+                    <source src="${escapeHTML(slide.videoSrc)}?v=20261223y" type="video/mp4" />
                   </video>
                 `
                   : `
@@ -557,6 +576,7 @@
                 href="${escapeHTML(slide.href)}"
                 class="hero__slide hero__slide--${slide.theme} hero__slide--ink-${slide.ink} ${idx === 0 ? 'is-active' : ''}"
                 data-slide-idx="${idx}"
+                data-slide-id="${escapeHTML(slide.id)}"
                 aria-hidden="${idx === 0 ? 'false' : 'true'}"
                 aria-label="${escapeHTML(slide.alt)} — ${escapeHTML(slide.ctaLabel)}"
               >
@@ -1945,7 +1965,7 @@
      ======================================================================== */
   function initHeroBanner() {
     if (heroBannerTimer) {
-      clearInterval(heroBannerTimer);
+      clearTimeout(heroBannerTimer);
       heroBannerTimer = null;
     }
 
@@ -1959,7 +1979,35 @@
     activeHeroSlideIndex = 0;
     updateHeaderState();
 
+    const stopSlideTimer = () => {
+      if (heroBannerTimer) {
+        clearTimeout(heroBannerTimer);
+        heroBannerTimer = null;
+      }
+    };
+
+    const scheduleNextFromCurrent = () => {
+      stopSlideTimer();
+      const activeEl = slideEls[activeHeroSlideIndex];
+      if (!activeEl) return;
+      const vid = activeEl.querySelector('video');
+      if (vid) {
+        const fallbackMs =
+          Number.isFinite(vid.duration) && vid.duration > 0
+            ? Math.ceil(vid.duration * 1000) + 1200
+            : 12000;
+        heroBannerTimer = setTimeout(() => {
+          goTo(activeHeroSlideIndex + 1);
+        }, fallbackMs);
+      } else {
+        heroBannerTimer = setTimeout(() => {
+          goTo(activeHeroSlideIndex + 1);
+        }, 2000);
+      }
+    };
+
     const goTo = (index) => {
+      stopSlideTimer();
       activeHeroSlideIndex = (index + slideEls.length) % slideEls.length;
       slideEls.forEach((el, i) => {
         const active = i === activeHeroSlideIndex;
@@ -1967,8 +2015,14 @@
         el.setAttribute('aria-hidden', active ? 'false' : 'true');
         const vid = el.querySelector('video');
         if (vid) {
-          if (active) vid.play().catch(() => {});
-          else vid.pause();
+          if (active) {
+            try {
+              vid.currentTime = 0;
+            } catch (_) {}
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
         }
       });
       dotEls.forEach((dot, i) => {
@@ -1977,21 +2031,19 @@
         dot.setAttribute('aria-current', active ? 'true' : 'false');
       });
       updateHeaderState();
+      scheduleNextFromCurrent();
     };
 
-    const startSlideTimer = () => {
-      if (heroBannerTimer) clearInterval(heroBannerTimer);
-      heroBannerTimer = setInterval(() => {
-        goTo(activeHeroSlideIndex + 1);
-      }, 6500);
-    };
-
-    const stopSlideTimer = () => {
-      if (heroBannerTimer) {
-        clearInterval(heroBannerTimer);
-        heroBannerTimer = null;
+    slideEls.forEach((el, i) => {
+      const vid = el.querySelector('video');
+      if (vid) {
+        vid.addEventListener('ended', () => {
+          if (activeHeroSlideIndex === i) {
+            goTo(i + 1);
+          }
+        });
       }
-    };
+    });
 
     dotEls.forEach((dot) => {
       dot.addEventListener('click', (e) => {
@@ -1999,12 +2051,11 @@
         e.stopPropagation();
         const target = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
         goTo(target);
-        startSlideTimer();
       });
     });
 
     banner.addEventListener('mouseenter', stopSlideTimer);
-    banner.addEventListener('mouseleave', startSlideTimer);
+    banner.addEventListener('mouseleave', scheduleNextFromCurrent);
 
     let touchStartX = 0;
     banner.addEventListener(
@@ -2021,13 +2072,12 @@
         const dx = touchStartX - e.changedTouches[0].clientX;
         if (Math.abs(dx) > 48) {
           goTo(dx < 0 ? activeHeroSlideIndex + 1 : activeHeroSlideIndex - 1);
-          startSlideTimer();
         }
       },
       { passive: true }
     );
 
-    startSlideTimer();
+    goTo(0);
   }
 
   function bindViewEvents() {
