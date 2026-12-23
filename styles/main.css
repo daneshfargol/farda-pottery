@@ -646,10 +646,27 @@ body.is-cover-active .home-reveal-sheet::before {
   padding-bottom: 34px;
 }
 
-.hero__media {
+.hero__slides {
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 920ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+  cursor: pointer;
 }
 
 .hero__img {
@@ -657,18 +674,13 @@ body.is-cover-active .home-reveal-sheet::before {
   height: 100%;
   object-fit: cover;
   object-position: center 72%;
-  filter: brightness(0.86) contrast(1.06) saturate(1.06);
-  transform: scale(1.02);
-  animation: heroSlowSettle 1.6s var(--ease-gallery) forwards;
+  filter: brightness(0.84) contrast(1.06) saturate(1.04);
+  transform: scale(1.045);
+  transition: transform 5800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes heroSlowSettle {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1);
-  }
+.hero__slide.is-active .hero__img {
+  transform: scale(1);
 }
 
 .hero__scrim {
@@ -679,20 +691,142 @@ body.is-cover-active .home-reveal-sheet::before {
     radial-gradient(ellipse 68% 48% at 50% 94%, rgba(99, 29, 39, 0.28) 0%, transparent 66%),
     linear-gradient(
       to bottom,
-      rgba(26, 19, 16, 0.74) 0%,
-      rgba(26, 19, 16, 0.28) 42%,
-      rgba(26, 19, 16, 0.22) 66%,
+      rgba(26, 19, 16, 0.72) 0%,
+      rgba(26, 19, 16, 0.24) 40%,
+      rgba(26, 19, 16, 0.2) 64%,
       rgba(34, 20, 19, 0.88) 100%
     );
 }
 
 .hero__top {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   text-align: center;
   padding-top: 4px;
   max-width: 1040px;
   margin-inline: auto;
+  pointer-events: none;
+}
+
+.hero__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(246, 239, 230, 0.62);
+  border: 1px solid rgba(246, 239, 230, 0.16);
+  background: rgba(26, 16, 15, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.hero__nav:hover {
+  color: #ffffff;
+  border-color: rgba(246, 239, 230, 0.45);
+  background: rgba(58, 15, 23, 0.52);
+}
+
+.hero__nav svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.4;
+}
+
+.hero__nav--prev {
+  right: 28px;
+}
+
+.hero__nav--next {
+  left: 28px;
+}
+
+.hero__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  color: var(--ink-on-dark);
+  transition: opacity 220ms ease;
+}
+
+.hero__caption:hover .hero__caption-cta {
+  color: #ffffff;
+  transform: translateX(-4px);
+}
+
+.hero__caption-fa {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+
+.hero__caption-en {
+  font-family: 'Cormorant Garamond', var(--font-latin-display), Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(236, 224, 211, 0.78);
+}
+
+.hero__caption-cta {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--accent-amber);
+  transition: color 220ms ease, transform 240ms var(--ease-gallery);
+}
+
+.hero__dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__dot {
+  position: relative;
+  width: 38px;
+  height: 2px;
+  padding: 10px 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero__dot::before {
+  content: '';
+  width: 100%;
+  height: 1.5px;
+  background: rgba(246, 239, 230, 0.26);
+  display: block;
+}
+
+.hero__dot-fill {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1.5px;
+  width: 0;
+  background: #f6efe6;
+}
+
+.hero__dot.is-active .hero__dot-fill {
+  animation: heroDotProgress 5.5s linear forwards;
+}
+
+@keyframes heroDotProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
 }
 
 .hero__eyebrow {
@@ -728,13 +862,12 @@ body.is-cover-active .home-reveal-sheet::before {
 
 .hero__bottom {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(201, 142, 91, 0.3);
+  padding-top: 12px;
 }
 
 .hero__caption {

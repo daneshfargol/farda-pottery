@@ -446,8 +446,31 @@
      ======================================================================== */
 
   /* --- 1. HOME VIEW --- */
+  const HERO_FEATURED_IDS = [
+    { id: 'fp-03', image: 'assets/images/hero-monolith.jpg', pos: 'center 72%' },
+    { id: 'fp-04', image: 'assets/images/col-morning-mugs.jpg', pos: 'center 55%' },
+    { id: 'fp-07', image: 'assets/images/col-earth-basalt.jpg', pos: 'center 52%' },
+    { id: 'fp-10', image: 'assets/images/col-table-nested.jpg', pos: 'center 55%' }
+  ];
+
+  let heroCarouselTimer = null;
+
+  function getHeroSlides() {
+    return HERO_FEATURED_IDS.map((item) => {
+      const piece = getPiece(item.id);
+      if (!piece) return null;
+      return {
+        piece,
+        image: item.image || (piece.images[0] ? piece.images[0].src : DATA.brand.hero.image),
+        pos: item.pos || 'center center'
+      };
+    }).filter(Boolean);
+  }
+
   function renderHome() {
     const hero = DATA.brand.hero;
+    const heroSlides = getHeroSlides();
+    const firstSlide = heroSlides[0];
 
     const splitsHTML = DATA.collections
       .map((col, idx) => {
@@ -512,11 +535,29 @@
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
-        <!-- HERO: Full-Screen Monolithic Opening with Warm Kiln Glow -->
-        <section class="hero" aria-label="معرفی آتلیه فردا">
-          <div class="hero__media">
-            <img src="${escapeHTML(hero.image)}" alt="آتلیه فردا — فصل خاکستر و سنگ" class="hero__img" />
-            <div class="hero__scrim"></div>
+        <!-- HERO: Clickable Rotating Product Showcase Banner -->
+        <section class="hero hero--carousel" id="heroCarousel" aria-label="آثار منتخب آتلیه فردا">
+          <div class="hero__slides" id="heroSlides">
+            ${heroSlides
+              .map(
+                (slide, idx) => `
+              <a
+                href="#piece/${slide.piece.id}"
+                class="hero__slide ${idx === 0 ? 'is-active' : ''}"
+                data-slide-idx="${idx}"
+                aria-label="مشاهده ${escapeHTML(slide.piece.titleFa)}"
+              >
+                <img
+                  src="${escapeHTML(slide.image)}"
+                  alt="${escapeHTML(slide.piece.titleFa)}"
+                  class="hero__img"
+                  style="object-position:${slide.pos};"
+                />
+                <div class="hero__scrim"></div>
+              </a>
+            `
+              )
+              .join('')}
           </div>
 
           <div class="container hero__top">
@@ -524,8 +565,40 @@
             <p class="hero__title-fa">${escapeHTML(hero.titleFa)}</p>
           </div>
 
-          <div class="hero__foot-plate" aria-hidden="true">
-            <div class="hero__scroll-whisper"></div>
+          <button type="button" class="hero__nav hero__nav--prev" id="heroPrevBtn" aria-label="اثر قبلی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <polyline points="9 6 15 12 9 18"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="hero__nav hero__nav--next" id="heroNextBtn" aria-label="اثر بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <polyline points="15 6 9 12 15 18"></polyline>
+            </svg>
+          </button>
+
+          <div class="container hero__bottom">
+            <a href="#piece/${firstSlide.piece.id}" class="hero__caption" id="heroCaptionLink">
+              <span class="hero__caption-fa" id="heroCaptionFa">${escapeHTML(firstSlide.piece.titleFa)}</span>
+              <span class="hero__caption-en" id="heroCaptionEn">${escapeHTML(firstSlide.piece.titleEn)}</span>
+              <span class="hero__caption-cta">مشاهده اثر ←</span>
+            </a>
+
+            <div class="hero__dots" id="heroDots" role="tablist" aria-label="اسلایدهای آثار">
+              ${heroSlides
+                .map(
+                  (slide, idx) => `
+                <button
+                  type="button"
+                  class="hero__dot ${idx === 0 ? 'is-active' : ''}"
+                  data-hero-dot="${idx}"
+                  aria-label="${escapeHTML(slide.piece.titleFa)}"
+                >
+                  <span class="hero__dot-fill"></span>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
           </div>
         </section>
 
@@ -1904,13 +1977,121 @@
   /* ========================================================================
      EVENT BINDING
      ======================================================================== */
-  function bindViewEvents() {
-    const enterAtelierBtn = document.getElementById('enterAtelierBtn');
-    if (enterAtelierBtn) {
-      enterAtelierBtn.addEventListener('click', () => {
-        setCoverDismissed(true);
+  function initHeroCarousel() {
+    if (heroCarouselTimer) {
+      clearInterval(heroCarouselTimer);
+      heroCarouselTimer = null;
+    }
+
+    const carousel = document.getElementById('heroCarousel');
+    if (!carousel) return;
+
+    const slides = getHeroSlides();
+    const slideEls = Array.from(carousel.querySelectorAll('.hero__slide'));
+    const dotEls = Array.from(carousel.querySelectorAll('.hero__dot'));
+    const captionLink = document.getElementById('heroCaptionLink');
+    const captionFa = document.getElementById('heroCaptionFa');
+    const captionEn = document.getElementById('heroCaptionEn');
+    const prevBtn = document.getElementById('heroPrevBtn');
+    const nextBtn = document.getElementById('heroNextBtn');
+
+    if (slides.length <= 1) return;
+
+    let currentIdx = 0;
+    const INTERVAL_MS = 5500;
+
+    function goTo(index) {
+      currentIdx = (index + slides.length) % slides.length;
+      slideEls.forEach((el, i) => {
+        el.classList.toggle('is-active', i === currentIdx);
+      });
+      dotEls.forEach((el, i) => {
+        el.classList.remove('is-active');
+        if (i === currentIdx) {
+          void el.offsetWidth;
+          el.classList.add('is-active');
+        }
+      });
+
+      const active = slides[currentIdx];
+      if (captionLink) captionLink.setAttribute('href', `#piece/${active.piece.id}`);
+      if (captionFa) captionFa.textContent = active.piece.titleFa;
+      if (captionEn) captionEn.textContent = active.piece.titleEn;
+    }
+
+    function startTimer() {
+      if (heroCarouselTimer) clearInterval(heroCarouselTimer);
+      heroCarouselTimer = setInterval(() => {
+        goTo(currentIdx + 1);
+      }, INTERVAL_MS);
+    }
+
+    function stopTimer() {
+      if (heroCarouselTimer) {
+        clearInterval(heroCarouselTimer);
+        heroCarouselTimer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        goTo(currentIdx - 1);
+        startTimer();
       });
     }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        goTo(currentIdx + 1);
+        startTimer();
+      });
+    }
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = parseInt(dot.getAttribute('data-hero-dot'), 10);
+        if (!isNaN(idx)) {
+          goTo(idx);
+          startTimer();
+        }
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopTimer);
+    carousel.addEventListener('mouseleave', startTimer);
+
+    let touchStartX = 0;
+    carousel.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    carousel.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 48) {
+          goTo(dx > 0 ? currentIdx + 1 : currentIdx - 1);
+          startTimer();
+        }
+      },
+      { passive: true }
+    );
+
+    startTimer();
+  }
+
+  function bindViewEvents() {
+    initHeroCarousel();
 
     const bindSelect = (id, key) => {
       const el = document.getElementById(id);
