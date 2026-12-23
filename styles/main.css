@@ -391,20 +391,8 @@ body.is-cover-active .site-header {
 .brand-box__sub {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
   line-height: 1;
-}
-
-.brand-box__line {
-  width: 16px;
-  height: 1px;
-  background-color: rgba(104, 29, 41, 0.28);
-  transition: width 420ms var(--ease-gallery), background-color 320ms ease;
-}
-
-.brand-box:hover .brand-box__line {
-  width: 28px;
-  background-color: rgba(104, 29, 41, 0.56);
 }
 
 .brand-box__latin {
@@ -4569,9 +4557,6 @@ body.is-hero-top .floating-concierge {
   }
   .brand-box__name {
     font-size: 1.08rem;
-  }
-  .brand-box__line {
-    width: 11px;
   }
   .brand-box__latin {
     font-size: 0.48rem;
