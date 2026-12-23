@@ -654,7 +654,6 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">Farda Atelier — Curated Chapters</span>
             <h1 class="archive-header__title">فصل‌ها و مجموعه‌های آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               مجموعه‌ها به‌صورت فصلی و در تیراژ محدود متولد می‌شوند. وارد هر فصل شوید تا روایت، شناسنامه‌ی کوره و اشیاء آن را مطالعه کنید.
@@ -748,22 +747,16 @@
                   <span class="dossier-row__val">${escapeHTML(col.editionNoteFa)}</span>
                 </div>
               </div>
-
-              <div class="tag-row">
-                ${col.tags.map((t) => `<span class="tag-pill">${escapeHTML(t)}</span>`).join('')}
-              </div>
             </div>
           </section>
 
           <section style="padding-bottom:84px;">
             <div class="section-head section-head--ruled">
               <div>
-                <span class="section-head__en" style="margin-bottom:4px;">Objects in This Chapter</span>
                 <h2 class="fa-display" style="font-size:1.6rem; font-weight:700;">
                   اشیاء فصل «${escapeHTML(col.titleFa)}» (${toFaDigits(pieces.length)} اثر)
                 </h2>
               </div>
-              <a href="#archive" class="link-line">مرور آرشیو کامل اشیاء</a>
             </div>
 
             <div class="pieces-grid pieces-grid--3col">
@@ -773,8 +766,7 @@
 
           <section style="border-top:1px solid var(--ink-primary); padding-block:38px 76px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
             <div>
-              <span class="en-display" style="font-size:0.7rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">Next Chapter</span>
-              <strong class="fa-display" style="font-size:1.3rem;">فصل بعدی: «${escapeHTML(nextCol.titleFa)}» — <span class="en">${escapeHTML(nextCol.titleEn)}</span></strong>
+              <strong class="fa-display" style="font-size:1.3rem;">فصل بعدی: «${escapeHTML(nextCol.titleFa)}»</strong>
             </div>
             <a href="#collection/${nextCol.slug}" class="btn btn--outline">ورود به فصل بعدی ←</a>
           </section>
@@ -824,7 +816,6 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">Farda Atelier — Object Archive</span>
             <h1 class="archive-header__title">آرشیو اشیاء آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               پالایش بر اساس فصل، گونه، پوسته‌ی لعاب و وضعیت موجودی. برای مطالعه‌ی روایت و ثبت سفارش بر هر اثر کلیک کنید.
@@ -1152,7 +1143,6 @@
             <section class="section section--tight section--bordered">
               <div class="section-head section-head--ruled">
                 <div>
-                  <span class="section-head__en" style="margin-bottom:4px;">From the Same Chapter</span>
                   <h2 class="fa-display" style="font-size:1.5rem; font-weight:700;">دیگر اشیاء فصل «${escapeHTML(col.titleFa)}»</h2>
                 </div>
                 <a href="#collection/${col.slug}" class="link-line">مطالعه‌ی کامل فصل</a>
@@ -1182,7 +1172,6 @@
           </nav>
 
           <header class="archive-header">
-            <span class="archive-header__en">Atelier Manifesto — Farda Atelier</span>
             <h1 class="archive-header__title">بیانیه‌ی آتلیه فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto;">
               ${escapeHTML(DATA.brand.manifestoFa)}
@@ -1249,7 +1238,6 @@
           </nav>
 
           <header class="archive-header" style="padding-block:64px 88px;">
-            <span class="archive-header__en">Farda Journal — Coming Soon</span>
             <h1 class="archive-header__title">مجلهٔ فردا</h1>
             <p class="section-head__desc" style="margin-inline:auto; max-width:520px;">
               این بخش به‌زودی میزبان یادداشت‌های پژوهشی دربارهٔ خاک، کیمیای لعاب‌های معدنی، گفتگو با سفالگران و گزارش گشایش کوره‌های آتلیه خواهد بود.
@@ -1279,7 +1267,6 @@
             </nav>
 
             <div class="cart-box empty-box" style="max-width:760px; margin-inline:auto;">
-              <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted);">Order List Is Empty</span>
               <h1 class="empty-box__title">فهرست سفارش شما در حال حاضر خالی است.</h1>
               <p class="empty-box__desc">
                 فصل‌ها و آرشیو آتلیه فردا را مرور کنید و اشیاء مورد نظرتان را به فهرست سفارش بیفزایید.
@@ -1334,7 +1321,6 @@
           </nav>
 
           <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--border-light);">
-            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">Atelier Order List</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.25rem); font-weight:700;">
               فهرست سفارش شما (${toFaDigits(getCartCount())} شیء)
             </h1>
@@ -1460,7 +1446,6 @@
           </nav>
 
           <div style="margin-bottom:26px; padding-bottom:16px; border-bottom:1px solid var(--ink-primary);">
-            <span class="en-display" style="font-size:0.72rem; color:var(--ink-muted); display:block; margin-bottom:4px; text-align:right;">Checkout &amp; Delivery</span>
             <h1 class="fa-display" style="font-size:clamp(1.65rem, 2.7vw, 2.2rem); font-weight:700;">تکمیل نشانی تحویل و ثبت نهایی</h1>
           </div>
 
