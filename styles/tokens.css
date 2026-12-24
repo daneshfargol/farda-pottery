@@ -1,7 +1,7 @@
 /* ==========================================================================
-   FARDA ATELIER — Gallery White & Deep Navy (#1C2428) Design Tokens
+   FARDA ATELIER — Gallery White & Deep Navy (#1E324B) Design Tokens
    Typeface: Abar Pro (Low / Mid / High — FaNum & Latin Family, Weights 400-900)
-   Palette: Dominant Gallery White (#FFFFFF) · Deep Navy (#1C2428) · Warm Walnut
+   Palette: Dominant Gallery White (#FFFFFF) · Deep Navy (#1E324B) · Warm Walnut
    ========================================================================== */
 
 /* --- Abar Pro FaNum (Persian Copy, Prices & Persian Numerals) --- */
@@ -238,33 +238,33 @@
   --bg-plinth: #F7F5F3;
   --bg-studio: #F4F1EE;
   --bg-studio-cool: #F6F4F2;
-  --bg-kiln: #151B1E;
-  --bg-kiln-elevated: #1C2428;
+  --bg-kiln: #16263B;
+  --bg-kiln-elevated: #1E324B;
   --bg-footer: #FAF8F7;
 
   /* Deep Navy-Charcoal Ink (High Contrast on White) */
-  --ink-primary: #181E21;
-  --ink-secondary: #475257;
-  --ink-muted: #6E797E;
-  --ink-subtle: #949EA2;
+  --ink-primary: #17212E;
+  --ink-secondary: #435366;
+  --ink-muted: #69788A;
+  --ink-subtle: #929FAD;
   --ink-on-dark: #FFFFFF;
   --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
 
   /* Whisper-Fine Architectural Hairline Borders */
-  --border-hairline: rgba(28, 36, 40, 0.1);
-  --border-light: rgba(28, 36, 40, 0.16);
-  --border-medium: rgba(28, 36, 40, 0.3);
-  --border-strong: rgba(19, 25, 28, 0.56);
+  --border-hairline: rgba(30, 50, 75, 0.1);
+  --border-light: rgba(30, 50, 75, 0.16);
+  --border-medium: rgba(30, 50, 75, 0.3);
+  --border-strong: rgba(21, 36, 56, 0.56);
   --border-dark-subtle: rgba(255, 255, 255, 0.18);
   --border-dark-strong: rgba(255, 255, 255, 0.42);
-  --border-footer: rgba(28, 36, 40, 0.14);
+  --border-footer: rgba(30, 50, 75, 0.14);
 
-  /* Deep Navy (#1C2428) & Subtle Warm Walnut Accent Palette */
-  --glaze-navy: #1C2428;
-  --glaze-navy-dark: #13191C;
-  --glaze-navy-deep: #0D1214;
-  --glaze-navy-soft: #2E3B42;
-  --glaze-navy-tint: rgba(28, 36, 40, 0.05);
+  /* Deep Navy (#1E324B) & Subtle Warm Walnut Accent Palette */
+  --glaze-navy: #1E324B;
+  --glaze-navy-dark: #152438;
+  --glaze-navy-deep: #0E1928;
+  --glaze-navy-soft: #314C6E;
+  --glaze-navy-tint: rgba(30, 50, 75, 0.055);
   --glaze-burgundy: var(--glaze-navy);
   --glaze-burgundy-dark: var(--glaze-navy-dark);
   --glaze-burgundy-deep: var(--glaze-navy-deep);
@@ -274,20 +274,20 @@
   --glaze-espresso: #3A2622;
   --glaze-clay: #C5B2A8;
   --glaze-champagne: #EEDFD7;
-  --glaze-champagne-muted: rgba(28, 36, 40, 0.65);
+  --glaze-champagne-muted: rgba(30, 50, 75, 0.65);
   --glaze-cream: #FFFFFF;
 
   /* Semantic Aliases */
-  --accent-kiln: #1C2428;
-  --accent-terracotta: #1C2428;
+  --accent-kiln: #1E324B;
+  --accent-terracotta: #1E324B;
   --accent-ochre: #6E5246;
-  --accent-amber: #2E3B42;
+  --accent-amber: #314C6E;
   --accent-sage: #6E5246;
-  --accent-cobalt: #2E3B42;
+  --accent-cobalt: #314C6E;
 
   /* Airy Gallery Elevation Shadows */
-  --shadow-plinth: 0 1px 2px rgba(13, 18, 20, 0.025), 0 10px 28px rgba(13, 18, 20, 0.038);
-  --shadow-dossier: 0 2px 6px rgba(13, 18, 20, 0.03), 0 20px 48px rgba(13, 18, 20, 0.055);
+  --shadow-plinth: 0 1px 2px rgba(14, 25, 40, 0.025), 0 10px 28px rgba(14, 25, 40, 0.038);
+  --shadow-dossier: 0 2px 6px rgba(14, 25, 40, 0.03), 0 20px 48px rgba(14, 25, 40, 0.055);
   --shadow-sheet: none;
 
   /* Layout Metrics */
