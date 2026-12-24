@@ -358,7 +358,7 @@ body.is-cover-active .site-header {
 .brand-box__lockup {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
   line-height: 1;
 }
 
@@ -382,6 +382,7 @@ body.is-cover-active .site-header {
   color: var(--glaze-burgundy);
   opacity: 0.92;
   flex-shrink: 0;
+  margin-inline-start: 4px;
   transform: translateY(-1px);
   transition: transform 360ms var(--ease-gallery), opacity 300ms ease;
 }
