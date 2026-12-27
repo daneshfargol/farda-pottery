@@ -935,26 +935,19 @@
 
             <!-- Left Column: Framed Atelier Dossier & Inline Order Controls -->
             <div class="piece-info">
-              <div class="piece-info__top">
-                <span class="piece-sku-label">شناسه در آرشیو آتلیه: <span>${escapeHTML(piece.sku)}</span></span>
-                <button type="button" class="share-btn" id="sharePieceBtn">کپی لینک اثر</button>
-              </div>
-
               <div>
                 <span class="piece-info__en">${escapeHTML(piece.titleEn)}</span>
                 <h1 class="piece-info__title">${escapeHTML(piece.titleFa)}</h1>
               </div>
 
               <a href="#collection/${col.slug}" class="piece-info__col-link">
-                از کالکشن «${escapeHTML(col.titleFa)}» (${escapeHTML(col.titleEn)}) ←
+                از کالکشن «${escapeHTML(col.titleFa)}» ←
               </a>
 
               <div class="piece-info__price-row">
                 <div class="piece-price-big">${formatPrice(piece.price)}<span>تومان</span></div>
                 <span class="piece-availability">${escapeHTML(piece.leadTimeFa)}</span>
               </div>
-
-              <p style="font-size:0.86rem; color:var(--ink-secondary);">${escapeHTML(piece.shortNoteFa)}</p>
 
               <div class="purchase-bar">
                 ${purchaseActionHTML}
@@ -967,21 +960,6 @@
                   ${heartIconSVG(isWished)}
                 </button>
               </div>
-
-              <ul class="collector-pledge" aria-label="تضمین‌های کلکسیونی آتلیه فردا">
-                <li>
-                  <span class="collector-pledge__mark" aria-hidden="true"></span>
-                  <span>شماره‌گذاری و امضای دستی آتلیه در کف اثر</span>
-                </li>
-                <li>
-                  <span class="collector-pledge__mark" aria-hidden="true"></span>
-                  <span>عرضه با کارت شناسنامه و روایت اختصاصی قطعه</span>
-                </li>
-                <li>
-                  <span class="collector-pledge__mark" aria-hidden="true"></span>
-                  <span>بسته‌بندی گالری ضدضربه و ضمانت سلامت تحویل</span>
-                </li>
-              </ul>
 
               ${
                 cartEntry
@@ -997,7 +975,7 @@
               <div class="accordions">
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="true">
-                    <span>روایت این شیء</span>
+                    <span>درباره اثر</span>
                     <span class="accordion-trigger__sign">−</span>
                   </button>
                   <div class="accordion-panel">
@@ -1007,48 +985,18 @@
 
                 <div class="accordion-item">
                   <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>شناسنامه فنی، خاک و ابعاد</span>
+                    <span>مشخصات و ابعاد</span>
                     <span class="accordion-trigger__sign">+</span>
                   </button>
                   <div class="accordion-panel" hidden>
                     <ul class="specs-list">
-                      <li><span>کالبد خاک</span><strong>${escapeHTML(piece.clayFa)}</strong></li>
-                      <li><span>پوسته‌ی لعاب</span><strong>${escapeHTML(piece.glazeLabelFa)}</strong></li>
-                      <li><span>دمای پخت کوره</span><strong>${escapeHTML(piece.firingTempFa)}</strong></li>
-                      <li><span>ابعاد تقریبی</span><strong>${escapeHTML(piece.dimensionsFa)}</strong></li>
-                      <li><span>وزن تقریبی</span><strong>${escapeHTML(piece.weightFa)}</strong></li>
-                      <li><span>کاربری و ایمنی</span><strong>${escapeHTML(piece.foodSafeFa)}</strong></li>
+                      <li><span>جنس خاک</span><strong>${escapeHTML(piece.clayFa)}</strong></li>
+                      <li><span>لعاب</span><strong>${escapeHTML(piece.glazeLabelFa)}</strong></li>
+                      <li><span>ابعاد</span><strong>${escapeHTML(piece.dimensionsFa)}</strong></li>
+                      <li><span>دمای پخت</span><strong>${escapeHTML(piece.firingTempFa)}</strong></li>
                     </ul>
                   </div>
                 </div>
-
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>آیین نگهداری از سرامیک</span>
-                    <span class="accordion-trigger__sign">+</span>
-                  </button>
-                  <div class="accordion-panel" hidden>
-                    <p>${escapeHTML(piece.careFa)}</p>
-                  </div>
-                </div>
-
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger" data-accordion-toggle aria-expanded="false">
-                    <span>بسته‌بندی گالری و ارسال ایمن</span>
-                    <span class="accordion-trigger__sign">+</span>
-                  </button>
-                  <div class="accordion-panel" hidden>
-                    <p>
-                      تمامی آثار آتلیه فردا در بسته‌بندی دو لایه ضدضربه به همراه کارت شناسنامه و روایت دست‌نویس اثر عرضه می‌شوند. سلامت فیزیکی شیء تا لحظه‌ی تحویل در تمام ایران توسط آتلیه تضمین می‌شود.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="trust-links">
-                <button type="button" data-info-modal="shipping">پروتکل ارسال</button>
-                <button type="button" data-info-modal="returns">ضمانت سلامت تحویل</button>
-                <button type="button" data-info-modal="care">آیین نگهداری</button>
               </div>
             </div>
           </section>
