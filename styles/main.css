@@ -2207,12 +2207,26 @@ body.is-cover-active {
 }
 
 /* ==========================================================================
-   HOME — 3-Column Clean Architectural Collections Grid
+   HOME — Calm Borderless 3-Column Collections Showcase
    ========================================================================== */
+.home-collections-section {
+  padding-top: clamp(64px, 7vw, 96px);
+  padding-bottom: 12px;
+}
+
+.home-collections-head {
+  text-align: center;
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+
+.home-collections-head .section-head__title {
+  margin-bottom: 0;
+}
+
 .home-collections-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 34px);
+  gap: clamp(26px, 3.4vw, 52px);
   align-items: start;
 }
 
@@ -2229,39 +2243,20 @@ body.is-cover-active {
   width: 100%;
   aspect-ratio: 3 / 4;
   background-color: var(--bg-plinth);
-  border: 1px solid var(--border-hairline);
   overflow: hidden;
-  transition: border-color var(--t-base) var(--ease-gallery);
 }
 
 .home-collection-card__img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition:
-    transform 680ms var(--ease-gallery),
-    opacity 460ms var(--ease-gallery);
-}
-
-.home-collection-card__img--secondary {
-  opacity: 0;
+  transition: transform 750ms var(--ease-gallery);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home-collection-card:hover .home-collection-card__media {
-    border-color: var(--border-medium);
-  }
-
-  .home-collection-card:hover .home-collection-card__img--primary {
-    transform: scale(1.035);
-  }
-
-  .home-collection-card:hover .home-collection-card__img--secondary {
-    opacity: 1;
-    transform: scale(1.035);
+  .home-collection-card:hover .home-collection-card__img {
+    transform: scale(1.025);
   }
 }
 

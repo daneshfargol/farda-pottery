@@ -498,6 +498,31 @@
   let activeHeroSlideIndex = 0;
 
   function renderHome() {
+    const homeCollectionsHTML = DATA.collections
+      .slice(0, 3)
+      .map(
+        (col) => `
+          <article class="home-collection-card" data-reveal>
+            <a
+              href="#collection/${col.slug}"
+              class="home-collection-card__media"
+              aria-label="مشاهده مجموعه ${escapeHTML(col.titleFa)}"
+            >
+              <img
+                class="home-collection-card__img"
+                src="${escapeHTML(col.coverImage)}"
+                alt="${escapeHTML(col.titleFa)}"
+                loading="lazy"
+              />
+            </a>
+            <a href="#collection/${col.slug}" class="home-collection-card__title">
+              ${escapeHTML(col.titleFa)}
+            </a>
+          </article>
+        `
+      )
+      .join('');
+
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
@@ -562,6 +587,18 @@
           </div>
         </section>
 
+        <!-- COLLECTIONS OF THE ATELIER -->
+        <section class="section home-collections-section" aria-label="کالکشن‌های آتلیه فردا">
+          <div class="container">
+            <div class="home-collections-head">
+              <h2 class="section-head__title">کالکشن‌های آتلیه</h2>
+            </div>
+            <div class="home-collections-grid">
+              ${homeCollectionsHTML}
+            </div>
+          </div>
+        </section>
+
         <!-- QUIET ARCHIVE INVITATION -->
         <section class="archive-invitation" aria-label="ورود به آرشیو کامل آثار" data-reveal>
           <div class="container archive-invitation__inner">
@@ -569,7 +606,6 @@
             <h2 class="archive-invitation__title">آرشیو کامل آثار آتلیه فردا</h2>
             <div class="archive-invitation__actions">
               <a href="#archive" class="btn btn--primary">مشاهدهٔ همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
-              <a href="#collections" class="btn btn--outline">کالکشن‌ها</a>
               <a href="#story" class="btn btn--outline">داستان فردا</a>
             </div>
           </div>
