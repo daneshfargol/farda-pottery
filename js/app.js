@@ -507,32 +507,39 @@
           const bMatch = b.images[0] && b.images[0].src === col.coverImage ? -1 : 0;
           return aMatch - bMatch;
         });
+        const primaryImg =
+          orderedPieces[0] && orderedPieces[0].images[0]
+            ? orderedPieces[0].images[0].src
+            : col.coverImage;
+        const secondaryImg =
+          orderedPieces[1] && orderedPieces[1].images[0]
+            ? orderedPieces[1].images[0].src
+            : '';
         return `
           <article class="home-collection-card" data-reveal>
-            <div class="home-collection-card__media">
-              <div class="home-collection-stack">
-                ${orderedPieces
-                  .slice(0, 3)
-                  .map(
-                    (p, stackIdx) => `
-                  <a
-                    href="#piece/${p.id}"
-                    class="home-collection-stack__card"
-                    data-stack="${stackIdx}"
-                    title="${escapeHTML(p.titleFa)}"
-                    aria-label="مشاهده ${escapeHTML(p.titleFa)}"
-                  >
-                    <img
-                      src="${escapeHTML(p.images[0] ? p.images[0].src : col.coverImage)}"
-                      alt="${escapeHTML(p.titleFa)}"
-                      loading="lazy"
-                    />
-                  </a>
-                `
-                  )
-                  .join('')}
-              </div>
-            </div>
+            <a
+              href="#collection/${col.slug}"
+              class="home-collection-card__media"
+              aria-label="مشاهده مجموعه ${escapeHTML(col.titleFa)}"
+            >
+              <img
+                class="home-collection-card__img home-collection-card__img--primary"
+                src="${escapeHTML(primaryImg)}"
+                alt="${escapeHTML(col.titleFa)}"
+                loading="lazy"
+              />
+              ${
+                secondaryImg && secondaryImg !== primaryImg
+                  ? `<img
+                class="home-collection-card__img home-collection-card__img--secondary"
+                src="${escapeHTML(secondaryImg)}"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              />`
+                  : ''
+              }
+            </a>
             <a href="#collection/${col.slug}" class="home-collection-card__title">
               ${escapeHTML(col.titleFa)}
             </a>
