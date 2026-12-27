@@ -288,10 +288,12 @@ body.is-cover-active .site-header {
 }
 
 .site-header.is-over-hero.is-hero-dark .brand-box,
+.site-header.is-over-hero.is-hero-dark .brand-box:hover,
 .site-header.is-over-hero.is-hero-dark .brand-box__prefix,
+.site-header.is-over-hero.is-hero-dark .brand-box:hover .brand-box__prefix,
 .site-header.is-over-hero.is-hero-dark .brand-box__vessel,
 .site-header.is-over-hero.is-hero-dark .brand-box__latin {
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.96);
 }
 
 .site-header.is-over-hero .brand-box {
@@ -514,13 +516,15 @@ body.is-cover-active .site-header {
   font-weight: 500;
   padding: 5px 4px;
   position: relative;
-  opacity: 0.88;
-  transition: opacity var(--t-fast) ease, transform 150ms var(--ease-gallery);
+  opacity: 0.86;
+  transition:
+    opacity var(--t-fast) ease,
+    transform 220ms var(--ease-gallery);
 }
 
 .icon-action:hover {
   opacity: 1;
-  color: var(--glaze-burgundy);
+  transform: translateY(-1.5px);
 }
 
 .icon-action:active {
@@ -531,6 +535,11 @@ body.is-cover-active .site-header {
   width: 18px;
   height: 18px;
   stroke-width: 1.25;
+  transition: transform 240ms var(--ease-gallery);
+}
+
+.icon-action:hover svg {
+  transform: scale(1.12);
 }
 
 .badge-count {
