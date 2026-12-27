@@ -1286,7 +1286,7 @@ body.is-cover-active {
 
 .archive-invitation {
   background-color: var(--bg-canvas);
-  padding-block: clamp(58px, 7.5vw, 94px);
+  padding-block: clamp(72px, 9vw, 118px);
 }
 
 .archive-invitation__inner {

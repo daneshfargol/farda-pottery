@@ -498,56 +498,6 @@
   let activeHeroSlideIndex = 0;
 
   function renderHome() {
-    const homeCollectionsHTML = DATA.collections
-      .slice(0, 3)
-      .map((col) => {
-        const colPieces = getPiecesByCollection(col.slug);
-        const orderedPieces = [...colPieces].sort((a, b) => {
-          const aMatch = a.images[0] && a.images[0].src === col.coverImage ? -1 : 0;
-          const bMatch = b.images[0] && b.images[0].src === col.coverImage ? -1 : 0;
-          return aMatch - bMatch;
-        });
-        const primaryImg =
-          orderedPieces[0] && orderedPieces[0].images[0]
-            ? orderedPieces[0].images[0].src
-            : col.coverImage;
-        const secondaryImg =
-          orderedPieces[1] && orderedPieces[1].images[0]
-            ? orderedPieces[1].images[0].src
-            : '';
-        return `
-          <article class="home-collection-card" data-reveal>
-            <a
-              href="#collection/${col.slug}"
-              class="home-collection-card__media"
-              aria-label="مشاهده مجموعه ${escapeHTML(col.titleFa)}"
-            >
-              <img
-                class="home-collection-card__img home-collection-card__img--primary"
-                src="${escapeHTML(primaryImg)}"
-                alt="${escapeHTML(col.titleFa)}"
-                loading="lazy"
-              />
-              ${
-                secondaryImg && secondaryImg !== primaryImg
-                  ? `<img
-                class="home-collection-card__img home-collection-card__img--secondary"
-                src="${escapeHTML(secondaryImg)}"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-              />`
-                  : ''
-              }
-            </a>
-            <a href="#collection/${col.slug}" class="home-collection-card__title">
-              ${escapeHTML(col.titleFa)}
-            </a>
-          </article>
-        `;
-      })
-      .join('');
-
     return `
       <!-- MAIN SITE REVEAL SHEET -->
       <div class="home-reveal-sheet" id="homeRevealSheet">
@@ -612,23 +562,6 @@
           </div>
         </section>
 
-        <!-- COLLECTIONS OF THE ATELIER -->
-        <section class="section" style="padding-top:56px; padding-bottom:0;" aria-label="کالکشن‌های آتلیه فردا">
-          <div class="container" style="padding-bottom:36px;">
-            <div class="section-head section-head--ruled" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
-              <div>
-                <h2 class="section-head__title" style="margin-bottom:0;">کالکشن‌های آتلیه</h2>
-              </div>
-              <a href="#archive" class="btn btn--outline">همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
-            </div>
-          </div>
-          <div class="container">
-            <div class="home-collections-grid">
-              ${homeCollectionsHTML}
-            </div>
-          </div>
-        </section>
-
         <!-- QUIET ARCHIVE INVITATION -->
         <section class="archive-invitation" aria-label="ورود به آرشیو کامل آثار" data-reveal>
           <div class="container archive-invitation__inner">
@@ -636,6 +569,7 @@
             <h2 class="archive-invitation__title">آرشیو کامل آثار آتلیه فردا</h2>
             <div class="archive-invitation__actions">
               <a href="#archive" class="btn btn--primary">مشاهدهٔ همهٔ آثار (${toFaDigits(DATA.pieces.length)}) ←</a>
+              <a href="#collections" class="btn btn--outline">کالکشن‌ها</a>
               <a href="#story" class="btn btn--outline">داستان فردا</a>
             </div>
           </div>
