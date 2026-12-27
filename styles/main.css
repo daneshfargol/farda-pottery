@@ -144,9 +144,9 @@ p {
 .atelier-emblem-mark {
   width: 40px;
   height: 40px;
-  color: var(--glaze-walnut);
+  color: var(--glaze-navy);
   stroke-width: 4.2;
-  opacity: 0.78;
+  opacity: 0.9;
 }
 
 /* --- Razor-Sharp Architectural Buttons --- */
