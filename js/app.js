@@ -613,7 +613,6 @@
                     <h2 class="editorial-split__en">${escapeHTML(col.titleEn)}</h2>
                     <h3 class="editorial-split__fa">کالکشن «${escapeHTML(col.titleFa)}»</h3>
                     <p class="editorial-split__story">${escapeHTML(col.storyFa)}</p>
-                    <p class="editorial-split__story" style="font-size:0.86rem; opacity:0.78;">${escapeHTML(col.storyExtendedFa[0])}</p>
                     <div class="editorial-split__footer">
                       <a href="#collection/${col.slug}" class="btn ${isDark ? 'btn--outline' : 'btn--primary'}">
                         مشاهده‌ی ${toFaDigits(pieces.length)} شیء این کالکشن
@@ -658,31 +657,12 @@
               <h2 class="fa-display" style="font-size:clamp(1.55rem, 2.7vw, 2.15rem); font-weight:700;">
                 کالکشن «${escapeHTML(col.titleFa)}»
               </h2>
-              <p style="font-family:var(--font-editorial); font-size:0.98rem; color:var(--ink-primary); line-height:1.9;">
+              <p style="font-family:var(--font-editorial); font-size:0.98rem; color:var(--ink-secondary); line-height:1.9;">
                 ${escapeHTML(col.storyFa)}
               </p>
-              ${col.storyExtendedFa
-                .map((p) => `<p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.95;">${escapeHTML(p)}</p>`)
-                .join('')}
-
-              <div class="dossier-table">
-                <div class="dossier-row">
-                  <span class="dossier-row__label">کالبد خاک</span>
-                  <span class="dossier-row__val">${escapeHTML(col.clayFa)}</span>
-                </div>
-                <div class="dossier-row">
-                  <span class="dossier-row__label">کیمیای لعاب</span>
-                  <span class="dossier-row__val">${escapeHTML(col.glazeFa)}</span>
-                </div>
-                <div class="dossier-row">
-                  <span class="dossier-row__label">دمای پخت نهایی</span>
-                  <span class="dossier-row__val">${escapeHTML(col.firingTempFa)}</span>
-                </div>
-                <div class="dossier-row">
-                  <span class="dossier-row__label">وضعیت تیراژ</span>
-                  <span class="dossier-row__val">${escapeHTML(col.editionNoteFa)}</span>
-                </div>
-              </div>
+              <p style="font-size:0.82rem; color:var(--ink-muted); padding-top:12px; border-top:1px solid var(--border-light);">
+                ${escapeHTML(col.clayFa)} &nbsp;·&nbsp; ${escapeHTML(col.firingTempFa)}
+              </p>
             </div>
           </section>
 
