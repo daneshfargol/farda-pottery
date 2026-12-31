@@ -384,7 +384,7 @@ body.is-cover-active .site-header {
   color: var(--glaze-burgundy);
   opacity: 0.92;
   flex-shrink: 0;
-  margin-inline-start: 4px;
+  margin-inline-end: 4px;
   transform: translateY(-1px);
   transition: transform 360ms var(--ease-gallery), opacity 300ms ease;
 }
